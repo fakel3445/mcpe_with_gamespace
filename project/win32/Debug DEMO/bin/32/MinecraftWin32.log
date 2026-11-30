@@ -1,0 +1,1094 @@
+﻿Build started 30.11.2026 11:54:12.
+     1>Project "C:\Users\Юра\Desktop\mcpe_gamespace\project\win32\MinecraftWin32.vcxproj" on node 2 (Build target(s)).
+     1>ClCompile:
+         c:\Program Files (x86)\Microsoft Visual Studio 10.0\VC\bin\CL.exe /c /ZI /nologo /W3 /WX- /MP /Od /Oy- /D DEMO_MODE /D OPENGL_ES /D WIN32 /D _DEBUG /D _CRT_SECURE_NO_WARNINGS /D _CONSOLE /Gm /EHsc /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Fo"Debug DEMO\\" /Fd"Debug DEMO\vc100.pdb" /Gd /TP /analyze- /errorReport:prompt ..\..\src\AppPlatform_win32.cpp ..\..\src\client\gamemode\CreatorMode.cpp ..\..\src\client\gamemode\GameMode.cpp ..\..\src\client\gamemode\CreativeMode.cpp ..\..\src\client\gamemode\SurvivalMode.cpp ..\..\src\client\gui\components\Button.cpp ..\..\src\client\gui\components\GuiElement.cpp ..\..\src\client\gui\components\GuiElementContainer.cpp ..\..\src\client\gui\components\InventoryPane.cpp ..\..\src\client\gui\components\ItemPane.cpp ..\..\src\client\gui\components\LargeImageButton.cpp ..\..\src\client\gui\components\NinePatch.cpp ..\..\src\client\gui\components\OptionsGroup.cpp ..\..\src\client\gui\components\OptionsItem.cpp ..\..\src\client\gui\components\OptionsPane.cpp ..\..\src\client\gui\components\RolledSelectionListH.cpp ..\..\src\client\gui\components\RolledSelectionListV.cpp ..\..\src\client\gui\components\ScrolledSelectionList.cpp ..\..\src\client\gui\components\ScrollingPane.cpp ..\..\src\client\gui\components\Slider.cpp ..\..\src\client\gui\components\SmallButton.cpp ..\..\src\client\gui\components\ImageButton.cpp ..\..\src\client\gui\components\TextBox.cpp ..\..\src\client\gui\Font.cpp ..\..\src\client\gui\Gui.cpp ..\..\src\client\gui\GuiComponent.cpp ..\..\src\client\gui\Screen.cpp ..\..\src\client\gui\screens\ArmorScreen.cpp ..\..\src\client\gui\screens\ChatScreen.cpp ..\..\src\client\gui\screens\ChatCommands.cpp ..\..\src\client\WorldEdit.cpp ..\..\src\client\gamespace\Gamespace.cpp ..\..\src\client\gamespace\GamespaceWinHttp.cpp ..\..\src\client\gui\components\GamespacePane.cpp ..\..\src\client\gui\screens\ChestScreen.cpp ..\..\src\client\gui\screens\ChooseLevelScreen.cpp ..\..\src\client\gui\screens\ConfirmScreen.cpp ..\..\src\client\gui\screens\crafting\CraftingFilters.cpp ..\..\src\client\gui\screens\crafting\PaneCraftingScreen.cpp ..\..\src\client\gui\screens\crafting\StonecutterScreen.cpp ..\..\src\client\gui\screens\crafting\WorkbenchScreen.cpp ..\..\src\client\gui\screens\DeathScreen.cpp ..\..\src\client\gui\screens\SimpleChooseLevelScreen.cpp ..\..\src\client\gui\screens\FurnaceScreen.cpp ..\..\src\client\gui\screens\InBedScreen.cpp ..\..\src\client\gui\screens\IngameBlockSelectionScreen.cpp ..\..\src\client\gui\screens\JoinGameScreen.cpp ..\..\src\client\gui\screens\OptionsScreen.cpp ..\..\src\client\gui\screens\PauseScreen.cpp ..\..\src\client\gui\screens\ProgressScreen.cpp ..\..\src\client\gui\screens\RenameMPLevelScreen.cpp ..\..\src\client\gui\screens\ScreenChooser.cpp ..\..\src\client\gui\screens\SelectWorldScreen.cpp ..\..\src\client\gui\screens\StartMenuScreen.cpp ..\..\src\client\gui\screens\TextEditScreen.cpp ..\..\src\client\gui\screens\touch\TouchIngameBlockSelectionScreen.cpp ..\..\src\client\gui\screens\touch\TouchJoinGameScreen.cpp ..\..\src\client\gui\screens\touch\TouchSelectWorldScreen.cpp ..\..\src\client\gui\screens\touch\TouchStartMenuScreen.cpp ..\..\src\client\gui\screens\UploadPhotoScreen.cpp ..\..\src\client\IConfigListener.cpp ..\..\src\client\Minecraft.cpp ..\..\src\client\model\ChickenModel.cpp ..\..\src\client\model\CowModel.cpp ..\..\src\client\model\geom\Cube.cpp ..\..\src\client\model\geom\ModelPart.cpp ..\..\src\client\model\geom\Polygon.cpp ..\..\src\client\model\HumanoidModel.cpp ..\..\src\client\model\PigModel.cpp ..\..\src\client\model\QuadrupedModel.cpp ..\..\src\client\model\SheepFurModel.cpp ..\..\src\client\model\SheepModel.cpp ..\..\src\client\MouseHandler.cpp ..\..\src\client\Options.cpp ..\..\src\client\OptionsFile.cpp ..\..\src\client\OptionStrings.cpp ..\..\src\client\particle\Particle.cpp ..\..\src\client\particle\ParticleEngine.cpp ..\..\src\client\player\input\KeyboardInput.cpp ..\..\src\client\player\input\touchscreen\TouchScreenInput.cpp ..\..\src\client\player\LocalPlayer.cpp ..\..\src\client\player\RemotePlayer.cpp ..\..\src\client\renderer\Chunk.cpp ..\..\src\client\renderer\culling\Frustum.cpp ..\..\src\client\renderer\EntityTileRenderer.cpp ..\..\src\client\renderer\entity\ArrowRenderer.cpp ..\..\src\client\renderer\entity\ChickenRenderer.cpp ..\..\src\client\renderer\entity\EntityRenderDispatcher.cpp ..\..\src\client\renderer\entity\EntityRenderer.cpp ..\..\src\client\renderer\entity\FallingTileRenderer.cpp ..\..\src\client\renderer\entity\HumanoidMobRenderer.cpp ..\..\src\client\renderer\entity\ItemRenderer.cpp ..\..\src\client\renderer\entity\ItemSpriteRenderer.cpp ..\..\src\client\renderer\entity\MobRenderer.cpp ..\..\src\client\renderer\entity\PaintingRenderer.cpp ..\..\src\client\renderer\entity\PlayerRenderer.cpp ..\..\src\client\renderer\entity\SheepRenderer.cpp ..\..\src\client\renderer\entity\TntRenderer.cpp ..\..\src\client\renderer\entity\TripodCameraRenderer.cpp ..\..\src\client\renderer\GameRenderer.cpp ..\..\src\client\renderer\gles.cpp ..\..\src\client\renderer\ItemInHandRenderer.cpp ..\..\src\client\renderer\LevelRenderer.cpp ..\..\src\client\renderer\ptexture\DynamicTexture.cpp ..\..\src\client\renderer\RenderChunk.cpp ..\..\src\client\renderer\RenderList.cpp ..\..\src\client\renderer\Tesselator.cpp ..\..\src\client\renderer\Textures.cpp ..\..\src\client\renderer\tileentity\ChestRenderer.cpp ..\..\src\client\renderer\tileentity\SignRenderer.cpp ..\..\src\client\renderer\tileentity\TileEntityRenderDispatcher.cpp ..\..\src\client\renderer\tileentity\TileEntityRenderer.cpp ..\..\src\client\renderer\TileRenderer.cpp ..\..\src\client\sound\Sound.cpp ..\..\src\client\sound\SoundEngine.cpp ..\..\src\locale\I18n.cpp ..\..\src\main.cpp ..\..\src\nbt\Tag.cpp ..\..\src\network\ClientSideNetworkHandler.cpp ..\..\src\network\NATPunchHandler.cpp ..\..\src\network\command\CommandServer.cpp ..\..\src\network\NetEventCallback.cpp ..\..\src\network\Packet.cpp ..\..\src\network\PHPDirectoryServer2.cpp ..\..\src\network\RakNetInstance.cpp ..\..\src\network\ServerSideNetworkHandler.cpp ..\..\src\NinecraftApp.cpp ..\..\src\Performance.cpp ..\..\src\platform\CThread.cpp ..\..\src\platform\input\Controller.cpp ..\..\src\platform\input\Keyboard.cpp ..\..\src\platform\input\Mouse.cpp ..\..\src\platform\input\Multitouch.cpp ..\..\src\platform\time.cpp ..\..\src\raknet\BitStream.cpp ..\..\src\raknet\CCRakNetSlidingWindow.cpp ..\..\src\raknet\CCRakNetUDT.cpp ..\..\src\raknet\CheckSum.cpp ..\..\src\raknet\CloudClient.cpp ..\..\src\raknet\CloudCommon.cpp ..\..\src\raknet\CloudServer.cpp ..\..\src\raknet\CommandParserInterface.cpp ..\..\src\raknet\ConnectionGraph2.cpp ..\..\src\raknet\ConsoleServer.cpp ..\..\src\raknet\DataCompressor.cpp ..\..\src\raknet\DirectoryDeltaTransfer.cpp ..\..\src\raknet\DS_BytePool.cpp ..\..\src\raknet\DS_ByteQueue.cpp ..\..\src\raknet\DS_HuffmanEncodingTree.cpp ..\..\src\raknet\DS_Table.cpp ..\..\src\raknet\DynDNS.cpp ..\..\src\raknet\EmailSender.cpp ..\..\src\raknet\EncodeClassName.cpp ..\..\src\raknet\EpochTimeToString.cpp ..\..\src\raknet\FileList.cpp ..\..\src\raknet\FileListTransfer.cpp ..\..\src\raknet\FileOperations.cpp ..\..\src\raknet\FormatString.cpp ..\..\src\raknet\FullyConnectedMesh2.cpp ..\..\src\raknet\Getche.cpp ..\..\src\raknet\Gets.cpp ..\..\src\raknet\GetTime.cpp ..\..\src\raknet\gettimeofday.cpp ..\..\src\raknet\GridSectorizer.cpp ..\..\src\raknet\HTTPConnection.cpp ..\..\src\raknet\IncrementalReadInterface.cpp ..\..\src\raknet\Itoa.cpp ..\..\src\raknet\LinuxStrings.cpp ..\..\src\raknet\LocklessTypes.cpp ..\..\src\raknet\LogCommandParser.cpp ..\..\src\raknet\MessageFilter.cpp ..\..\src\raknet\NatPunchthroughClient.cpp ..\..\src\raknet\NatPunchthroughServer.cpp ..\..\src\raknet\NatTypeDetectionClient.cpp ..\..\src\raknet\NatTypeDetectionCommon.cpp ..\..\src\raknet\NatTypeDetectionServer.cpp ..\..\src\raknet\NetworkIDManager.cpp ..\..\src\raknet\NetworkIDObject.cpp ..\..\src\raknet\PacketConsoleLogger.cpp ..\..\src\raknet\PacketFileLogger.cpp ..\..\src\raknet\PacketizedTCP.cpp ..\..\src\raknet\PacketLogger.cpp ..\..\src\raknet\PacketOutputWindowLogger.cpp ..\..\src\raknet\PluginInterface2.cpp ..\..\src\raknet\RakMemoryOverride.cpp ..\..\src\raknet\RakNetCommandParser.cpp ..\..\src\raknet\RakNetSocket.cpp ..\..\src\raknet\RakNetStatistics.cpp ..\..\src\raknet\RakNetTransport2.cpp ..\..\src\raknet\RakNetTypes.cpp ..\..\src\raknet\RakPeer.cpp ..\..\src\raknet\RakSleep.cpp ..\..\src\raknet\RakString.cpp ..\..\src\raknet\RakThread.cpp ..\..\src\raknet\RakWString.cpp ..\..\src\raknet\Rand.cpp ..\..\src\raknet\rdlmalloc.cpp ..\..\src\raknet\ReadyEvent.cpp ..\..\src\raknet\ReliabilityLayer.cpp ..\..\src\raknet\ReplicaManager3.cpp ..\..\src\raknet\Router2.cpp ..\..\src\raknet\RPC4Plugin.cpp ..\..\src\raknet\SecureHandshake.cpp ..\..\src\raknet\SendToThread.cpp ..\..\src\raknet\SHA1.cpp ..\..\src\raknet\SignaledEvent.cpp ..\..\src\raknet\SimpleMutex.cpp ..\..\src\raknet\SocketLayer.cpp ..\..\src\raknet\StringCompressor.cpp ..\..\src\raknet\StringTable.cpp ..\..\src\raknet\SuperFastHash.cpp ..\..\src\raknet\TableSerializer.cpp ..\..\src\raknet\TCPInterface.cpp ..\..\src\raknet\TeamBalancer.cpp ..\..\src\raknet\TelnetTransport.cpp ..\..\src\raknet\ThreadsafePacketLogger.cpp ..\..\src\raknet\TwoWayAuthentication.cpp ..\..\src\raknet\UDPForwarder.cpp ..\..\src\raknet\UDPProxyClient.cpp ..\..\src\raknet\UDPProxyCoordinator.cpp ..\..\src\raknet\UDPProxyServer.cpp ..\..\src\raknet\VariableDeltaSerializer.cpp ..\..\src\raknet\VariableListDeltaTracker.cpp ..\..\src\raknet\VariadicSQLParser.cpp ..\..\src\raknet\WSAStartupSingleton.cpp ..\..\src\raknet\_FindFirst.cpp ..\..\src\server\ServerLevel.cpp ..\..\src\server\ServerPlayer.cpp ..\..\src\SharedConstants.cpp ..\..\src\util\DataIO.cpp ..\..\src\util\Mth.cpp ..\..\src\util\PerfRenderer.cpp ..\..\src\util\StringUtils.cpp ..\..\src\util\PerfTimer.cpp ..\..\src\world\Direction.cpp ..\..\src\world\entity\AgableMob.cpp ..\..\src\world\entity\ai\control\MoveControl.cpp ..\..\src\world\entity\animal\Animal.cpp ..\..\src\world\entity\animal\Chicken.cpp ..\..\src\world\entity\animal\Cow.cpp ..\..\src\world\entity\animal\Pig.cpp ..\..\src\world\entity\animal\Sheep.cpp ..\..\src\world\entity\animal\WaterAnimal.cpp ..\..\src\world\entity\Entity.cpp ..\..\src\world\entity\EntityFactory.cpp ..\..\src\world\entity\FlyingMob.cpp ..\..\src\world\entity\HangingEntity.cpp ..\..\src\world\entity\item\FallingTile.cpp ..\..\src\world\entity\item\ItemEntity.cpp ..\..\src\world\entity\item\PrimedTnt.cpp ..\..\src\world\entity\item\TripodCamera.cpp ..\..\src\world\entity\Mob.cpp ..\..\src\world\entity\MobCategory.cpp ..\..\src\world\entity\monster\Creeper.cpp ..\..\src\world\entity\monster\Monster.cpp ..\..\src\world\entity\monster\PigZombie.cpp ..\..\src\world\entity\monster\Skeleton.cpp ..\..\src\world\entity\monster\Spider.cpp ..\..\src\world\entity\monster\Zombie.cpp ..\..\src\world\entity\Motive.cpp ..\..\src\world\entity\Painting.cpp ..\..\src\world\entity\PathFinderMob.cpp ..\..\src\world\entity\player\Inventory.cpp ..\..\src\world\entity\player\Player.cpp ..\..\src\world\entity\projectile\Arrow.cpp ..\..\src\world\entity\projectile\Throwable.cpp ..\..\src\world\entity\SynchedEntityData.cpp ..\..\src\world\food\SimpleFoodData.cpp ..\..\src\world\inventory\BaseContainerMenu.cpp ..\..\src\world\inventory\ContainerMenu.cpp ..\..\src\world\inventory\FillingContainer.cpp ..\..\src\world\inventory\FurnaceMenu.cpp ..\..\src\world\item\ArmorItem.cpp ..\..\src\world\item\BedItem.cpp ..\..\src\world\item\crafting\ArmorRecipes.cpp ..\..\src\world\item\crafting\FurnaceRecipes.cpp ..\..\src\world\item\crafting\OreRecipes.cpp ..\..\src\world\item\crafting\Recipe.cpp ..\..\src\world\item\crafting\Recipes.cpp ..\..\src\world\item\crafting\StructureRecipes.cpp ..\..\src\world\item\crafting\ToolRecipes.cpp ..\..\src\world\item\crafting\WeaponRecipes.cpp ..\..\src\world\item\DyePowderItem.cpp ..\..\src\world\item\HangingEntityItem.cpp ..\..\src\world\item\HatchetItem.cpp ..\..\src\world\item\HoeItem.cpp ..\..\src\world\item\Item.cpp ..\..\src\world\item\ItemInstance.cpp ..\..\src\world\item\PickaxeItem.cpp ..\..\src\world\item\ShovelItem.cpp ..\..\src\world\level\biome\Biome.cpp ..\..\src\world\level\biome\BiomeSource.cpp ..\..\src\world\level\chunk\LevelChunk.cpp ..\..\src\world\level\dimension\Dimension.cpp ..\..\src\world\level\Explosion.cpp ..\..\src\world\level\Level.cpp ..\..\src\world\level\levelgen\CanyonFeature.cpp ..\..\src\world\level\levelgen\DungeonFeature.cpp ..\..\src\world\level\levelgen\feature\Feature.cpp ..\..\src\world\level\levelgen\LargeCaveFeature.cpp ..\..\src\world\level\levelgen\LargeFeature.cpp ..\..\src\world\level\levelgen\RandomLevelSource.cpp ..\..\src\world\level\levelgen\synth\ImprovedNoise.cpp ..\..\src\world\level\levelgen\synth\PerlinNoise.cpp ..\..\src\world\level\levelgen\synth\Synth.cpp ..\..\src\world\level\LightLayer.cpp ..\..\src\world\level\LightUpdate.cpp ..\..\src\world\level\material\Material.cpp ..\..\src\world\level\MobSpawner.cpp ..\..\src\world\level\pathfinder\Path.cpp ..\..\src\world\level\Region.cpp ..\..\src\world\level\storage\ExternalFileLevelStorage.cpp ..\..\src\world\level\storage\ExternalFileLevelStorageSource.cpp ..\..\src\world\level\storage\FolderMethods.cpp ..\..\src\world\level\storage\LevelData.cpp ..\..\src\world\level\storage\LevelStorageSource.cpp ..\..\src\world\level\storage\RegionFile.cpp ..\..\src\world\level\TickNextTickData.cpp ..\..\src\world\level\tile\BedTile.cpp ..\..\src\world\level\tile\ChestTile.cpp ..\..\src\world\level\tile\CropTile.cpp ..\..\src\world\level\tile\DoorTile.cpp ..\..\src\world\level\tile\EntityTile.cpp ..\..\src\world\level\tile\entity\ChestTileEntity.cpp ..\..\src\world\level\tile\entity\FurnaceTileEntity.cpp ..\..\src\world\level\tile\entity\NetherReactorTileEntity.cpp ..\..\src\world\level\tile\entity\SignTileEntity.cpp ..\..\src\world\level\tile\entity\TileEntity.cpp ..\..\src\world\level\tile\FurnaceTile.cpp ..\..\src\world\level\tile\GrassTile.cpp ..\..\src\world\level\tile\HeavyTile.cpp ..\..\src\world\level\tile\LightGemTile.cpp ..\..\src\world\level\tile\MelonTile.cpp ..\..\src\world\level\tile\Mushroom.cpp ..\..\src\world\level\tile\NetherReactor.cpp ..\..\src\world\level\tile\NetherReactorPattern.cpp ..\..\src\world\level\tile\StairTile.cpp ..\..\src\world\level\tile\StemTile.cpp ..\..\src\world\level\tile\StoneSlabTile.cpp ..\..\src\world\level\tile\TallGrass.cpp ..\..\src\world\level\tile\Tile.cpp ..\..\src\world\level\tile\TrapDoorTile.cpp ..\..\src\world\phys\HitResult.cpp
+     1>cl : Command line warning D9030: '/Gm' is incompatible with multiprocessing; ignoring /MP switch
+         HitResult.cpp
+         TrapDoorTile.cpp
+         Tile.cpp
+         TallGrass.cpp
+         StoneSlabTile.cpp
+         StemTile.cpp
+         StairTile.cpp
+         NetherReactorPattern.cpp
+         NetherReactor.cpp
+         Mushroom.cpp
+         MelonTile.cpp
+         LightGemTile.cpp
+         HeavyTile.cpp
+         GrassTile.cpp
+         FurnaceTile.cpp
+         TileEntity.cpp
+         SignTileEntity.cpp
+         NetherReactorTileEntity.cpp
+         FurnaceTileEntity.cpp
+         ChestTileEntity.cpp
+         Generating Code...
+         Compiling...
+         EntityTile.cpp
+         DoorTile.cpp
+         CropTile.cpp
+         ChestTile.cpp
+         BedTile.cpp
+         TickNextTickData.cpp
+         RegionFile.cpp
+         LevelStorageSource.cpp
+         LevelData.cpp
+         FolderMethods.cpp
+         ExternalFileLevelStorageSource.cpp
+         ExternalFileLevelStorage.cpp
+         Region.cpp
+         Path.cpp
+         MobSpawner.cpp
+         Material.cpp
+         LightUpdate.cpp
+         LightLayer.cpp
+         Synth.cpp
+         PerlinNoise.cpp
+         Generating Code...
+         Compiling...
+         ImprovedNoise.cpp
+         RandomLevelSource.cpp
+         LargeFeature.cpp
+         LargeCaveFeature.cpp
+         Feature.cpp
+         DungeonFeature.cpp
+         CanyonFeature.cpp
+         Level.cpp
+         Explosion.cpp
+         Dimension.cpp
+         LevelChunk.cpp
+         BiomeSource.cpp
+         Biome.cpp
+         ShovelItem.cpp
+         PickaxeItem.cpp
+         ItemInstance.cpp
+         Item.cpp
+         HoeItem.cpp
+         HatchetItem.cpp
+         HangingEntityItem.cpp
+         Generating Code...
+         Compiling...
+         DyePowderItem.cpp
+         WeaponRecipes.cpp
+         ToolRecipes.cpp
+         StructureRecipes.cpp
+         Recipes.cpp
+         Recipe.cpp
+         OreRecipes.cpp
+         FurnaceRecipes.cpp
+         ArmorRecipes.cpp
+         BedItem.cpp
+         ArmorItem.cpp
+         FurnaceMenu.cpp
+         FillingContainer.cpp
+         ContainerMenu.cpp
+         BaseContainerMenu.cpp
+         SimpleFoodData.cpp
+         SynchedEntityData.cpp
+         Throwable.cpp
+         Arrow.cpp
+         Player.cpp
+         Generating Code...
+         Compiling...
+         Inventory.cpp
+         PathFinderMob.cpp
+         Painting.cpp
+         Motive.cpp
+         Zombie.cpp
+         Spider.cpp
+         Skeleton.cpp
+         PigZombie.cpp
+         Monster.cpp
+         Creeper.cpp
+         MobCategory.cpp
+         Mob.cpp
+         TripodCamera.cpp
+         PrimedTnt.cpp
+         ItemEntity.cpp
+         FallingTile.cpp
+         HangingEntity.cpp
+         FlyingMob.cpp
+         EntityFactory.cpp
+         Entity.cpp
+         Generating Code...
+         Compiling...
+         WaterAnimal.cpp
+         Sheep.cpp
+         Pig.cpp
+         Cow.cpp
+         Chicken.cpp
+         Animal.cpp
+         MoveControl.cpp
+         AgableMob.cpp
+         Direction.cpp
+         PerfTimer.cpp
+         StringUtils.cpp
+         PerfRenderer.cpp
+         Mth.cpp
+         DataIO.cpp
+         SharedConstants.cpp
+         ServerPlayer.cpp
+         ServerLevel.cpp
+         _FindFirst.cpp
+         WSAStartupSingleton.cpp
+         VariadicSQLParser.cpp
+         Generating Code...
+         Compiling...
+         VariableListDeltaTracker.cpp
+         VariableDeltaSerializer.cpp
+         UDPProxyServer.cpp
+         UDPProxyCoordinator.cpp
+         UDPProxyClient.cpp
+         UDPForwarder.cpp
+         TwoWayAuthentication.cpp
+         ThreadsafePacketLogger.cpp
+         TelnetTransport.cpp
+         TeamBalancer.cpp
+         TCPInterface.cpp
+         TableSerializer.cpp
+         SuperFastHash.cpp
+         StringTable.cpp
+         StringCompressor.cpp
+         SocketLayer.cpp
+         SimpleMutex.cpp
+         SignaledEvent.cpp
+         SHA1.cpp
+         SendToThread.cpp
+         Generating Code...
+         Compiling...
+         SecureHandshake.cpp
+         RPC4Plugin.cpp
+         Router2.cpp
+         ReplicaManager3.cpp
+         ReliabilityLayer.cpp
+         ReadyEvent.cpp
+         rdlmalloc.cpp
+         Rand.cpp
+         RakWString.cpp
+     1>c:\users\юра\desktop\mcpe_gamespace\src\raknet\rakwstring.cpp(256): warning C4996: 'wcsicmp': The POSIX name for this item is deprecated. Instead, use the ISO C++ conformant name: _wcsicmp. See online help for details.
+                 c:\program files (x86)\microsoft visual studio 10.0\vc\include\string.h(390) : see declaration of 'wcsicmp'
+         RakThread.cpp
+         RakString.cpp
+         RakSleep.cpp
+         RakPeer.cpp
+         RakNetTypes.cpp
+         RakNetTransport2.cpp
+         RakNetStatistics.cpp
+         RakNetSocket.cpp
+         RakNetCommandParser.cpp
+         RakMemoryOverride.cpp
+         PluginInterface2.cpp
+         Generating Code...
+         Compiling...
+         PacketOutputWindowLogger.cpp
+         PacketLogger.cpp
+         PacketizedTCP.cpp
+         PacketFileLogger.cpp
+         PacketConsoleLogger.cpp
+         NetworkIDObject.cpp
+         NetworkIDManager.cpp
+         NatTypeDetectionServer.cpp
+         NatTypeDetectionCommon.cpp
+         NatTypeDetectionClient.cpp
+         NatPunchthroughServer.cpp
+         NatPunchthroughClient.cpp
+         MessageFilter.cpp
+         LogCommandParser.cpp
+         LocklessTypes.cpp
+         LinuxStrings.cpp
+         Itoa.cpp
+         IncrementalReadInterface.cpp
+         HTTPConnection.cpp
+         GridSectorizer.cpp
+         Generating Code...
+         Compiling...
+         gettimeofday.cpp
+         GetTime.cpp
+         Gets.cpp
+         Getche.cpp
+         FullyConnectedMesh2.cpp
+         FormatString.cpp
+         FileOperations.cpp
+     1>c:\users\юра\desktop\mcpe_gamespace\src\raknet\fileoperations.cpp(51): warning C4996: 'mkdir': The POSIX name for this item is deprecated. Instead, use the ISO C++ conformant name: _mkdir. See online help for details.
+                 c:\program files (x86)\microsoft visual studio 10.0\vc\include\direct.h(124) : see declaration of 'mkdir'
+     1>c:\users\юра\desktop\mcpe_gamespace\src\raknet\fileoperations.cpp(87): warning C4996: 'mkdir': The POSIX name for this item is deprecated. Instead, use the ISO C++ conformant name: _mkdir. See online help for details.
+                 c:\program files (x86)\microsoft visual studio 10.0\vc\include\direct.h(124) : see declaration of 'mkdir'
+         FileListTransfer.cpp
+         FileList.cpp
+     1>c:\users\юра\desktop\mcpe_gamespace\src\raknet\filelist.cpp(738): warning C4996: 'unlink': The POSIX name for this item is deprecated. Instead, use the ISO C++ conformant name: _unlink. See online help for details.
+                 c:\program files (x86)\microsoft visual studio 10.0\vc\include\stdio.h(299) : see declaration of 'unlink'
+         EpochTimeToString.cpp
+         EncodeClassName.cpp
+         EmailSender.cpp
+         DynDNS.cpp
+         DS_Table.cpp
+         DS_HuffmanEncodingTree.cpp
+         DS_ByteQueue.cpp
+         DS_BytePool.cpp
+         DirectoryDeltaTransfer.cpp
+         DataCompressor.cpp
+         ConsoleServer.cpp
+         Generating Code...
+         Compiling...
+         ConnectionGraph2.cpp
+         CommandParserInterface.cpp
+         CloudServer.cpp
+         CloudCommon.cpp
+         CloudClient.cpp
+         CheckSum.cpp
+         CCRakNetUDT.cpp
+         CCRakNetSlidingWindow.cpp
+         BitStream.cpp
+         time.cpp
+         Multitouch.cpp
+         Mouse.cpp
+         Keyboard.cpp
+         Controller.cpp
+         CThread.cpp
+         Performance.cpp
+         NinecraftApp.cpp
+         ServerSideNetworkHandler.cpp
+         RakNetInstance.cpp
+         PHPDirectoryServer2.cpp
+         Generating Code...
+         Compiling...
+         Packet.cpp
+         NetEventCallback.cpp
+         CommandServer.cpp
+         NATPunchHandler.cpp
+         ClientSideNetworkHandler.cpp
+         Tag.cpp
+         main.cpp
+         I18n.cpp
+         SoundEngine.cpp
+         Sound.cpp
+         TileRenderer.cpp
+         TileEntityRenderer.cpp
+         TileEntityRenderDispatcher.cpp
+         SignRenderer.cpp
+         ChestRenderer.cpp
+         Textures.cpp
+         Tesselator.cpp
+         RenderList.cpp
+         RenderChunk.cpp
+         DynamicTexture.cpp
+         Generating Code...
+         Compiling...
+         LevelRenderer.cpp
+         ItemInHandRenderer.cpp
+         gles.cpp
+         GameRenderer.cpp
+         TripodCameraRenderer.cpp
+         TntRenderer.cpp
+         SheepRenderer.cpp
+         PlayerRenderer.cpp
+         PaintingRenderer.cpp
+         MobRenderer.cpp
+         ItemSpriteRenderer.cpp
+         ItemRenderer.cpp
+         HumanoidMobRenderer.cpp
+         FallingTileRenderer.cpp
+         EntityRenderer.cpp
+         EntityRenderDispatcher.cpp
+         ChickenRenderer.cpp
+         ArrowRenderer.cpp
+         EntityTileRenderer.cpp
+         Frustum.cpp
+         Generating Code...
+         Compiling...
+         Chunk.cpp
+         RemotePlayer.cpp
+         LocalPlayer.cpp
+         TouchScreenInput.cpp
+         KeyboardInput.cpp
+         ParticleEngine.cpp
+         Particle.cpp
+         OptionStrings.cpp
+         OptionsFile.cpp
+         Options.cpp
+         MouseHandler.cpp
+         SheepModel.cpp
+         SheepFurModel.cpp
+         QuadrupedModel.cpp
+         PigModel.cpp
+         HumanoidModel.cpp
+         Polygon.cpp
+         ModelPart.cpp
+         Cube.cpp
+         CowModel.cpp
+         Generating Code...
+         Compiling...
+         ChickenModel.cpp
+         Minecraft.cpp
+         IConfigListener.cpp
+         UploadPhotoScreen.cpp
+         TouchStartMenuScreen.cpp
+         TouchSelectWorldScreen.cpp
+         TouchJoinGameScreen.cpp
+         TouchIngameBlockSelectionScreen.cpp
+         TextEditScreen.cpp
+         StartMenuScreen.cpp
+         SelectWorldScreen.cpp
+         ScreenChooser.cpp
+         RenameMPLevelScreen.cpp
+         ProgressScreen.cpp
+         PauseScreen.cpp
+         OptionsScreen.cpp
+         JoinGameScreen.cpp
+         IngameBlockSelectionScreen.cpp
+         InBedScreen.cpp
+         FurnaceScreen.cpp
+         Generating Code...
+         Compiling...
+         SimpleChooseLevelScreen.cpp
+         DeathScreen.cpp
+         WorkbenchScreen.cpp
+         StonecutterScreen.cpp
+         PaneCraftingScreen.cpp
+         CraftingFilters.cpp
+         ConfirmScreen.cpp
+         ChooseLevelScreen.cpp
+         ChestScreen.cpp
+         GamespacePane.cpp
+         GamespaceWinHttp.cpp
+         Gamespace.cpp
+         WorldEdit.cpp
+         ChatCommands.cpp
+         ChatScreen.cpp
+         ArmorScreen.cpp
+         Screen.cpp
+         GuiComponent.cpp
+         Gui.cpp
+         Font.cpp
+         Generating Code...
+         Compiling...
+         TextBox.cpp
+         ImageButton.cpp
+         SmallButton.cpp
+         Slider.cpp
+         ScrollingPane.cpp
+         ScrolledSelectionList.cpp
+         RolledSelectionListV.cpp
+         RolledSelectionListH.cpp
+         OptionsPane.cpp
+         OptionsItem.cpp
+         OptionsGroup.cpp
+         NinePatch.cpp
+         LargeImageButton.cpp
+         ItemPane.cpp
+         InventoryPane.cpp
+         GuiElementContainer.cpp
+         GuiElement.cpp
+         Button.cpp
+         SurvivalMode.cpp
+         CreativeMode.cpp
+         Generating Code...
+         Compiling...
+         GameMode.cpp
+         CreatorMode.cpp
+         AppPlatform_win32.cpp
+         Generating Code...
+       ManifestResourceCompile:
+         C:\Program Files (x86)\Microsoft SDKs\Windows\v7.0A\bin\rc.exe /nologo /fo"Debug DEMO\MinecraftWin32.exe.embed.manifest.res" "Debug DEMO\MinecraftWin32_manifest.rc" 
+       Link:
+         c:\Program Files (x86)\Microsoft Visual Studio 10.0\VC\bin\link.exe /ERRORREPORT:PROMPT /OUT:"C:\Users\Юра\Desktop\mcpe_gamespace\project\win32\Debug DEMO\MinecraftWin32.exe" /INCREMENTAL /NOLOGO libEGL.lib libGLES_CM.lib ws2_32.lib kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib libpng.lib kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib /MANIFEST /ManifestFile:"Debug DEMO\MinecraftWin32.exe.intermediate.manifest" /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /DEBUG /PDB:"C:\Users\Юра\Desktop\mcpe_gamespace\project\win32\Debug DEMO\MinecraftWin32.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"C:\Users\Юра\Desktop\mcpe_gamespace\project\win32\Debug DEMO\MinecraftWin32.lib" /MACHINE:X86 "Debug DEMO\MinecraftWin32.exe.embed.manifest.res"
+         "Debug DEMO\AppPlatform_win32.obj"
+         "Debug DEMO\CreatorMode.obj"
+         "Debug DEMO\GameMode.obj"
+         "Debug DEMO\CreativeMode.obj"
+         "Debug DEMO\SurvivalMode.obj"
+         "Debug DEMO\Button.obj"
+         "Debug DEMO\GuiElement.obj"
+         "Debug DEMO\GuiElementContainer.obj"
+         "Debug DEMO\InventoryPane.obj"
+         "Debug DEMO\ItemPane.obj"
+         "Debug DEMO\LargeImageButton.obj"
+         "Debug DEMO\NinePatch.obj"
+         "Debug DEMO\OptionsGroup.obj"
+         "Debug DEMO\OptionsItem.obj"
+         "Debug DEMO\OptionsPane.obj"
+         "Debug DEMO\RolledSelectionListH.obj"
+         "Debug DEMO\RolledSelectionListV.obj"
+         "Debug DEMO\ScrolledSelectionList.obj"
+         "Debug DEMO\ScrollingPane.obj"
+         "Debug DEMO\Slider.obj"
+         "Debug DEMO\SmallButton.obj"
+         "Debug DEMO\ImageButton.obj"
+         "Debug DEMO\TextBox.obj"
+         "Debug DEMO\Font.obj"
+         "Debug DEMO\Gui.obj"
+         "Debug DEMO\GuiComponent.obj"
+         "Debug DEMO\Screen.obj"
+         "Debug DEMO\ArmorScreen.obj"
+         "Debug DEMO\ChatScreen.obj"
+         "Debug DEMO\ChatCommands.obj"
+         "Debug DEMO\WorldEdit.obj"
+         "Debug DEMO\Gamespace.obj"
+         "Debug DEMO\GamespaceWinHttp.obj"
+         "Debug DEMO\GamespacePane.obj"
+         "Debug DEMO\ChestScreen.obj"
+         "Debug DEMO\ChooseLevelScreen.obj"
+         "Debug DEMO\ConfirmScreen.obj"
+         "Debug DEMO\CraftingFilters.obj"
+         "Debug DEMO\PaneCraftingScreen.obj"
+         "Debug DEMO\StonecutterScreen.obj"
+         "Debug DEMO\WorkbenchScreen.obj"
+         "Debug DEMO\DeathScreen.obj"
+         "Debug DEMO\SimpleChooseLevelScreen.obj"
+         "Debug DEMO\FurnaceScreen.obj"
+         "Debug DEMO\InBedScreen.obj"
+         "Debug DEMO\IngameBlockSelectionScreen.obj"
+         "Debug DEMO\JoinGameScreen.obj"
+         "Debug DEMO\OptionsScreen.obj"
+         "Debug DEMO\PauseScreen.obj"
+         "Debug DEMO\ProgressScreen.obj"
+         "Debug DEMO\RenameMPLevelScreen.obj"
+         "Debug DEMO\ScreenChooser.obj"
+         "Debug DEMO\SelectWorldScreen.obj"
+         "Debug DEMO\StartMenuScreen.obj"
+         "Debug DEMO\TextEditScreen.obj"
+         "Debug DEMO\TouchIngameBlockSelectionScreen.obj"
+         "Debug DEMO\TouchJoinGameScreen.obj"
+         "Debug DEMO\TouchSelectWorldScreen.obj"
+         "Debug DEMO\TouchStartMenuScreen.obj"
+         "Debug DEMO\UploadPhotoScreen.obj"
+         "Debug DEMO\IConfigListener.obj"
+         "Debug DEMO\Minecraft.obj"
+         "Debug DEMO\ChickenModel.obj"
+         "Debug DEMO\CowModel.obj"
+         "Debug DEMO\Cube.obj"
+         "Debug DEMO\ModelPart.obj"
+         "Debug DEMO\Polygon.obj"
+         "Debug DEMO\HumanoidModel.obj"
+         "Debug DEMO\PigModel.obj"
+         "Debug DEMO\QuadrupedModel.obj"
+         "Debug DEMO\SheepFurModel.obj"
+         "Debug DEMO\SheepModel.obj"
+         "Debug DEMO\MouseHandler.obj"
+         "Debug DEMO\Options.obj"
+         "Debug DEMO\OptionsFile.obj"
+         "Debug DEMO\OptionStrings.obj"
+         "Debug DEMO\Particle.obj"
+         "Debug DEMO\ParticleEngine.obj"
+         "Debug DEMO\KeyboardInput.obj"
+         "Debug DEMO\TouchScreenInput.obj"
+         "Debug DEMO\LocalPlayer.obj"
+         "Debug DEMO\RemotePlayer.obj"
+         "Debug DEMO\Chunk.obj"
+         "Debug DEMO\Frustum.obj"
+         "Debug DEMO\EntityTileRenderer.obj"
+         "Debug DEMO\ArrowRenderer.obj"
+         "Debug DEMO\ChickenRenderer.obj"
+         "Debug DEMO\EntityRenderDispatcher.obj"
+         "Debug DEMO\EntityRenderer.obj"
+         "Debug DEMO\FallingTileRenderer.obj"
+         "Debug DEMO\HumanoidMobRenderer.obj"
+         "Debug DEMO\ItemRenderer.obj"
+         "Debug DEMO\ItemSpriteRenderer.obj"
+         "Debug DEMO\MobRenderer.obj"
+         "Debug DEMO\PaintingRenderer.obj"
+         "Debug DEMO\PlayerRenderer.obj"
+         "Debug DEMO\SheepRenderer.obj"
+         "Debug DEMO\TntRenderer.obj"
+         "Debug DEMO\TripodCameraRenderer.obj"
+         "Debug DEMO\GameRenderer.obj"
+         "Debug DEMO\gles.obj"
+         "Debug DEMO\ItemInHandRenderer.obj"
+         "Debug DEMO\LevelRenderer.obj"
+         "Debug DEMO\DynamicTexture.obj"
+         "Debug DEMO\RenderChunk.obj"
+         "Debug DEMO\RenderList.obj"
+         "Debug DEMO\Tesselator.obj"
+         "Debug DEMO\Textures.obj"
+         "Debug DEMO\ChestRenderer.obj"
+         "Debug DEMO\SignRenderer.obj"
+         "Debug DEMO\TileEntityRenderDispatcher.obj"
+         "Debug DEMO\TileEntityRenderer.obj"
+         "Debug DEMO\TileRenderer.obj"
+         "Debug DEMO\Sound.obj"
+         "Debug DEMO\SoundEngine.obj"
+         "Debug DEMO\I18n.obj"
+         "Debug DEMO\main.obj"
+         "Debug DEMO\Tag.obj"
+         "Debug DEMO\ClientSideNetworkHandler.obj"
+         "Debug DEMO\NATPunchHandler.obj"
+         "Debug DEMO\CommandServer.obj"
+         "Debug DEMO\NetEventCallback.obj"
+         "Debug DEMO\Packet.obj"
+         "Debug DEMO\PHPDirectoryServer2.obj"
+         "Debug DEMO\RakNetInstance.obj"
+         "Debug DEMO\ServerSideNetworkHandler.obj"
+         "Debug DEMO\NinecraftApp.obj"
+         "Debug DEMO\Performance.obj"
+         "Debug DEMO\CThread.obj"
+         "Debug DEMO\Controller.obj"
+         "Debug DEMO\Keyboard.obj"
+         "Debug DEMO\Mouse.obj"
+         "Debug DEMO\Multitouch.obj"
+         "Debug DEMO\time.obj"
+         "Debug DEMO\BitStream.obj"
+         "Debug DEMO\CCRakNetSlidingWindow.obj"
+         "Debug DEMO\CCRakNetUDT.obj"
+         "Debug DEMO\CheckSum.obj"
+         "Debug DEMO\CloudClient.obj"
+         "Debug DEMO\CloudCommon.obj"
+         "Debug DEMO\CloudServer.obj"
+         "Debug DEMO\CommandParserInterface.obj"
+         "Debug DEMO\ConnectionGraph2.obj"
+         "Debug DEMO\ConsoleServer.obj"
+         "Debug DEMO\DataCompressor.obj"
+         "Debug DEMO\DirectoryDeltaTransfer.obj"
+         "Debug DEMO\DS_BytePool.obj"
+         "Debug DEMO\DS_ByteQueue.obj"
+         "Debug DEMO\DS_HuffmanEncodingTree.obj"
+         "Debug DEMO\DS_Table.obj"
+         "Debug DEMO\DynDNS.obj"
+         "Debug DEMO\EmailSender.obj"
+         "Debug DEMO\EncodeClassName.obj"
+         "Debug DEMO\EpochTimeToString.obj"
+         "Debug DEMO\FileList.obj"
+         "Debug DEMO\FileListTransfer.obj"
+         "Debug DEMO\FileOperations.obj"
+         "Debug DEMO\FormatString.obj"
+         "Debug DEMO\FullyConnectedMesh2.obj"
+         "Debug DEMO\Getche.obj"
+         "Debug DEMO\Gets.obj"
+         "Debug DEMO\GetTime.obj"
+         "Debug DEMO\gettimeofday.obj"
+         "Debug DEMO\GridSectorizer.obj"
+         "Debug DEMO\HTTPConnection.obj"
+         "Debug DEMO\IncrementalReadInterface.obj"
+         "Debug DEMO\Itoa.obj"
+         "Debug DEMO\LinuxStrings.obj"
+         "Debug DEMO\LocklessTypes.obj"
+         "Debug DEMO\LogCommandParser.obj"
+         "Debug DEMO\MessageFilter.obj"
+         "Debug DEMO\NatPunchthroughClient.obj"
+         "Debug DEMO\NatPunchthroughServer.obj"
+         "Debug DEMO\NatTypeDetectionClient.obj"
+         "Debug DEMO\NatTypeDetectionCommon.obj"
+         "Debug DEMO\NatTypeDetectionServer.obj"
+         "Debug DEMO\NetworkIDManager.obj"
+         "Debug DEMO\NetworkIDObject.obj"
+         "Debug DEMO\PacketConsoleLogger.obj"
+         "Debug DEMO\PacketFileLogger.obj"
+         "Debug DEMO\PacketizedTCP.obj"
+         "Debug DEMO\PacketLogger.obj"
+         "Debug DEMO\PacketOutputWindowLogger.obj"
+         "Debug DEMO\PluginInterface2.obj"
+         "Debug DEMO\RakMemoryOverride.obj"
+         "Debug DEMO\RakNetCommandParser.obj"
+         "Debug DEMO\RakNetSocket.obj"
+         "Debug DEMO\RakNetStatistics.obj"
+         "Debug DEMO\RakNetTransport2.obj"
+         "Debug DEMO\RakNetTypes.obj"
+         "Debug DEMO\RakPeer.obj"
+         "Debug DEMO\RakSleep.obj"
+         "Debug DEMO\RakString.obj"
+         "Debug DEMO\RakThread.obj"
+         "Debug DEMO\RakWString.obj"
+         "Debug DEMO\Rand.obj"
+         "Debug DEMO\rdlmalloc.obj"
+         "Debug DEMO\ReadyEvent.obj"
+         "Debug DEMO\ReliabilityLayer.obj"
+         "Debug DEMO\ReplicaManager3.obj"
+         "Debug DEMO\Router2.obj"
+         "Debug DEMO\RPC4Plugin.obj"
+         "Debug DEMO\SecureHandshake.obj"
+         "Debug DEMO\SendToThread.obj"
+         "Debug DEMO\SHA1.obj"
+         "Debug DEMO\SignaledEvent.obj"
+         "Debug DEMO\SimpleMutex.obj"
+         "Debug DEMO\SocketLayer.obj"
+         "Debug DEMO\StringCompressor.obj"
+         "Debug DEMO\StringTable.obj"
+         "Debug DEMO\SuperFastHash.obj"
+         "Debug DEMO\TableSerializer.obj"
+         "Debug DEMO\TCPInterface.obj"
+         "Debug DEMO\TeamBalancer.obj"
+         "Debug DEMO\TelnetTransport.obj"
+         "Debug DEMO\ThreadsafePacketLogger.obj"
+         "Debug DEMO\TwoWayAuthentication.obj"
+         "Debug DEMO\UDPForwarder.obj"
+         "Debug DEMO\UDPProxyClient.obj"
+         "Debug DEMO\UDPProxyCoordinator.obj"
+         "Debug DEMO\UDPProxyServer.obj"
+         "Debug DEMO\VariableDeltaSerializer.obj"
+         "Debug DEMO\VariableListDeltaTracker.obj"
+         "Debug DEMO\VariadicSQLParser.obj"
+         "Debug DEMO\WSAStartupSingleton.obj"
+         "Debug DEMO\_FindFirst.obj"
+         "Debug DEMO\ServerLevel.obj"
+         "Debug DEMO\ServerPlayer.obj"
+         "Debug DEMO\SharedConstants.obj"
+         "Debug DEMO\DataIO.obj"
+         "Debug DEMO\Mth.obj"
+         "Debug DEMO\PerfRenderer.obj"
+         "Debug DEMO\StringUtils.obj"
+         "Debug DEMO\PerfTimer.obj"
+         "Debug DEMO\Direction.obj"
+         "Debug DEMO\AgableMob.obj"
+         "Debug DEMO\MoveControl.obj"
+         "Debug DEMO\Animal.obj"
+         "Debug DEMO\Chicken.obj"
+         "Debug DEMO\Cow.obj"
+         "Debug DEMO\Pig.obj"
+         "Debug DEMO\Sheep.obj"
+         "Debug DEMO\WaterAnimal.obj"
+         "Debug DEMO\Entity.obj"
+         "Debug DEMO\EntityFactory.obj"
+         "Debug DEMO\FlyingMob.obj"
+         "Debug DEMO\HangingEntity.obj"
+         "Debug DEMO\FallingTile.obj"
+         "Debug DEMO\ItemEntity.obj"
+         "Debug DEMO\PrimedTnt.obj"
+         "Debug DEMO\TripodCamera.obj"
+         "Debug DEMO\Mob.obj"
+         "Debug DEMO\MobCategory.obj"
+         "Debug DEMO\Creeper.obj"
+         "Debug DEMO\Monster.obj"
+         "Debug DEMO\PigZombie.obj"
+         "Debug DEMO\Skeleton.obj"
+         "Debug DEMO\Spider.obj"
+         "Debug DEMO\Zombie.obj"
+         "Debug DEMO\Motive.obj"
+         "Debug DEMO\Painting.obj"
+         "Debug DEMO\PathFinderMob.obj"
+         "Debug DEMO\Inventory.obj"
+         "Debug DEMO\Player.obj"
+         "Debug DEMO\Arrow.obj"
+         "Debug DEMO\Throwable.obj"
+         "Debug DEMO\SynchedEntityData.obj"
+         "Debug DEMO\SimpleFoodData.obj"
+         "Debug DEMO\BaseContainerMenu.obj"
+         "Debug DEMO\ContainerMenu.obj"
+         "Debug DEMO\FillingContainer.obj"
+         "Debug DEMO\FurnaceMenu.obj"
+         "Debug DEMO\ArmorItem.obj"
+         "Debug DEMO\BedItem.obj"
+         "Debug DEMO\ArmorRecipes.obj"
+         "Debug DEMO\FurnaceRecipes.obj"
+         "Debug DEMO\OreRecipes.obj"
+         "Debug DEMO\Recipe.obj"
+         "Debug DEMO\Recipes.obj"
+         "Debug DEMO\StructureRecipes.obj"
+         "Debug DEMO\ToolRecipes.obj"
+         "Debug DEMO\WeaponRecipes.obj"
+         "Debug DEMO\DyePowderItem.obj"
+         "Debug DEMO\HangingEntityItem.obj"
+         "Debug DEMO\HatchetItem.obj"
+         "Debug DEMO\HoeItem.obj"
+         "Debug DEMO\Item.obj"
+         "Debug DEMO\ItemInstance.obj"
+         "Debug DEMO\PickaxeItem.obj"
+         "Debug DEMO\ShovelItem.obj"
+         "Debug DEMO\Biome.obj"
+         "Debug DEMO\BiomeSource.obj"
+         "Debug DEMO\LevelChunk.obj"
+         "Debug DEMO\Dimension.obj"
+         "Debug DEMO\Explosion.obj"
+         "Debug DEMO\Level.obj"
+         "Debug DEMO\CanyonFeature.obj"
+         "Debug DEMO\DungeonFeature.obj"
+         "Debug DEMO\Feature.obj"
+         "Debug DEMO\LargeCaveFeature.obj"
+         "Debug DEMO\LargeFeature.obj"
+         "Debug DEMO\RandomLevelSource.obj"
+         "Debug DEMO\ImprovedNoise.obj"
+         "Debug DEMO\PerlinNoise.obj"
+         "Debug DEMO\Synth.obj"
+         "Debug DEMO\LightLayer.obj"
+         "Debug DEMO\LightUpdate.obj"
+         "Debug DEMO\Material.obj"
+         "Debug DEMO\MobSpawner.obj"
+         "Debug DEMO\Path.obj"
+         "Debug DEMO\Region.obj"
+         "Debug DEMO\ExternalFileLevelStorage.obj"
+         "Debug DEMO\ExternalFileLevelStorageSource.obj"
+         "Debug DEMO\FolderMethods.obj"
+         "Debug DEMO\LevelData.obj"
+         "Debug DEMO\LevelStorageSource.obj"
+         "Debug DEMO\RegionFile.obj"
+         "Debug DEMO\TickNextTickData.obj"
+         "Debug DEMO\BedTile.obj"
+         "Debug DEMO\ChestTile.obj"
+         "Debug DEMO\CropTile.obj"
+         "Debug DEMO\DoorTile.obj"
+         "Debug DEMO\EntityTile.obj"
+         "Debug DEMO\ChestTileEntity.obj"
+         "Debug DEMO\FurnaceTileEntity.obj"
+         "Debug DEMO\NetherReactorTileEntity.obj"
+         "Debug DEMO\SignTileEntity.obj"
+         "Debug DEMO\TileEntity.obj"
+         "Debug DEMO\FurnaceTile.obj"
+         "Debug DEMO\GrassTile.obj"
+         "Debug DEMO\HeavyTile.obj"
+         "Debug DEMO\LightGemTile.obj"
+         "Debug DEMO\MelonTile.obj"
+         "Debug DEMO\Mushroom.obj"
+         "Debug DEMO\NetherReactor.obj"
+         "Debug DEMO\NetherReactorPattern.obj"
+         "Debug DEMO\StairTile.obj"
+         "Debug DEMO\StemTile.obj"
+         "Debug DEMO\StoneSlabTile.obj"
+         "Debug DEMO\TallGrass.obj"
+         "Debug DEMO\Tile.obj"
+         "Debug DEMO\TrapDoorTile.obj"
+         "Debug DEMO\HitResult.obj"
+            Creating library C:\Users\Юра\Desktop\mcpe_gamespace\project\win32\Debug DEMO\MinecraftWin32.lib and object C:\Users\Юра\Desktop\mcpe_gamespace\project\win32\Debug DEMO\MinecraftWin32.exp
+       Manifest:
+         C:\Program Files (x86)\Microsoft SDKs\Windows\v7.0A\bin\mt.exe /nologo /verbose /out:"Debug DEMO\MinecraftWin32.exe.embed.manifest" /manifest "Debug DEMO\MinecraftWin32.exe.intermediate.manifest"
+         C:\Program Files (x86)\Microsoft SDKs\Windows\v7.0A\bin\rc.exe /nologo /fo"Debug DEMO\MinecraftWin32.exe.embed.manifest.res" "Debug DEMO\MinecraftWin32_manifest.rc" 
+       LinkEmbedManifest:
+         c:\Program Files (x86)\Microsoft Visual Studio 10.0\VC\bin\link.exe /ERRORREPORT:PROMPT /OUT:"C:\Users\Юра\Desktop\mcpe_gamespace\project\win32\Debug DEMO\MinecraftWin32.exe" /INCREMENTAL /NOLOGO libEGL.lib libGLES_CM.lib ws2_32.lib kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib libpng.lib kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib /MANIFEST /ManifestFile:"Debug DEMO\MinecraftWin32.exe.intermediate.manifest" /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /DEBUG /PDB:"C:\Users\Юра\Desktop\mcpe_gamespace\project\win32\Debug DEMO\MinecraftWin32.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"C:\Users\Юра\Desktop\mcpe_gamespace\project\win32\Debug DEMO\MinecraftWin32.lib" /MACHINE:X86 "Debug DEMO\MinecraftWin32.exe.embed.manifest.res"
+         "Debug DEMO\AppPlatform_win32.obj"
+         "Debug DEMO\CreatorMode.obj"
+         "Debug DEMO\GameMode.obj"
+         "Debug DEMO\CreativeMode.obj"
+         "Debug DEMO\SurvivalMode.obj"
+         "Debug DEMO\Button.obj"
+         "Debug DEMO\GuiElement.obj"
+         "Debug DEMO\GuiElementContainer.obj"
+         "Debug DEMO\InventoryPane.obj"
+         "Debug DEMO\ItemPane.obj"
+         "Debug DEMO\LargeImageButton.obj"
+         "Debug DEMO\NinePatch.obj"
+         "Debug DEMO\OptionsGroup.obj"
+         "Debug DEMO\OptionsItem.obj"
+         "Debug DEMO\OptionsPane.obj"
+         "Debug DEMO\RolledSelectionListH.obj"
+         "Debug DEMO\RolledSelectionListV.obj"
+         "Debug DEMO\ScrolledSelectionList.obj"
+         "Debug DEMO\ScrollingPane.obj"
+         "Debug DEMO\Slider.obj"
+         "Debug DEMO\SmallButton.obj"
+         "Debug DEMO\ImageButton.obj"
+         "Debug DEMO\TextBox.obj"
+         "Debug DEMO\Font.obj"
+         "Debug DEMO\Gui.obj"
+         "Debug DEMO\GuiComponent.obj"
+         "Debug DEMO\Screen.obj"
+         "Debug DEMO\ArmorScreen.obj"
+         "Debug DEMO\ChatScreen.obj"
+         "Debug DEMO\ChatCommands.obj"
+         "Debug DEMO\WorldEdit.obj"
+         "Debug DEMO\Gamespace.obj"
+         "Debug DEMO\GamespaceWinHttp.obj"
+         "Debug DEMO\GamespacePane.obj"
+         "Debug DEMO\ChestScreen.obj"
+         "Debug DEMO\ChooseLevelScreen.obj"
+         "Debug DEMO\ConfirmScreen.obj"
+         "Debug DEMO\CraftingFilters.obj"
+         "Debug DEMO\PaneCraftingScreen.obj"
+         "Debug DEMO\StonecutterScreen.obj"
+         "Debug DEMO\WorkbenchScreen.obj"
+         "Debug DEMO\DeathScreen.obj"
+         "Debug DEMO\SimpleChooseLevelScreen.obj"
+         "Debug DEMO\FurnaceScreen.obj"
+         "Debug DEMO\InBedScreen.obj"
+         "Debug DEMO\IngameBlockSelectionScreen.obj"
+         "Debug DEMO\JoinGameScreen.obj"
+         "Debug DEMO\OptionsScreen.obj"
+         "Debug DEMO\PauseScreen.obj"
+         "Debug DEMO\ProgressScreen.obj"
+         "Debug DEMO\RenameMPLevelScreen.obj"
+         "Debug DEMO\ScreenChooser.obj"
+         "Debug DEMO\SelectWorldScreen.obj"
+         "Debug DEMO\StartMenuScreen.obj"
+         "Debug DEMO\TextEditScreen.obj"
+         "Debug DEMO\TouchIngameBlockSelectionScreen.obj"
+         "Debug DEMO\TouchJoinGameScreen.obj"
+         "Debug DEMO\TouchSelectWorldScreen.obj"
+         "Debug DEMO\TouchStartMenuScreen.obj"
+         "Debug DEMO\UploadPhotoScreen.obj"
+         "Debug DEMO\IConfigListener.obj"
+         "Debug DEMO\Minecraft.obj"
+         "Debug DEMO\ChickenModel.obj"
+         "Debug DEMO\CowModel.obj"
+         "Debug DEMO\Cube.obj"
+         "Debug DEMO\ModelPart.obj"
+         "Debug DEMO\Polygon.obj"
+         "Debug DEMO\HumanoidModel.obj"
+         "Debug DEMO\PigModel.obj"
+         "Debug DEMO\QuadrupedModel.obj"
+         "Debug DEMO\SheepFurModel.obj"
+         "Debug DEMO\SheepModel.obj"
+         "Debug DEMO\MouseHandler.obj"
+         "Debug DEMO\Options.obj"
+         "Debug DEMO\OptionsFile.obj"
+         "Debug DEMO\OptionStrings.obj"
+         "Debug DEMO\Particle.obj"
+         "Debug DEMO\ParticleEngine.obj"
+         "Debug DEMO\KeyboardInput.obj"
+         "Debug DEMO\TouchScreenInput.obj"
+         "Debug DEMO\LocalPlayer.obj"
+         "Debug DEMO\RemotePlayer.obj"
+         "Debug DEMO\Chunk.obj"
+         "Debug DEMO\Frustum.obj"
+         "Debug DEMO\EntityTileRenderer.obj"
+         "Debug DEMO\ArrowRenderer.obj"
+         "Debug DEMO\ChickenRenderer.obj"
+         "Debug DEMO\EntityRenderDispatcher.obj"
+         "Debug DEMO\EntityRenderer.obj"
+         "Debug DEMO\FallingTileRenderer.obj"
+         "Debug DEMO\HumanoidMobRenderer.obj"
+         "Debug DEMO\ItemRenderer.obj"
+         "Debug DEMO\ItemSpriteRenderer.obj"
+         "Debug DEMO\MobRenderer.obj"
+         "Debug DEMO\PaintingRenderer.obj"
+         "Debug DEMO\PlayerRenderer.obj"
+         "Debug DEMO\SheepRenderer.obj"
+         "Debug DEMO\TntRenderer.obj"
+         "Debug DEMO\TripodCameraRenderer.obj"
+         "Debug DEMO\GameRenderer.obj"
+         "Debug DEMO\gles.obj"
+         "Debug DEMO\ItemInHandRenderer.obj"
+         "Debug DEMO\LevelRenderer.obj"
+         "Debug DEMO\DynamicTexture.obj"
+         "Debug DEMO\RenderChunk.obj"
+         "Debug DEMO\RenderList.obj"
+         "Debug DEMO\Tesselator.obj"
+         "Debug DEMO\Textures.obj"
+         "Debug DEMO\ChestRenderer.obj"
+         "Debug DEMO\SignRenderer.obj"
+         "Debug DEMO\TileEntityRenderDispatcher.obj"
+         "Debug DEMO\TileEntityRenderer.obj"
+         "Debug DEMO\TileRenderer.obj"
+         "Debug DEMO\Sound.obj"
+         "Debug DEMO\SoundEngine.obj"
+         "Debug DEMO\I18n.obj"
+         "Debug DEMO\main.obj"
+         "Debug DEMO\Tag.obj"
+         "Debug DEMO\ClientSideNetworkHandler.obj"
+         "Debug DEMO\NATPunchHandler.obj"
+         "Debug DEMO\CommandServer.obj"
+         "Debug DEMO\NetEventCallback.obj"
+         "Debug DEMO\Packet.obj"
+         "Debug DEMO\PHPDirectoryServer2.obj"
+         "Debug DEMO\RakNetInstance.obj"
+         "Debug DEMO\ServerSideNetworkHandler.obj"
+         "Debug DEMO\NinecraftApp.obj"
+         "Debug DEMO\Performance.obj"
+         "Debug DEMO\CThread.obj"
+         "Debug DEMO\Controller.obj"
+         "Debug DEMO\Keyboard.obj"
+         "Debug DEMO\Mouse.obj"
+         "Debug DEMO\Multitouch.obj"
+         "Debug DEMO\time.obj"
+         "Debug DEMO\BitStream.obj"
+         "Debug DEMO\CCRakNetSlidingWindow.obj"
+         "Debug DEMO\CCRakNetUDT.obj"
+         "Debug DEMO\CheckSum.obj"
+         "Debug DEMO\CloudClient.obj"
+         "Debug DEMO\CloudCommon.obj"
+         "Debug DEMO\CloudServer.obj"
+         "Debug DEMO\CommandParserInterface.obj"
+         "Debug DEMO\ConnectionGraph2.obj"
+         "Debug DEMO\ConsoleServer.obj"
+         "Debug DEMO\DataCompressor.obj"
+         "Debug DEMO\DirectoryDeltaTransfer.obj"
+         "Debug DEMO\DS_BytePool.obj"
+         "Debug DEMO\DS_ByteQueue.obj"
+         "Debug DEMO\DS_HuffmanEncodingTree.obj"
+         "Debug DEMO\DS_Table.obj"
+         "Debug DEMO\DynDNS.obj"
+         "Debug DEMO\EmailSender.obj"
+         "Debug DEMO\EncodeClassName.obj"
+         "Debug DEMO\EpochTimeToString.obj"
+         "Debug DEMO\FileList.obj"
+         "Debug DEMO\FileListTransfer.obj"
+         "Debug DEMO\FileOperations.obj"
+         "Debug DEMO\FormatString.obj"
+         "Debug DEMO\FullyConnectedMesh2.obj"
+         "Debug DEMO\Getche.obj"
+         "Debug DEMO\Gets.obj"
+         "Debug DEMO\GetTime.obj"
+         "Debug DEMO\gettimeofday.obj"
+         "Debug DEMO\GridSectorizer.obj"
+         "Debug DEMO\HTTPConnection.obj"
+         "Debug DEMO\IncrementalReadInterface.obj"
+         "Debug DEMO\Itoa.obj"
+         "Debug DEMO\LinuxStrings.obj"
+         "Debug DEMO\LocklessTypes.obj"
+         "Debug DEMO\LogCommandParser.obj"
+         "Debug DEMO\MessageFilter.obj"
+         "Debug DEMO\NatPunchthroughClient.obj"
+         "Debug DEMO\NatPunchthroughServer.obj"
+         "Debug DEMO\NatTypeDetectionClient.obj"
+         "Debug DEMO\NatTypeDetectionCommon.obj"
+         "Debug DEMO\NatTypeDetectionServer.obj"
+         "Debug DEMO\NetworkIDManager.obj"
+         "Debug DEMO\NetworkIDObject.obj"
+         "Debug DEMO\PacketConsoleLogger.obj"
+         "Debug DEMO\PacketFileLogger.obj"
+         "Debug DEMO\PacketizedTCP.obj"
+         "Debug DEMO\PacketLogger.obj"
+         "Debug DEMO\PacketOutputWindowLogger.obj"
+         "Debug DEMO\PluginInterface2.obj"
+         "Debug DEMO\RakMemoryOverride.obj"
+         "Debug DEMO\RakNetCommandParser.obj"
+         "Debug DEMO\RakNetSocket.obj"
+         "Debug DEMO\RakNetStatistics.obj"
+         "Debug DEMO\RakNetTransport2.obj"
+         "Debug DEMO\RakNetTypes.obj"
+         "Debug DEMO\RakPeer.obj"
+         "Debug DEMO\RakSleep.obj"
+         "Debug DEMO\RakString.obj"
+         "Debug DEMO\RakThread.obj"
+         "Debug DEMO\RakWString.obj"
+         "Debug DEMO\Rand.obj"
+         "Debug DEMO\rdlmalloc.obj"
+         "Debug DEMO\ReadyEvent.obj"
+         "Debug DEMO\ReliabilityLayer.obj"
+         "Debug DEMO\ReplicaManager3.obj"
+         "Debug DEMO\Router2.obj"
+         "Debug DEMO\RPC4Plugin.obj"
+         "Debug DEMO\SecureHandshake.obj"
+         "Debug DEMO\SendToThread.obj"
+         "Debug DEMO\SHA1.obj"
+         "Debug DEMO\SignaledEvent.obj"
+         "Debug DEMO\SimpleMutex.obj"
+         "Debug DEMO\SocketLayer.obj"
+         "Debug DEMO\StringCompressor.obj"
+         "Debug DEMO\StringTable.obj"
+         "Debug DEMO\SuperFastHash.obj"
+         "Debug DEMO\TableSerializer.obj"
+         "Debug DEMO\TCPInterface.obj"
+         "Debug DEMO\TeamBalancer.obj"
+         "Debug DEMO\TelnetTransport.obj"
+         "Debug DEMO\ThreadsafePacketLogger.obj"
+         "Debug DEMO\TwoWayAuthentication.obj"
+         "Debug DEMO\UDPForwarder.obj"
+         "Debug DEMO\UDPProxyClient.obj"
+         "Debug DEMO\UDPProxyCoordinator.obj"
+         "Debug DEMO\UDPProxyServer.obj"
+         "Debug DEMO\VariableDeltaSerializer.obj"
+         "Debug DEMO\VariableListDeltaTracker.obj"
+         "Debug DEMO\VariadicSQLParser.obj"
+         "Debug DEMO\WSAStartupSingleton.obj"
+         "Debug DEMO\_FindFirst.obj"
+         "Debug DEMO\ServerLevel.obj"
+         "Debug DEMO\ServerPlayer.obj"
+         "Debug DEMO\SharedConstants.obj"
+         "Debug DEMO\DataIO.obj"
+         "Debug DEMO\Mth.obj"
+         "Debug DEMO\PerfRenderer.obj"
+         "Debug DEMO\StringUtils.obj"
+         "Debug DEMO\PerfTimer.obj"
+         "Debug DEMO\Direction.obj"
+         "Debug DEMO\AgableMob.obj"
+         "Debug DEMO\MoveControl.obj"
+         "Debug DEMO\Animal.obj"
+         "Debug DEMO\Chicken.obj"
+         "Debug DEMO\Cow.obj"
+         "Debug DEMO\Pig.obj"
+         "Debug DEMO\Sheep.obj"
+         "Debug DEMO\WaterAnimal.obj"
+         "Debug DEMO\Entity.obj"
+         "Debug DEMO\EntityFactory.obj"
+         "Debug DEMO\FlyingMob.obj"
+         "Debug DEMO\HangingEntity.obj"
+         "Debug DEMO\FallingTile.obj"
+         "Debug DEMO\ItemEntity.obj"
+         "Debug DEMO\PrimedTnt.obj"
+         "Debug DEMO\TripodCamera.obj"
+         "Debug DEMO\Mob.obj"
+         "Debug DEMO\MobCategory.obj"
+         "Debug DEMO\Creeper.obj"
+         "Debug DEMO\Monster.obj"
+         "Debug DEMO\PigZombie.obj"
+         "Debug DEMO\Skeleton.obj"
+         "Debug DEMO\Spider.obj"
+         "Debug DEMO\Zombie.obj"
+         "Debug DEMO\Motive.obj"
+         "Debug DEMO\Painting.obj"
+         "Debug DEMO\PathFinderMob.obj"
+         "Debug DEMO\Inventory.obj"
+         "Debug DEMO\Player.obj"
+         "Debug DEMO\Arrow.obj"
+         "Debug DEMO\Throwable.obj"
+         "Debug DEMO\SynchedEntityData.obj"
+         "Debug DEMO\SimpleFoodData.obj"
+         "Debug DEMO\BaseContainerMenu.obj"
+         "Debug DEMO\ContainerMenu.obj"
+         "Debug DEMO\FillingContainer.obj"
+         "Debug DEMO\FurnaceMenu.obj"
+         "Debug DEMO\ArmorItem.obj"
+         "Debug DEMO\BedItem.obj"
+         "Debug DEMO\ArmorRecipes.obj"
+         "Debug DEMO\FurnaceRecipes.obj"
+         "Debug DEMO\OreRecipes.obj"
+         "Debug DEMO\Recipe.obj"
+         "Debug DEMO\Recipes.obj"
+         "Debug DEMO\StructureRecipes.obj"
+         "Debug DEMO\ToolRecipes.obj"
+         "Debug DEMO\WeaponRecipes.obj"
+         "Debug DEMO\DyePowderItem.obj"
+         "Debug DEMO\HangingEntityItem.obj"
+         "Debug DEMO\HatchetItem.obj"
+         "Debug DEMO\HoeItem.obj"
+         "Debug DEMO\Item.obj"
+         "Debug DEMO\ItemInstance.obj"
+         "Debug DEMO\PickaxeItem.obj"
+         "Debug DEMO\ShovelItem.obj"
+         "Debug DEMO\Biome.obj"
+         "Debug DEMO\BiomeSource.obj"
+         "Debug DEMO\LevelChunk.obj"
+         "Debug DEMO\Dimension.obj"
+         "Debug DEMO\Explosion.obj"
+         "Debug DEMO\Level.obj"
+         "Debug DEMO\CanyonFeature.obj"
+         "Debug DEMO\DungeonFeature.obj"
+         "Debug DEMO\Feature.obj"
+         "Debug DEMO\LargeCaveFeature.obj"
+         "Debug DEMO\LargeFeature.obj"
+         "Debug DEMO\RandomLevelSource.obj"
+         "Debug DEMO\ImprovedNoise.obj"
+         "Debug DEMO\PerlinNoise.obj"
+         "Debug DEMO\Synth.obj"
+         "Debug DEMO\LightLayer.obj"
+         "Debug DEMO\LightUpdate.obj"
+         "Debug DEMO\Material.obj"
+         "Debug DEMO\MobSpawner.obj"
+         "Debug DEMO\Path.obj"
+         "Debug DEMO\Region.obj"
+         "Debug DEMO\ExternalFileLevelStorage.obj"
+         "Debug DEMO\ExternalFileLevelStorageSource.obj"
+         "Debug DEMO\FolderMethods.obj"
+         "Debug DEMO\LevelData.obj"
+         "Debug DEMO\LevelStorageSource.obj"
+         "Debug DEMO\RegionFile.obj"
+         "Debug DEMO\TickNextTickData.obj"
+         "Debug DEMO\BedTile.obj"
+         "Debug DEMO\ChestTile.obj"
+         "Debug DEMO\CropTile.obj"
+         "Debug DEMO\DoorTile.obj"
+         "Debug DEMO\EntityTile.obj"
+         "Debug DEMO\ChestTileEntity.obj"
+         "Debug DEMO\FurnaceTileEntity.obj"
+         "Debug DEMO\NetherReactorTileEntity.obj"
+         "Debug DEMO\SignTileEntity.obj"
+         "Debug DEMO\TileEntity.obj"
+         "Debug DEMO\FurnaceTile.obj"
+         "Debug DEMO\GrassTile.obj"
+         "Debug DEMO\HeavyTile.obj"
+         "Debug DEMO\LightGemTile.obj"
+         "Debug DEMO\MelonTile.obj"
+         "Debug DEMO\Mushroom.obj"
+         "Debug DEMO\NetherReactor.obj"
+         "Debug DEMO\NetherReactorPattern.obj"
+         "Debug DEMO\StairTile.obj"
+         "Debug DEMO\StemTile.obj"
+         "Debug DEMO\StoneSlabTile.obj"
+         "Debug DEMO\TallGrass.obj"
+         "Debug DEMO\Tile.obj"
+         "Debug DEMO\TrapDoorTile.obj"
+         "Debug DEMO\HitResult.obj"
+            Creating library C:\Users\Юра\Desktop\mcpe_gamespace\project\win32\Debug DEMO\MinecraftWin32.lib and object C:\Users\Юра\Desktop\mcpe_gamespace\project\win32\Debug DEMO\MinecraftWin32.exp
+         MinecraftWin32.vcxproj -> C:\Users\Юра\Desktop\mcpe_gamespace\project\win32\Debug DEMO\MinecraftWin32.exe
+     1>Done Building Project "C:\Users\Юра\Desktop\mcpe_gamespace\project\win32\MinecraftWin32.vcxproj" (Build target(s)).
+
+Build succeeded.
+
+Time Elapsed 00:09:16.19
