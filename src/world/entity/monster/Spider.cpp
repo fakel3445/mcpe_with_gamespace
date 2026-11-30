@@ -1,6 +1,7 @@
 #include "Spider.h"
 #include "../../item/Item.h"
 #include "../../level/Level.h"
+#include "../player/Player.h"
 #include "../../../util/Mth.h"
 
 Spider::Spider( Level* level )
@@ -68,7 +69,9 @@ bool Spider::makeStepSound() {
 Entity* Spider::findAttackTarget() {
 	float br = getBrightness(1);
 	if (br < 0.5f) {
-		return level->getNearestPlayer(this, 16);
+		Player* pl = level->getNearestPlayer(this, 16);
+		if (pl && pl->abilities.invulnerable) return NULL;
+		return pl;
 	}
 	return NULL;
 }

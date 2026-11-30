@@ -59,7 +59,7 @@ Entity* Monster::findAttackTarget()
 	//Player* player = level->getNearestAttackablePlayer(this, 16);
 	Player* player = level->getNearestPlayer(this, 16);
 	//LOGI("playuer: %p\n", player);
-	if (player != NULL && canSee(player)) return player;
+	if (player != NULL && !player->abilities.invulnerable && canSee(player)) return player;
 	return NULL;
 }
 

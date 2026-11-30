@@ -5,6 +5,7 @@
 #include "../../level/tile/StoneSlabTile.h"
 #include "../../item/DyePowderItem.h"
 #include "../../item/crafting/Recipe.h"
+#include "../../../nbt/CompoundTag.h"
 #include "../../item/CoalItem.h"
 #include "../../level/tile/SandStoneTile.h"
 
@@ -14,13 +15,32 @@ Inventory::Inventory( Player* player, bool creativeMode )
 			ContainerType::INVENTORY,
 			creativeMode),
 	player(player),
-	selected(0)
+	selected(0),
+	survivalStash(NULL)
 {
 	setupDefault();
 	compressLinkedSlotList(0);
 }
 
+void Inventory::switchMode(bool creative) {
+	if (creative == _isCreative) return;
+	if (creative) {
+		delete survivalStash;
+		survivalStash = save(new ListTag());
+		_isCreative = true;
+		clearInventoryWithDefault();
+	} else {
+		_isCreative = false;
+		clearInventory();
+		if (survivalStash) { load(survivalStash); delete survivalStash; survivalStash = NULL; }
+		else setupDefault();
+	}
+	selected = 0;
+	compressLinkedSlotList(0);
+}
+
 Inventory::~Inventory() {
+	delete survivalStash;
 }
 
 ItemInstance* Inventory::getSelected() {
@@ -112,8 +132,8 @@ void Inventory::setupDefault() {
 		addItem(new ItemInstance((Tile*)Tile::leaves, 1, 2));
 		addItem(new ItemInstance(Tile::stoneSlabHalf));
 	} else {
-#if defined(WIN32)
-		// Survival
+#if defined(WIN32) && defined(_DEBUG)
+		// Survival (test items: Debug builds only)
 		addItem(new ItemInstance((Item*)Item::shears));
 		addItem(new ItemInstance(Tile::redBrick));
 		addItem(new ItemInstance(Tile::glass));

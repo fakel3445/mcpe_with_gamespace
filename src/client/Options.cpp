@@ -72,8 +72,13 @@ void Options::initDefaultValues() {
 	keyDrop  = KeyMapping("key.drop", Keyboard::KEY_Q);
 	keyChat  = KeyMapping("key.chat", Keyboard::KEY_T);
 	keyFog   = KeyMapping("key.fog", Keyboard::KEY_F);
+#if defined(WIN32) && !defined(_DEBUG)
+	keyDestroy=KeyMapping("key.destroy", 0); // keyboard dig/use keys: Debug builds only
+	keyUse   = KeyMapping("key.use", 0);
+#else
 	keyDestroy=KeyMapping("key.destroy", 88); // @todo @fix
 	keyUse   = KeyMapping("key.use", Keyboard::KEY_U);
+#endif
 #endif
 
 	//const int Unused = 99999;

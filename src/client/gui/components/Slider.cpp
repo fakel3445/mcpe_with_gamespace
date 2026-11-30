@@ -44,14 +44,14 @@ void Slider::render( Minecraft* minecraft, int xm, int ym ) {
 
 	minecraft->textures->loadAndBindTexture("gui/touchgui.png");
 	glColor4f2(1, 1, 1, 1);
-	blit(x, y, 66, 0, width, h, 66, 26);               // track
+	blit(x, y + 4, 66, 0, width, h - 8, 66, 26);       // track (thin)
 
 	if (knobCenter > x + 2)
-		fill(x + 2, y + 3, knobCenter, y + h - 3, 0xff3f9a3f); // filled part
+		fill(x + 2, y + 6, knobCenter, y + h - 6, 0xff3f9a3f); // filled part
 	if (sliderType == SliderStep && numSteps > 1) {
 		for (int a = 0; a < numSteps; ++a) {
 			int tx = start + a * travel / (numSteps - 1);
-			fill(tx, y + 4, tx + 1, y + h - 4, 0x90ffffff);
+			fill(tx, y + 5, tx + 1, y + h - 5, 0x90ffffff);
 		}
 	}
 

@@ -24,6 +24,8 @@ public:
 	~Inventory();
 
 	void clearInventoryWithDefault();
+	bool isCreative() const { return _isCreative; }
+	void switchMode(bool creative);
 	//
 	// Selection slots
 	//
@@ -51,6 +53,7 @@ public:
 	//ItemList armor;
 
     int selected;
+	ListTag* survivalStash;
     Player* player;
 };
 

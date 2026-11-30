@@ -984,7 +984,11 @@ void Minecraft::tickInput() {
 
 			#ifndef RPI
 				// 82 = Android "menu/back" button, ESC = PC keyboard
+			#if defined(WIN32) && !defined(_DEBUG)
+				if (key == Keyboard::KEY_ESCAPE) // (82 is the letter R on Windows)
+			#else
 				if (key == 82 || key == Keyboard::KEY_ESCAPE)
+			#endif
 					pauseGame(false);
 			#else
 				if (key == Keyboard::KEY_ESCAPE)
@@ -1042,6 +1046,25 @@ void Minecraft::tickInput() {
 		if (!bai.isRemoveContinue())
 			handleBuildAction(&bai);
 	}
+#ifdef WIN32
+	{
+		// left button held on an entity: hit it (immediately, then repeatedly)
+		static int atkTicks = 0;
+		if (buildHandled && bai.isAttack() && bai.isRemoveContinue() && !screen) {
+			if (hitResult.type == ENTITY && hitResult.entity && !player->isUsingItem()
+				&& !(WorldEdit::isHoldingWand(this) && WorldEdit::isAvailable(this))) {
+				if (atkTicks == 0 || atkTicks >= 10) {
+					atkTicks = 0;
+					player->swing();
+					InteractPacket packet(InteractPacket::Attack, player->entityId, hitResult.entity->entityId);
+					raknetInstance->send(packet);
+					gameMode->attack(player, hitResult.entity);
+				}
+				++atkTicks;
+			} else atkTicks = 0;
+		} else atkTicks = 0;
+	}
+#endif
 
 	bool isTryingToDestroyBlock = (options.useMouseForDigging
 			?	(Mouse::isButtonDown(MouseAction::ACTION_LEFT) && mouseDiggable)
@@ -1602,7 +1625,10 @@ void Minecraft::resetPlayer(Player* player) {
 	player->setPos((float)p.x + 0.5f, (float)p.y + 1.0f, (float)p.z + 0.5f);
 	player->resetPos(true);
 
-	if (isCreativeMode())
+	gameMode->initAbilities(player->abilities);
+	if (player->inventory->isCreative() != isCreativeMode())
+		player->inventory->switchMode(isCreativeMode());
+	else if (isCreativeMode())
 		player->inventory->clearInventoryWithDefault();
 }
 
@@ -1688,8 +1714,17 @@ void Minecraft::setIsCreativeMode(bool isCreative)
 		_isCreativeMode = isCreative;
 	}
 #endif
-	if (player)
+	if (level && level->getLevelData())
+		level->getLevelData()->setGameType(_isCreativeMode ? GameType::Creative : GameType::Survival);
+	if (player) {
+		player->abilities.flying = false;
+		player->abilities.mayfly = false;
+		player->abilities.instabuild = false;
+		player->abilities.invulnerable = false;
 		gameMode->initAbilities(player->abilities);
+		if (player->inventory && player->inventory->isCreative() != _isCreativeMode)
+			player->inventory->switchMode(_isCreativeMode);
+	}
 }
 
 bool Minecraft::isCreativeMode() {

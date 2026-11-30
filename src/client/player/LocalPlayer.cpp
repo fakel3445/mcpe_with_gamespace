@@ -373,7 +373,7 @@ void LocalPlayer::die(Entity* source)
 		SendInventoryPacket packet(this, true);
 		minecraft->raknetInstance->send(packet);
 	}
-	inventory->dropAll(level->isClientSide);
+	if (!inventory->isCreative()) inventory->dropAll(level->isClientSide);
 	for (int i = 0; i < NUM_ARMOR; ++i) {
 		ItemInstance* item = getArmor(i);
 		if (!ItemInstance::isArmorItem(item)) return;
