@@ -9,3 +9,29 @@
  - Решение: Переместите все dll файлы из папки lib/general_libs в туже папку где находится исполняемый файл
 ### Ошибка и за не найденных файлов
  - Решение: Переместите папку data в папку projects
+## Управление
+ - W - Веперд
+ - A - Влево
+ - S - Вправо
+ - D - Назад
+ - Q - Выбросить
+ - T - Чат
+ - E - Инвентарь
+ - F2 - Скриншот
+ - F3 - Координаты и отладочная информация
+ - F7 - Изометрический скриншот
+ ## Команды
+ - /gamemode <0/1>
+ - /give <item_id> <count> <data>
+ - /time set <day/noon/night/midnight/ticks>
+ - /time add <ticks>
+ - /spawn
+ - /heal
+ - /kill
+ - /clear
+ - /pos
+ - /say
+ - /tp <x> <y> <z>
+ - /difficulty <peaceful/easy/normal/hard>
+ - /we
+ - /help
