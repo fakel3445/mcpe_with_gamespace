@@ -47,6 +47,7 @@
     <ClCompile Include="..\..\src\client\gui\screens\ChatCommands.cpp" />
     <ClCompile Include="..\..\src\client\WorldEdit.cpp" />
     <ClCompile Include="..\..\src\client\gamespace\Gamespace.cpp" />
+    <ClCompile Include="..\..\src\client\gui\screens\GamespaceSelectScreen.cpp" />
     <ClCompile Include="..\..\src\client\gamespace\GamespaceWinHttp.cpp" />
     <ClCompile Include="..\..\src\client\gui\components\GamespacePane.cpp" />
     <ClCompile Include="..\..\src\client\gui\screens\ChestScreen.cpp" />
@@ -397,6 +398,7 @@
     <ClInclude Include="..\..\src\client\gui\screens\ChatCommands.h" />
     <ClInclude Include="..\..\src\client\WorldEdit.h" />
     <ClInclude Include="..\..\src\client\gamespace\Gamespace.h" />
+    <ClInclude Include="..\..\src\client\gui\screens\GamespaceSelectScreen.h" />
     <ClInclude Include="..\..\src\client\gui\components\GamespacePane.h" />
     <ClInclude Include="..\..\src\client\gui\screens\ChestScreen.h" />
     <ClInclude Include="..\..\src\client\gui\screens\ChooseLevelScreen.h" />

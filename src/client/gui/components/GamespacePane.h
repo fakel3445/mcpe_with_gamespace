@@ -18,7 +18,7 @@ public:
 	std::string name, password;
 	Minecraft* mc;
 	// rows that depend on the sign-in state
-	OptionsItem *rowName, *rowPass, *rowSignIn, *rowRegister, *rowNick, *rowAuto, *rowSync, *rowUp, *rowDown;
+	OptionsItem *rowName, *rowPass, *rowSignIn, *rowRegister, *rowNick, *rowAuto, *rowSync, *rowShots, *rowPick;
 private:
 	bool lastSignedIn;
 	bool layoutDone;

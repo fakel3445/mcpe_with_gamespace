@@ -12,6 +12,7 @@
 #ifdef WIN32
 #include <windows.h>
 #include <wininet.h>
+#include "PngUtil.h"
 #pragma comment(lib, "wininet.lib")
 
 // Cookie solved from the host's "aes.js" browser check (sent as "Cookie: __test=..."); shared with GamespaceWinHttp.cpp
@@ -24,21 +25,29 @@ bool gsRawHttpRequest(const std::string& url, const std::string* body, const cha
 namespace {
 
 const char* DEFAULT_URL = "https://gamespace.gt.tc/";
+const unsigned int MAX_SHOT = 5 * 1024 * 1024; // keep in sync with config.php (max_shot)
 const unsigned int MAX_BLOB = 8 * 1024 * 1024; // keep in sync with config.php (max_blob)
 
-enum Op { OP_LOGIN, OP_REGISTER, OP_SYNC, OP_UPLOAD, OP_DOWNLOAD, OP_VALIDATE };
+enum Op { OP_LOGIN, OP_REGISTER, OP_SYNC, OP_UPLOAD, OP_DOWNLOAD, OP_REFRESH, OP_TRANSFER };
 
 struct Task {
 	Op op;
 	std::string user, pass;
-	std::string worldsDir;
+	std::string worldsDir, shotsDir;
 	bool levelOpen;
+	bool shots;                 // include screenshots in sync / upload all / download all
+	std::vector<GsItem> sel;    // OP_TRANSFER: the chosen items
+	bool selUp;
+	bool quiet;                 // OP_REFRESH: do not touch the status line
 };
 
 CRITICAL_SECTION g_cs;
 bool g_csInit = false;
 std::string g_user, g_token, g_url = DEFAULT_URL, g_root, g_cfgFile, g_worldsDir;
 bool g_auto = false;
+bool g_shots = false;
+std::vector<GsItem> g_items;
+bool g_itemsReady = false;
 bool g_busy = false;
 bool g_rerun = false;
 HANDLE g_thread = NULL;
@@ -68,11 +77,11 @@ void logLine(const std::string& line) {
 
 // ---------- persistence ----------
 void saveSession() {
-	std::string user, token, url; bool a;
-	{ Lock l; user = g_user; token = g_token; url = g_url; a = g_auto; }
+	std::string user, token, url; bool a, sh;
+	{ Lock l; user = g_user; token = g_token; url = g_url; a = g_auto; sh = g_shots; }
 	FILE* f = fopen(g_cfgFile.c_str(), "wb");
 	if (!f) { logLine("SAVE FAILED: " + g_cfgFile); return; }
-	fprintf(f, "user=%s\ntoken=%s\nauto=%d\nurl=%s\n", user.c_str(), token.c_str(), a ? 1 : 0, url.c_str());
+	fprintf(f, "user=%s\ntoken=%s\nauto=%d\nshots=%d\nurl=%s\n", user.c_str(), token.c_str(), a ? 1 : 0, sh ? 1 : 0, url.c_str());
 	fclose(f);
 }
 
@@ -90,6 +99,7 @@ void loadSession() {
 		if (k == "user") g_user = v;
 		else if (k == "token") g_token = v;
 		else if (k == "auto") g_auto = (v == "1");
+		else if (k == "shots") g_shots = (v == "1");
 		else if (k == "url" && v.size() > 8) g_url = v;
 	}
 	fclose(f);
@@ -122,6 +132,22 @@ std::string urlDecode(const std::string& s) {
 }
 
 std::string toStr(unsigned int v) { char b[32]; sprintf(b, "%u", v); return b; }
+
+// File names on this PC are in the Windows ANSI code page (cp1251 for Russian); the server stores UTF-8.
+std::string convertString(const std::string& in, UINT from, UINT to) {
+	if (in.empty()) return in;
+	int wn = MultiByteToWideChar(from, 0, in.data(), (int)in.size(), NULL, 0);
+	if (wn <= 0) return in;
+	std::wstring w((size_t)wn, L'\0');
+	MultiByteToWideChar(from, 0, in.data(), (int)in.size(), &w[0], wn);
+	int n = WideCharToMultiByte(to, 0, w.data(), wn, NULL, 0, NULL, NULL);
+	if (n <= 0) return in;
+	std::string out((size_t)n, '\0');
+	WideCharToMultiByte(to, 0, w.data(), wn, &out[0], n, NULL, NULL);
+	return out;
+}
+std::string acpToUtf8(const std::string& s) { return convertString(s, CP_ACP, CP_UTF8); }
+std::string utf8ToAcp(const std::string& s) { return convertString(s, CP_UTF8, CP_ACP); }
 
 // ---------- HTTP (WinINet) ----------
 bool httpOnce(DWORD accessType, const std::string& url, const std::string* body, const char* contentType, std::string& out, std::string& err) {
@@ -494,20 +520,22 @@ bool unpackWorld(const std::string& blob, const std::string& dir, unsigned int m
 // ---------- operations ----------
 struct RemoteWorld { std::string id; unsigned int mtime, size; };
 
-bool fetchList(std::vector<RemoteWorld>& out, std::string& err) {
-	Reply r = apiCall("list", "", NULL, NULL);
+// action "list" (worlds, rows "W") or "slist" (screenshots, rows "S")
+bool fetchList(const std::string& action, std::vector<RemoteWorld>& out, std::string& err) {
+	Reply r = apiCall(action, "", NULL, NULL);
 	if (!r.ok) { err = r.err; return false; }
+	const std::string prefix = action == "list" ? "W\t" : "S\t";
 	size_t pos = 0;
 	while (pos < r.body.size()) {
 		size_t nl = r.body.find('\n', pos);
 		if (nl == std::string::npos) nl = r.body.size();
 		std::string line = r.body.substr(pos, nl - pos);
 		pos = nl + 1;
-		if (line.compare(0, 2, "W\t") != 0) continue;
+		if (line.compare(0, 2, prefix) != 0) continue;
 		size_t a = line.find('\t', 2), b = a == std::string::npos ? a : line.find('\t', a + 1);
 		if (a == std::string::npos || b == std::string::npos) continue;
 		RemoteWorld w;
-		w.id = urlDecode(line.substr(2, a - 2));
+		w.id = utf8ToAcp(urlDecode(line.substr(2, a - 2)));
 		w.mtime = (unsigned int)strtoul(line.substr(a + 1, b - a - 1).c_str(), NULL, 10);
 		w.size = (unsigned int)strtoul(line.substr(b + 1).c_str(), NULL, 10);
 		out.push_back(w);
@@ -515,20 +543,12 @@ bool fetchList(std::vector<RemoteWorld>& out, std::string& err) {
 	return true;
 }
 
-// returns "" on success, otherwise an error code
-std::string uploadWorld(const std::string& worldsDir, const LocalWorld& w) {
-	std::string blob;
-	if (!packWorld(worldsDir + "/" + w.id, blob)) return "io";
-	if (blob.size() > MAX_BLOB) return "too_big";
-	Reply r = apiCall("put", "&w=" + urlEncode(w.id) + "&m=" + toStr(w.mtime), &blob, "application/octet-stream");
-	return r.ok ? "" : r.err;
-}
-
-std::string downloadWorld(const std::string& worldsDir, const RemoteWorld& w) {
+// Downloads a binary reply ("GS1 OK <len>\n" + data). Returns "" or an error code.
+std::string fetchBlob(const std::string& action, const std::string& id, std::string& blob) {
 	std::string raw, err;
 	std::string url, token;
 	{ Lock l; url = g_url; token = g_token; }
-	url += "api.php?i=1&a=get&t=" + urlEncode(token) + "&w=" + urlEncode(w.id);
+	url += "api.php?i=1&a=" + action + "&t=" + urlEncode(token) + "&w=" + urlEncode(acpToUtf8(id));
 	if (!httpSolved(url, NULL, NULL, raw, err)) return err;
 	size_t p = raw.find("GS1 ");
 	if (p == std::string::npos) return "proto";
@@ -538,20 +558,94 @@ std::string downloadWorld(const std::string& worldsDir, const RemoteWorld& w) {
 	if (first.compare(0, 2, "OK") != 0) {
 		std::string e = first.size() > 4 ? first.substr(4) : "unknown";
 		size_t sp = e.find(' '); if (sp != std::string::npos) e = e.substr(0, sp);
+		while (!e.empty() && (e[e.size() - 1] == '\r')) e.erase(e.size() - 1);
 		return e;
 	}
 	unsigned int len = (unsigned int)strtoul(first.size() > 3 ? first.c_str() + 3 : "0", NULL, 10);
 	if (nl + 1 + len > raw.size()) return "proto";
-	std::string blob = raw.substr(nl + 1, len);
-	if (!unpackWorld(blob, worldsDir + "/" + w.id, w.mtime)) return "bad_data";
+	blob = raw.substr(nl + 1, len);
 	return "";
 }
+
+std::string logged(const std::string& what, const std::string& id, const std::string& result) {
+	logLine(what + " '" + id + "' -> " + (result.empty() ? "OK" : result));
+	return result;
+}
+
+// returns "" on success, otherwise an error code
+std::string uploadWorld(const std::string& worldsDir, const LocalWorld& w) {
+	std::string blob;
+	if (!packWorld(worldsDir + "/" + w.id, blob)) return logged("UPLOAD world", w.id, "io");
+	if (blob.size() > MAX_BLOB) return logged("UPLOAD world", w.id, "too_big");
+	Reply r = apiCall("put", "&w=" + urlEncode(acpToUtf8(w.id)) + "&m=" + toStr(w.mtime), &blob, "application/octet-stream");
+	return logged("UPLOAD world", w.id, r.ok ? "" : r.err);
+}
+
+std::string downloadWorld(const std::string& worldsDir, const RemoteWorld& w) {
+	if (!safeName(w.id)) return logged("DOWNLOAD world", w.id, "bad_data");
+	std::string blob;
+	std::string e = fetchBlob("get", w.id, blob);
+	if (e.empty() && !unpackWorld(blob, worldsDir + "/" + w.id, w.mtime)) e = "bad_data";
+	return logged("DOWNLOAD world", w.id, e);
+}
+
+// ---- screenshots (folder ./screenshots) ----
+bool isImageName(const std::string& n) {
+	std::string l = n;
+	for (size_t i = 0; i < l.size(); ++i) l[i] = (char)tolower((unsigned char)l[i]);
+	size_t d = l.rfind('.');
+	if (d == std::string::npos) return false;
+	std::string ext = l.substr(d);
+	return ext == ".png" || ext == ".jpg" || ext == ".jpeg";
+}
+
+void listShots(const std::string& dir, std::vector<FileEntry>& out) {
+	std::vector<FileEntry> all;
+	listFiles(dir, all);
+	for (size_t i = 0; i < all.size(); ++i) if (isImageName(all[i].name)) out.push_back(all[i]);
+}
+
+std::string uploadShot(const std::string& dir, const FileEntry& f) {
+	std::string data;
+	if (!readFile(dir + "/" + f.name, data)) return logged("UPLOAD shot", f.name, "io");
+	if (data.size() > 600u * 1024) { // old screenshots are stored uncompressed: shrink them for the upload (the file on disk stays as it is)
+		std::string small;
+		if (pngutil::recompress(data, small) && small.size() < data.size()) data.swap(small);
+	}
+	if (data.size() > MAX_SHOT) return logged("UPLOAD shot", f.name, "too_big");
+	Reply r = apiCall("sput", "&w=" + urlEncode(acpToUtf8(f.name)) + "&m=" + toStr(f.mtime), &data, "application/octet-stream");
+	return logged("UPLOAD shot", f.name, r.ok ? "" : r.err);
+}
+
+std::string downloadShot(const std::string& dir, const RemoteWorld& w) {
+	if (!safeName(w.id) || !isImageName(w.id)) return logged("DOWNLOAD shot", w.id, "bad_data");
+	std::string blob;
+	std::string e = fetchBlob("sget", w.id, blob);
+	if (e.empty()) {
+		CreateDirectoryA(dir.c_str(), NULL);
+		std::string dst = dir + "/" + w.id;
+		FILE* f = fopen(dst.c_str(), "wb");
+		if (!f) e = "io";
+		else {
+			bool ok = fwrite(blob.data(), 1, blob.size(), f) == blob.size();
+			fclose(f);
+			if (!ok) e = "io";
+			else {
+				HANDLE h = CreateFileA(dst.c_str(), FILE_WRITE_ATTRIBUTES, FILE_SHARE_READ | FILE_SHARE_WRITE, NULL, OPEN_EXISTING, 0, NULL);
+				if (h != INVALID_HANDLE_VALUE) { FILETIME ft; unixToFileTime(w.mtime, ft); SetFileTime(h, NULL, NULL, &ft); CloseHandle(h); }
+			}
+		}
+	}
+	return logged("DOWNLOAD shot", w.id, e);
+}
+
+void authFailed() { Lock l; g_token.clear(); g_user.clear(); saveSession(); setStatus("gs.status.expired"); }
 
 void runSync(const Task& t, bool doUp, bool doDown, bool force) {
 	setStatus("gs.status.working");
 	std::vector<RemoteWorld> remote; std::string err;
-	if (!fetchList(remote, err)) {
-		if (err == "auth") { Lock l; g_token.clear(); g_user.clear(); saveSession(); setStatus("gs.status.expired"); }
+	if (!fetchList("list", remote, err)) {
+		if (err == "auth") authFailed();
 		else setStatus("gs.status.error", errorText(err));
 		return;
 	}
@@ -582,7 +676,88 @@ void runSync(const Task& t, bool doUp, bool doDown, bool force) {
 		std::string e = downloadWorld(t.worldsDir, remote[j]);
 		if (e.empty()) ++down; else { ++failed; lastErr = e; }
 	}
+
+	if (t.shots) {
+		// screenshots never change after they are taken: copy the ones the other side does not have yet
+		std::vector<RemoteWorld> rs; std::vector<FileEntry> ls;
+		std::string e2;
+		if (fetchList("slist", rs, e2)) {
+			listShots(t.shotsDir, ls);
+			if (doUp) for (size_t i = 0; i < ls.size(); ++i) {
+				bool has = false;
+				for (size_t j = 0; j < rs.size(); ++j) if (rs[j].id == ls[i].name) has = true;
+				if (has && !force) continue;
+				setStatus("gs.status.uploading", ls[i].name);
+				std::string e = uploadShot(t.shotsDir, ls[i]);
+				if (e.empty()) ++up; else { ++failed; lastErr = e; }
+			}
+			if (doDown) for (size_t j = 0; j < rs.size(); ++j) {
+				bool has = false;
+				for (size_t i = 0; i < ls.size(); ++i) if (ls[i].name == rs[j].id) has = true;
+				if (has && !force) continue;
+				setStatus("gs.status.downloading", rs[j].id);
+				std::string e = downloadShot(t.shotsDir, rs[j]);
+				if (e.empty()) ++down; else { ++failed; lastErr = e; }
+			}
+		} else { ++failed; lastErr = e2; }
+	}
 	std::string summary = "^" + toStr(up) + " v" + toStr(down);
+	if (failed) setStatus("gs.status.partial", summary + " / " + errorText(lastErr));
+	else if (skippedOpen) setStatus("gs.status.skipped", summary);
+	else setStatus("gs.status.done", summary);
+}
+
+void runRefresh(const Task& t) {
+	if (!t.quiet) setStatus("gs.status.working");
+	std::vector<RemoteWorld> rw, rs; std::string err;
+	if (!fetchList("list", rw, err)) { if (err == "auth") authFailed(); else setStatus("gs.status.error", errorText(err)); return; }
+	fetchList("slist", rs, err); // old servers without screenshots just give an empty list
+	std::vector<LocalWorld> lw; listWorlds(t.worldsDir, lw);
+	std::vector<FileEntry> ls; listShots(t.shotsDir, ls);
+
+	std::vector<GsItem> items;
+	for (size_t i = 0; i < lw.size(); ++i) {
+		GsItem it; it.kind = 0; it.id = lw[i].id; it.local = true; it.remote = false; it.lmtime = lw[i].mtime; it.rmtime = 0; it.size = 0;
+		items.push_back(it);
+	}
+	for (size_t j = 0; j < rw.size(); ++j) {
+		bool found = false;
+		for (size_t i = 0; i < items.size(); ++i) if (items[i].kind == 0 && items[i].id == rw[j].id) { items[i].remote = true; items[i].rmtime = rw[j].mtime; items[i].size = rw[j].size; found = true; }
+		if (!found) { GsItem it; it.kind = 0; it.id = rw[j].id; it.local = false; it.remote = true; it.lmtime = 0; it.rmtime = rw[j].mtime; it.size = rw[j].size; items.push_back(it); }
+	}
+	for (size_t i = 0; i < ls.size(); ++i) {
+		GsItem it; it.kind = 1; it.id = ls[i].name; it.local = true; it.remote = false; it.lmtime = ls[i].mtime; it.rmtime = 0; it.size = 0;
+		items.push_back(it);
+	}
+	for (size_t j = 0; j < rs.size(); ++j) {
+		bool found = false;
+		for (size_t i = 0; i < items.size(); ++i) if (items[i].kind == 1 && items[i].id == rs[j].id) { items[i].remote = true; items[i].rmtime = rs[j].mtime; found = true; }
+		if (!found) { GsItem it; it.kind = 1; it.id = rs[j].id; it.local = false; it.remote = true; it.lmtime = 0; it.rmtime = rs[j].mtime; it.size = rs[j].size; items.push_back(it); }
+	}
+	{ Lock l; g_items = items; g_itemsReady = true; }
+	if (!t.quiet) setStatus("gs.status.listed");
+}
+
+void runTransfer(const Task& t) {
+	int ok = 0, failed = 0, skippedOpen = 0;
+	std::string lastErr;
+	for (size_t i = 0; i < t.sel.size(); ++i) {
+		const GsItem& it = t.sel[i];
+		std::string e;
+		setStatus(t.selUp ? "gs.status.uploading" : "gs.status.downloading", it.id);
+		if (t.selUp) {
+			if (!it.local) continue;
+			if (it.kind == 0) { LocalWorld w; w.id = it.id; w.mtime = it.lmtime; e = uploadWorld(t.worldsDir, w); }
+			else { FileEntry f; f.name = it.id; f.mtime = it.lmtime; e = uploadShot(t.shotsDir, f); }
+		} else {
+			if (!it.remote) continue;
+			RemoteWorld w; w.id = it.id; w.mtime = it.rmtime; w.size = it.size;
+			if (it.kind == 0) { if (t.levelOpen) { ++skippedOpen; continue; } e = downloadWorld(t.worldsDir, w); }
+			else e = downloadShot(t.shotsDir, w);
+		}
+		if (e.empty()) ++ok; else { ++failed; lastErr = e; if (e == "auth") { authFailed(); return; } }
+	}
+	std::string summary = toStr(ok) + " OK";
 	if (failed) setStatus("gs.status.partial", summary + " / " + errorText(lastErr));
 	else if (skippedOpen) setStatus("gs.status.skipped", summary);
 	else setStatus("gs.status.done", summary);
@@ -611,6 +786,8 @@ DWORD WINAPI threadProc(LPVOID p) {
 			case OP_SYNC: runSync(task, true, true, false); break;
 			case OP_UPLOAD: runSync(task, true, false, true); break;
 			case OP_DOWNLOAD: runSync(task, false, true, true); break;
+			case OP_REFRESH: runRefresh(task); break;
+			case OP_TRANSFER: runTransfer(task); break;
 			default: break;
 		}
 		Lock l;
@@ -640,7 +817,8 @@ bool startTask(Task* t, bool queueIfBusy) {
 Task* newTask(Op op, Minecraft* mc) {
 	Task* t = new Task();
 	t->op = op;
-	{ Lock l; t->worldsDir = g_worldsDir; }
+	{ Lock l; t->worldsDir = g_worldsDir; t->shotsDir = g_root + "/screenshots"; t->shots = g_shots; }
+	t->selUp = true; t->quiet = false;
 	t->levelOpen = mc && mc->level != NULL;
 	return t;
 }
@@ -716,6 +894,23 @@ void Gamespace::logout() {
 	setStatus("gs.status.signedout");
 }
 
+bool Gamespace::includeShots() { if (!g_csInit) return false; Lock l; return g_shots; }
+void Gamespace::setIncludeShots(bool on) { if (!g_csInit) return; { Lock l; g_shots = on; } saveSession(); }
+void Gamespace::refreshItems(Minecraft* mc, bool quiet) {
+	if (!g_csInit || !loggedIn()) return;
+	{ Lock l; g_itemsReady = false; g_items.clear(); }
+	Task* t = newTask(OP_REFRESH, mc); t->quiet = quiet;
+	startTask(t, false);
+}
+bool Gamespace::itemsReady() { if (!g_csInit) return false; Lock l; return g_itemsReady; }
+std::vector<GsItem> Gamespace::items() { std::vector<GsItem> v; if (!g_csInit) return v; Lock l; return g_items; }
+void Gamespace::transfer(Minecraft* mc, const std::vector<GsItem>& sel, bool upload) {
+	if (!g_csInit || !loggedIn() || sel.empty()) return;
+	Task* t = newTask(OP_TRANSFER, mc);
+	t->sel = sel; t->selUp = upload;
+	startTask(t, false);
+}
+
 void Gamespace::syncNow(Minecraft* mc) { if (g_csInit && loggedIn()) startTask(newTask(OP_SYNC, mc), false); }
 void Gamespace::uploadAll(Minecraft* mc) { if (g_csInit && loggedIn()) startTask(newTask(OP_UPLOAD, mc), false); }
 void Gamespace::downloadAll(Minecraft* mc) { if (g_csInit && loggedIn()) startTask(newTask(OP_DOWNLOAD, mc), false); }
@@ -730,6 +925,12 @@ void Gamespace::onLeaveGame(Minecraft* mc) {
 #else // ---- other platforms: the feature is not available ----
 
 Gamespace& Gamespace::get() { static Gamespace g; return g; }
+bool Gamespace::includeShots() { return false; }
+void Gamespace::setIncludeShots(bool) {}
+void Gamespace::refreshItems(Minecraft*, bool) {}
+bool Gamespace::itemsReady() { return false; }
+std::vector<GsItem> Gamespace::items() { return std::vector<GsItem>(); }
+void Gamespace::transfer(Minecraft*, const std::vector<GsItem>&, bool) {}
 void Gamespace::init(Minecraft*) {}
 void Gamespace::shutdown() {}
 bool Gamespace::loggedIn() { return false; }

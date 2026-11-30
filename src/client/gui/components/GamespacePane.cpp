@@ -4,6 +4,7 @@
 #include "../Font.h"
 #include "../../Minecraft.h"
 #include "../../gamespace/Gamespace.h"
+#include "../screens/GamespaceSelectScreen.h"
 #include "../../../locale/I18n.h"
 #include "../../../platform/time.h"
 #include "../../../platform/input/Mouse.h"
@@ -70,8 +71,8 @@ std::string capRegister(){ return I18n::get("gs.register"); }
 std::string capNick()    { return I18n::get("gs.usename"); }
 std::string capAuto()    { return I18n::get(Gamespace::get().autoSync() ? "options.on" : "options.off"); }
 std::string capSync()    { return I18n::get("gs.sync"); }
-std::string capUp()      { return I18n::get("gs.upload"); }
-std::string capDown()    { return I18n::get("gs.download"); }
+std::string capShots()   { return I18n::get(Gamespace::get().includeShots() ? "options.on" : "options.off"); }
+std::string capPick()    { return I18n::get("gs.pick.btn"); }
 
 // --- actions ---
 void actSignIn(Minecraft* mc) {
@@ -88,8 +89,8 @@ void actNick(Minecraft* mc) {
 }
 void actAuto(Minecraft* mc) { Gamespace::get().setAutoSync(!Gamespace::get().autoSync()); }
 void actSync(Minecraft* mc) { Gamespace::get().syncNow(mc); }
-void actUp(Minecraft* mc)   { Gamespace::get().uploadAll(mc); }
-void actDown(Minecraft* mc) { Gamespace::get().downloadAll(mc); }
+void actShots(Minecraft* mc) { Gamespace::get().setIncludeShots(!Gamespace::get().includeShots()); }
+void actPick(Minecraft* mc) { mc->setScreen(new GamespaceSelectScreen()); }
 
 OptionsItem* addRow(OptionsGroup& group, const std::string& label, GuiElement* element) {
 	OptionsItem* item = new OptionsItem(label, element);
@@ -118,9 +119,9 @@ GamespacePane::GamespacePane(Minecraft* minecraft)
 	rowRegister = addRow(group, "", new GsButton(90, 16, capRegister, actRegister));
 	rowNick = addRow(group, I18n::get("gs.nickname"), new GsButton(90, 16, capNick, actNick));
 	rowAuto = addRow(group, I18n::get("gs.autosync"), new GsButton(90, 16, capAuto, actAuto));
+	rowShots = addRow(group, I18n::get("gs.shots"), new GsButton(90, 16, capShots, actShots));
 	rowSync = addRow(group, I18n::get("gs.worlds"), new GsButton(90, 16, capSync, actSync));
-	rowUp = addRow(group, I18n::get("gs.backup"), new GsButton(90, 16, capUp, actUp));
-	rowDown = addRow(group, I18n::get("gs.restore"), new GsButton(90, 16, capDown, actDown));
+	rowPick = addRow(group, I18n::get("gs.pick"), new GsButton(90, 16, capPick, actPick));
 
 	lastSignedIn = Gamespace::get().loggedIn();
 	applyVisibility(lastSignedIn);
@@ -133,8 +134,8 @@ void GamespacePane::applyVisibility(bool signedIn) {
 	rowNick->visible = signedIn;
 	rowAuto->visible = signedIn;
 	rowSync->visible = signedIn;
-	rowUp->visible = signedIn;
-	rowDown->visible = signedIn;
+	rowShots->visible = signedIn;
+	rowPick->visible = signedIn;
 	rowSignIn->visible = true;
 	if (signedIn) { password.clear(); } // never keep the password around
 	setupPositions();

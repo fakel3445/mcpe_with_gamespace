@@ -1,5 +1,5 @@
-﻿Build started 30.11.2026 11:45:30.
-     1>Project "C:\Users\Юра\Desktop\mcpe_gamespace\project\win32_gl\MinecraftWin32_GL.vcxproj" on node 3 (Build target(s)).
+﻿Build started 30.11.2026 14:34:07.
+     1>Project "C:\Users\Юра\Desktop\mcpe_with_gamespace\project\win32_gl\MinecraftWin32_GL.vcxproj" on node 3 (Build target(s)).
      1>ClCompile:
          c:\Program Files (x86)\Microsoft Visual Studio 10.0\VC\bin\CL.exe /c /Zi /nologo /W3 /WX- /MP /O2 /Oy- /D WIN32 /D _CRT_SECURE_NO_WARNINGS /D NDEBUG /D _CONSOLE /Gm- /EHsc /MD /GS /fp:precise /Zc:wchar_t /Zc:forScope /Fo"Release\\" /Fd"Release\vc100.pdb" /Gd /TP /analyze- /errorReport:prompt ..\..\src\AppPlatform_win32.cpp ..\..\src\client\gamemode\CreativeMode.cpp ..\..\src\client\gamemode\GameMode.cpp ..\..\src\client\gui\components\Button.cpp ..\..\src\client\gui\components\ImageButton.cpp ..\..\src\client\gui\components\LargeImageButton.cpp ..\..\src\client\gui\components\RolledSelectionListH.cpp ..\..\src\client\gui\components\RolledSelectionListV.cpp ..\..\src\client\gui\components\ScrolledSelectionList.cpp ..\..\src\client\gui\components\SmallButton.cpp ..\..\src\client\gui\Font.cpp ..\..\src\client\gui\Gui.cpp ..\..\src\client\gui\GuiComponent.cpp ..\..\src\client\gui\Screen.cpp ..\..\src\client\gui\screens\ChatScreen.cpp ..\..\src\client\gui\screens\ConfirmScreen.cpp ..\..\src\client\gui\screens\DeathScreen.cpp ..\..\src\client\gui\screens\IngameBlockSelectionScreen.cpp ..\..\src\client\gui\screens\JoinGameScreen.cpp ..\..\src\client\gui\screens\OptionsScreen.cpp ..\..\src\client\gui\screens\PauseScreen.cpp ..\..\src\client\gui\screens\ProgressScreen.cpp ..\..\src\client\gui\screens\RenameMPLevelScreen.cpp ..\..\src\client\gui\screens\ScreenChooser.cpp ..\..\src\client\gui\screens\SelectWorldScreen.cpp ..\..\src\client\gui\screens\StartMenuScreen.cpp ..\..\src\client\gui\screens\touch\TouchIngameBlockSelectionScreen.cpp ..\..\src\client\gui\screens\touch\TouchJoinGameScreen.cpp ..\..\src\client\gui\screens\touch\TouchSelectWorldScreen.cpp ..\..\src\client\gui\screens\touch\TouchStartMenuScreen.cpp ..\..\src\client\gui\screens\UploadPhotoScreen.cpp ..\..\src\client\Minecraft.cpp ..\..\src\client\model\ChickenModel.cpp ..\..\src\client\model\CowModel.cpp ..\..\src\client\model\geom\Cube.cpp ..\..\src\client\model\geom\ModelPart.cpp ..\..\src\client\model\geom\Polygon.cpp ..\..\src\client\model\HumanoidModel.cpp ..\..\src\client\model\PigModel.cpp ..\..\src\client\model\QuadrupedModel.cpp ..\..\src\client\Options.cpp ..\..\src\client\OptionStrings.cpp ..\..\src\client\particle\Particle.cpp ..\..\src\client\particle\ParticleEngine.cpp ..\..\src\client\player\input\KeyboardInput.cpp ..\..\src\client\player\input\touchscreen\TouchscreenInput.cpp ..\..\src\client\player\LocalPlayer.cpp ..\..\src\client\renderer\Chunk.cpp ..\..\src\client\renderer\culling\Frustum.cpp ..\..\src\client\renderer\entity\ChickenRenderer.cpp ..\..\src\client\renderer\entity\EntityRenderDispatcher.cpp ..\..\src\client\renderer\entity\EntityRenderer.cpp ..\..\src\client\renderer\entity\HumanoidMobRenderer.cpp ..\..\src\client\renderer\entity\ItemRenderer.cpp ..\..\src\client\renderer\entity\MobRenderer.cpp ..\..\src\client\renderer\entity\TntRenderer.cpp ..\..\src\client\renderer\entity\TripodCameraRenderer.cpp ..\..\src\client\renderer\GameRenderer.cpp ..\..\src\client\renderer\gles.cpp ..\..\src\client\renderer\ItemInHandRenderer.cpp ..\..\src\client\renderer\LevelRenderer.cpp ..\..\src\client\renderer\ptexture\DynamicTexture.cpp ..\..\src\client\renderer\RenderChunk.cpp ..\..\src\client\renderer\RenderList.cpp ..\..\src\client\renderer\Tesselator.cpp ..\..\src\client\renderer\Textures.cpp ..\..\src\client\renderer\TileRenderer.cpp ..\..\src\client\sound\Sound.cpp ..\..\src\main.cpp ..\..\src\nbt\Tag.cpp ..\..\src\network\ClientSideNetworkHandler.cpp ..\..\src\network\NetEventCallback.cpp ..\..\src\network\Packet.cpp ..\..\src\network\RakNetInstance.cpp ..\..\src\network\ServerSideNetworkHandler.cpp ..\..\src\NinecraftApp.cpp ..\..\src\Performance.cpp ..\..\src\platform\CThread.cpp ..\..\src\platform\input\Controller.cpp ..\..\src\platform\input\Keyboard.cpp ..\..\src\platform\input\Mouse.cpp ..\..\src\platform\input\Multitouch.cpp ..\..\src\platform\time.cpp ..\..\src\raknet\BitStream.cpp ..\..\src\raknet\CCRakNetSlidingWindow.cpp ..\..\src\raknet\CCRakNetUDT.cpp ..\..\src\raknet\CheckSum.cpp ..\..\src\raknet\CloudClient.cpp ..\..\src\raknet\CloudCommon.cpp ..\..\src\raknet\CloudServer.cpp ..\..\src\raknet\CommandParserInterface.cpp ..\..\src\raknet\ConnectionGraph2.cpp ..\..\src\raknet\ConsoleServer.cpp ..\..\src\raknet\DataCompressor.cpp ..\..\src\raknet\DirectoryDeltaTransfer.cpp ..\..\src\raknet\DS_BytePool.cpp ..\..\src\raknet\DS_ByteQueue.cpp ..\..\src\raknet\DS_HuffmanEncodingTree.cpp ..\..\src\raknet\DS_Table.cpp ..\..\src\raknet\DynDNS.cpp ..\..\src\raknet\EmailSender.cpp ..\..\src\raknet\EncodeClassName.cpp ..\..\src\raknet\EpochTimeToString.cpp ..\..\src\raknet\FileList.cpp ..\..\src\raknet\FileListTransfer.cpp ..\..\src\raknet\FileOperations.cpp ..\..\src\raknet\FormatString.cpp ..\..\src\raknet\FullyConnectedMesh2.cpp ..\..\src\raknet\Getche.cpp ..\..\src\raknet\Gets.cpp ..\..\src\raknet\GetTime.cpp ..\..\src\raknet\gettimeofday.cpp ..\..\src\raknet\GridSectorizer.cpp ..\..\src\raknet\HTTPConnection.cpp ..\..\src\raknet\IncrementalReadInterface.cpp ..\..\src\raknet\Itoa.cpp ..\..\src\raknet\LinuxStrings.cpp ..\..\src\raknet\LogCommandParser.cpp ..\..\src\raknet\MessageFilter.cpp ..\..\src\raknet\NatPunchthroughClient.cpp ..\..\src\raknet\NatPunchthroughServer.cpp ..\..\src\raknet\NatTypeDetectionClient.cpp ..\..\src\raknet\NatTypeDetectionCommon.cpp ..\..\src\raknet\NatTypeDetectionServer.cpp ..\..\src\raknet\NetworkIDManager.cpp ..\..\src\raknet\NetworkIDObject.cpp ..\..\src\raknet\PacketConsoleLogger.cpp ..\..\src\raknet\PacketFileLogger.cpp ..\..\src\raknet\PacketizedTCP.cpp ..\..\src\raknet\PacketLogger.cpp ..\..\src\raknet\PacketOutputWindowLogger.cpp ..\..\src\raknet\PluginInterface2.cpp ..\..\src\raknet\RakMemoryOverride.cpp ..\..\src\raknet\RakNetCommandParser.cpp ..\..\src\raknet\RakNetSocket.cpp ..\..\src\raknet\RakNetStatistics.cpp ..\..\src\raknet\RakNetTransport2.cpp ..\..\src\raknet\RakNetTypes.cpp ..\..\src\raknet\RakPeer.cpp ..\..\src\raknet\RakSleep.cpp ..\..\src\raknet\RakString.cpp ..\..\src\raknet\RakThread.cpp ..\..\src\raknet\RakWString.cpp ..\..\src\raknet\Rand.cpp ..\..\src\raknet\rdlmalloc.cpp ..\..\src\raknet\ReadyEvent.cpp ..\..\src\raknet\ReliabilityLayer.cpp ..\..\src\raknet\ReplicaManager3.cpp ..\..\src\raknet\Router2.cpp ..\..\src\raknet\RPC4Plugin.cpp ..\..\src\raknet\SecureHandshake.cpp ..\..\src\raknet\SendToThread.cpp ..\..\src\raknet\SHA1.cpp ..\..\src\raknet\SignaledEvent.cpp ..\..\src\raknet\SimpleMutex.cpp ..\..\src\raknet\SocketLayer.cpp ..\..\src\raknet\StringCompressor.cpp ..\..\src\raknet\StringTable.cpp ..\..\src\raknet\SuperFastHash.cpp ..\..\src\raknet\TableSerializer.cpp ..\..\src\raknet\TCPInterface.cpp ..\..\src\raknet\TeamBalancer.cpp ..\..\src\raknet\TelnetTransport.cpp ..\..\src\raknet\ThreadsafePacketLogger.cpp ..\..\src\raknet\TwoWayAuthentication.cpp ..\..\src\raknet\UDPForwarder.cpp ..\..\src\raknet\UDPProxyClient.cpp ..\..\src\raknet\UDPProxyCoordinator.cpp ..\..\src\raknet\UDPProxyServer.cpp ..\..\src\raknet\VariableDeltaSerializer.cpp ..\..\src\raknet\VariableListDeltaTracker.cpp ..\..\src\raknet\VariadicSQLParser.cpp ..\..\src\raknet\WSAStartupSingleton.cpp ..\..\src\raknet\_FindFirst.cpp ..\..\src\util\DataIO.cpp ..\..\src\util\Mth.cpp ..\..\src\util\PerfRenderer.cpp ..\..\src\util\PerfTimer.cpp ..\..\src\util\StringUtils.cpp ..\..\src\world\Direction.cpp ..\..\src\world\entity\ai\control\MoveControl.cpp ..\..\src\world\entity\animal\Animal.cpp ..\..\src\world\entity\animal\Chicken.cpp ..\..\src\world\entity\animal\Cow.cpp ..\..\src\world\entity\animal\Pig.cpp ..\..\src\world\entity\animal\Sheep.cpp ..\..\src\world\entity\animal\WaterAnimal.cpp ..\..\src\world\entity\Entity.cpp ..\..\src\world\entity\item\FallingTile.cpp ..\..\src\world\entity\item\ItemEntity.cpp ..\..\src\world\entity\item\PrimedTnt.cpp ..\..\src\world\entity\item\TripodCamera.cpp ..\..\src\world\entity\Mob.cpp ..\..\src\world\entity\MobCategory.cpp ..\..\src\world\entity\monster\Monster.cpp ..\..\src\world\entity\PathFinderMob.cpp ..\..\src\world\entity\player\Inventory.cpp ..\..\src\world\entity\player\Player.cpp ..\..\src\world\entity\projectile\Arrow.cpp ..\..\src\world\entity\SynchedEntityData.cpp ..\..\src\world\item\crafting\Recipes.cpp ..\..\src\world\item\crafting\ToolRecipes.cpp ..\..\src\world\item\crafting\WeaponRecipes.cpp ..\..\src\world\item\DyePowderItem.cpp ..\..\src\world\item\HatchetItem.cpp ..\..\src\world\item\Item.cpp ..\..\src\world\item\ItemInstance.cpp ..\..\src\world\item\PickaxeItem.cpp ..\..\src\world\item\ShovelItem.cpp ..\..\src\world\level\biome\Biome.cpp ..\..\src\world\level\biome\BiomeSource.cpp ..\..\src\world\level\chunk\LevelChunk.cpp ..\..\src\world\level\dimension\Dimension.cpp ..\..\src\world\level\Explosion.cpp ..\..\src\world\level\Level.cpp ..\..\src\world\level\levelgen\CanyonFeature.cpp ..\..\src\world\level\levelgen\DungeonFeature.cpp ..\..\src\world\level\levelgen\LargeCaveFeature.cpp ..\..\src\world\level\levelgen\LargeFeature.cpp ..\..\src\world\level\levelgen\RandomLevelSource.cpp ..\..\src\world\level\levelgen\synth\ImprovedNoise.cpp ..\..\src\world\level\levelgen\synth\PerlinNoise.cpp ..\..\src\world\level\levelgen\synth\Synth.cpp ..\..\src\world\level\LightLayer.cpp ..\..\src\world\level\LightUpdate.cpp ..\..\src\world\level\material\Material.cpp ..\..\src\world\level\MobSpawner.cpp ..\..\src\world\level\Region.cpp ..\..\src\world\level\storage\ExternalFileLevelStorage.cpp ..\..\src\world\level\storage\ExternalFileLevelStorageSource.cpp ..\..\src\world\level\storage\LevelData.cpp ..\..\src\world\level\storage\RegionFile.cpp ..\..\src\world\level\TickNextTickData.cpp ..\..\src\world\level\tile\DoorTile.cpp ..\..\src\world\level\tile\SandTile.cpp ..\..\src\world\level\tile\StoneSlabTile.cpp ..\..\src\world\level\tile\Tile.cpp ..\..\src\world\phys\HitResult.cpp
          AppPlatform_win32.cpp
@@ -23,10 +23,10 @@
          JoinGameScreen.cpp
          OptionsScreen.cpp
          PauseScreen.cpp
-         ProgressScreen.cpp
      1>..\..\src\client\gui\Gui.cpp(538): error C3861: 'drawArrayVT': identifier not found
      1>..\..\src\client\gui\Gui.cpp(559): error C3861: 'drawArrayVT': identifier not found
      1>..\..\src\client\gui\Gui.cpp(564): error C3861: 'drawArrayVT': identifier not found
+         ProgressScreen.cpp
          RenameMPLevelScreen.cpp
          ScreenChooser.cpp
          SelectWorldScreen.cpp
@@ -75,8 +75,8 @@
          Sound.cpp
          main.cpp
          Tag.cpp
-     1>..\..\src\client\renderer\ItemInHandRenderer.cpp(222): error C3861: 'drawArrayVT_NoState': identifier not found
          ClientSideNetworkHandler.cpp
+     1>..\..\src\client\renderer\ItemInHandRenderer.cpp(222): error C3861: 'drawArrayVT_NoState': identifier not found
          NetEventCallback.cpp
          Packet.cpp
          RakNetInstance.cpp
@@ -123,9 +123,9 @@
          GetTime.cpp
          gettimeofday.cpp
          GridSectorizer.cpp
+         HTTPConnection.cpp
      1>..\..\src\raknet\FileList.cpp(738): warning C4996: 'unlink': The POSIX name for this item is deprecated. Instead, use the ISO C++ conformant name: _unlink. See online help for details.
                  c:\Program Files (x86)\Microsoft Visual Studio 10.0\VC\include\stdio.h(299) : see declaration of 'unlink'
-         HTTPConnection.cpp
          IncrementalReadInterface.cpp
          Itoa.cpp
          LinuxStrings.cpp
@@ -167,10 +167,10 @@
          SHA1.cpp
          SignaledEvent.cpp
          SimpleMutex.cpp
-     1>..\..\src\raknet\RakWString.cpp(256): warning C4996: 'wcsicmp': The POSIX name for this item is deprecated. Instead, use the ISO C++ conformant name: _wcsicmp. See online help for details.
-                 c:\Program Files (x86)\Microsoft Visual Studio 10.0\VC\include\string.h(390) : see declaration of 'wcsicmp'
          SocketLayer.cpp
          StringCompressor.cpp
+     1>..\..\src\raknet\RakWString.cpp(256): warning C4996: 'wcsicmp': The POSIX name for this item is deprecated. Instead, use the ISO C++ conformant name: _wcsicmp. See online help for details.
+                 c:\Program Files (x86)\Microsoft Visual Studio 10.0\VC\include\string.h(390) : see declaration of 'wcsicmp'
          StringTable.cpp
          SuperFastHash.cpp
          TableSerializer.cpp
@@ -215,8 +215,8 @@
          Arrow.cpp
          SynchedEntityData.cpp
          Recipes.cpp
-         ToolRecipes.cpp
          WeaponRecipes.cpp
+         ToolRecipes.cpp
          DyePowderItem.cpp
          HatchetItem.cpp
          Item.cpp
@@ -253,8 +253,8 @@
          Tile.cpp
          HitResult.cpp
      1>..\..\src\world\level\tile\SandTile.cpp(22): error C2661: 'FallingTile::FallingTile' : no overloaded function takes 5 arguments
-     1>Done Building Project "C:\Users\Юра\Desktop\mcpe_gamespace\project\win32_gl\MinecraftWin32_GL.vcxproj" (Build target(s)) -- FAILED.
+     1>Done Building Project "C:\Users\Юра\Desktop\mcpe_with_gamespace\project\win32_gl\MinecraftWin32_GL.vcxproj" (Build target(s)) -- FAILED.
 
 Build FAILED.
 
-Time Elapsed 00:01:10.34
+Time Elapsed 00:03:11.76

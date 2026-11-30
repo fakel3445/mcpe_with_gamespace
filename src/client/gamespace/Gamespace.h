@@ -2,6 +2,7 @@
 #define NET_MINECRAFT_CLIENT_GAMESPACE__Gamespace_H__
 
 #include <string>
+#include <vector>
 
 class Minecraft;
 
@@ -10,6 +11,14 @@ class Minecraft;
  * All network work runs in a background thread; the UI only polls the state.
  * Windows only - on other platforms every call does nothing.
  */
+// One world or screenshot, as seen on this PC and on the server
+struct GsItem {
+	int kind;                 // 0 = world, 1 = screenshot
+	std::string id;           // world folder / screenshot file name
+	bool local, remote;       // exists on this PC / on the server
+	unsigned int lmtime, rmtime, size;
+};
+
 class Gamespace
 {
 public:
@@ -37,6 +46,17 @@ public:
 	// Force: copy every local world to the server / every server world to this computer
 	void uploadAll(Minecraft* mc);
 	void downloadAll(Minecraft* mc);
+
+	// Screenshots take part in "sync / upload all / download all" when enabled
+	bool includeShots();
+	void setIncludeShots(bool on);
+
+	// Item picker: refreshItems() fills items() in the background (itemsReady() turns true),
+	// transfer() uploads / downloads only the given items
+	void refreshItems(Minecraft* mc, bool quiet = false);
+	bool itemsReady();
+	std::vector<GsItem> items();
+	void transfer(Minecraft* mc, const std::vector<GsItem>& sel, bool upload);
 
 	// Hooks for automatic sync
 	void onGameStart(Minecraft* mc);

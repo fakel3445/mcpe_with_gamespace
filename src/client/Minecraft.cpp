@@ -1,4 +1,7 @@
 #include "gamespace/Gamespace.h"
+#ifdef WIN32
+#include "gamespace/PngUtil.h"
+#endif
 #include "Minecraft.h"
 #include "../locale/I18n.h"
 
@@ -176,47 +179,15 @@ static void pngChunk(FILE* f, const char* type, const std::vector<unsigned char>
 	pngPut32(crc, pngCrc(0, &body[0], body.size()));
 	fwrite(&crc[0], 1, 4, f);
 }
-// Writes an RGB image as a PNG using uncompressed ("stored") deflate blocks.
-// No zlib/libpng dependency needed.
+// Writes an RGB image as a compressed PNG (libpng, in memory) to path
 static bool writePngRgb(const char* path, int w, int h, const std::vector<unsigned char>& rgb) {
+	std::string data;
+	if (!pngutil::encodeRgb(&rgb[0], w, h, data)) return false;
 	FILE* f = fopen(path, "wb");
 	if (!f) return false;
-	pngInitCrc();
-	static const unsigned char sig[8] = { 137, 80, 78, 71, 13, 10, 26, 10 };
-	fwrite(sig, 1, 8, f);
-	std::vector<unsigned char> ihdr;
-	pngPut32(ihdr, w); pngPut32(ihdr, h);
-	ihdr.push_back(8); ihdr.push_back(2); ihdr.push_back(0); ihdr.push_back(0); ihdr.push_back(0);
-	pngChunk(f, "IHDR", ihdr);
-
-	// raw scanlines with filter byte 0
-	std::vector<unsigned char> raw;
-	raw.reserve((size_t)(w * 3 + 1) * h);
-	for (int y = 0; y < h; ++y) {
-		raw.push_back(0);
-		raw.insert(raw.end(), rgb.begin() + (size_t)y * w * 3, rgb.begin() + (size_t)(y + 1) * w * 3);
-	}
-	std::vector<unsigned char> z;
-	z.push_back(0x78); z.push_back(0x01);
-	size_t pos = 0;
-	unsigned int a = 1, b = 0;
-	for (size_t i = 0; i < raw.size(); ++i) { a = (a + raw[i]) % 65521; b = (b + a) % 65521; }
-	while (pos < raw.size() || raw.empty()) {
-		size_t n = raw.size() - pos;
-		if (n > 65535) n = 65535;
-		const bool last = (pos + n >= raw.size());
-		z.push_back(last? 1 : 0);
-		z.push_back((unsigned char)(n & 0xff)); z.push_back((unsigned char)(n >> 8));
-		z.push_back((unsigned char)(~n & 0xff)); z.push_back((unsigned char)((~n >> 8) & 0xff));
-		z.insert(z.end(), raw.begin() + pos, raw.begin() + pos + n);
-		pos += n;
-		if (last) break;
-	}
-	pngPut32(z, (b << 16) | a);
-	pngChunk(f, "IDAT", z);
-	pngChunk(f, "IEND", std::vector<unsigned char>());
+	bool ok = fwrite(data.data(), 1, data.size(), f) == data.size();
 	fclose(f);
-	return true;
+	return ok;
 }
 
 // Reads the current frame buffer and saves it into ./screenshots/
