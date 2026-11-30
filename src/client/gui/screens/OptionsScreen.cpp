@@ -12,6 +12,8 @@
 #include "../components/OptionsGroup.h"
 #include "../components/OptionsItem.h"
 #include "../components/GamespacePane.h"
+#include "../components/KeysPane.h"
+#include "../components/AboutPane.h"
 OptionsScreen::OptionsScreen()
 : btnClose(NULL),
   bHeader(NULL),
@@ -58,6 +60,8 @@ void OptionsScreen::init() {
 	categoryButtons.push_back(new Touch::TButton(4, I18n::get("options.group.controls")));
 	categoryButtons.push_back(new Touch::TButton(5, I18n::get("options.group.graphics")));
 	categoryButtons.push_back(new Touch::TButton(6, I18n::get("options.group.gamespace")));
+	categoryButtons.push_back(new Touch::TButton(7, I18n::get("options.group.keys")));
+	categoryButtons.push_back(new Touch::TButton(8, I18n::get("options.group.about")));
 	buttons.push_back(bHeader);
 	buttons.push_back(btnClose);
 	for(std::vector<Touch::TButton*>::iterator it = categoryButtons.begin(); it != categoryButtons.end(); ++it) {
@@ -69,12 +73,18 @@ void OptionsScreen::init() {
 }
 void OptionsScreen::setupPositions() {
 	int buttonHeight = btnClose->height;
+	// seven tabs: shrink them when the window is low
+	if (!categoryButtons.empty()) {
+		int fit = (height - btnClose->height) / (int)categoryButtons.size();
+		if (fit < buttonHeight) buttonHeight = fit < 14 ? 14 : fit;
+	}
 	btnClose->x = width - btnClose->width;
 	btnClose->y = 0;
 	int offsetNum = 1;
 	for(std::vector<Touch::TButton*>::iterator it = categoryButtons.begin(); it != categoryButtons.end(); ++it) {
 		(*it)->x = 0;
-		(*it)->y = offsetNum * buttonHeight;
+		(*it)->y = btnClose->height + (offsetNum - 1) * buttonHeight;
+		(*it)->height = buttonHeight;
 		(*it)->selected = false;
 		offsetNum++;
 	}
@@ -104,6 +114,7 @@ void OptionsScreen::render( int xm, int ym, float a ) {
 
 void OptionsScreen::removed()
 {
+	KeyBindButton::waiting = NULL;
 	commitNickname();
 }
 
@@ -122,6 +133,7 @@ void OptionsScreen::keyPressed( int eventKey )
 {
 	// While typing in a text field, keys must not trigger anything else
 	// (e.g. ESC only leaves the field instead of closing the screen)
+	if (KeyBindButton::handleKey(minecraft, eventKey)) return; // a control waits for its new key
 	if (TextField::getFocused() != NULL) {
 		TextField::getFocused()->keyPressed(eventKey);
 		return;
@@ -139,7 +151,7 @@ void OptionsScreen::buttonClicked( Button* button ) {
 		commitNickname();
 		minecraft->reloadOptions();
 		minecraft->screenChooser.setScreen(SCREEN_STARTMENU);
-	} else if(button->id > 1 && button->id < 7) {
+	} else if(button->id > 1 && button->id < 9) {
 		// This is a category button
 		int categoryButton = button->id - categoryButtons[0]->id;
 		selectCategory(categoryButton);
@@ -167,6 +179,8 @@ void OptionsScreen::generateOptionScreens() {
 	optionPanes.push_back(new OptionsPane());
 	optionPanes.push_back(new OptionsPane());
 	optionPanes.push_back(new GamespacePane(minecraft)); // Gamespace pane
+	optionPanes.push_back(new KeysPane(minecraft));      // Keys pane
+	optionPanes.push_back(new AboutPane(minecraft));     // About pane
 	// General pane
 	optionPanes[0]->createOptionsGroup("options.group.general")
 		.addTextField("options.username", &minecraft->options.username, 16)

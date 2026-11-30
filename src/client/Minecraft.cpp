@@ -808,7 +808,7 @@ void Minecraft::tickInput() {
 	{
 		// Q drops the selected item; holding it drops more and more quickly
 		static int qTicks = 0;
-		const bool qDown = (GetAsyncKeyState('Q') & 0x8000) != 0 && !screen && player->health > 0 && GetActiveWindow() != NULL;
+		const bool qDown = options.keyDrop.key > 0 && (GetAsyncKeyState(options.keyDrop.key) & 0x8000) != 0 && !screen && player->health > 0 && GetActiveWindow() != NULL;
 		if (qDown) {
 			if (qTicks == 0 || qTicks >= 8) { // first press: one item at once; after ~0.4 s one item per tick
 				ItemInstance* sel = player->inventory->getSelected();
@@ -867,10 +867,10 @@ void Minecraft::tickInput() {
 			#endif
 			#if defined(WIN32)
 				// --- Keys available in every build ---
-				if (key == Keyboard::KEY_E) {
+				if (key == options.keyBuild.key) {
 					screenChooser.setScreen(SCREEN_BLOCKSELECTION);
 				}
-				if (key == Keyboard::KEY_T)
+				if (key == options.keyChat.key)
 					setScreen(new ChatScreen("", 't'));
 				if (key == 191) // '/' on the US layout
 					setScreen(new ChatScreen("/", '/'));

@@ -211,7 +211,7 @@ void IngameBlockSelectionScreen::keyPressed(int eventKey)
 		minecraft->setScreen(NULL);
 #endif
 #ifdef WIN32
-	if (eventKey == Keyboard::KEY_E || eventKey == Keyboard::KEY_ESCAPE)
+	if (eventKey == minecraft->options.keyBuild.key || eventKey == Keyboard::KEY_ESCAPE)
 		minecraft->setScreen(NULL);
 #endif
 }

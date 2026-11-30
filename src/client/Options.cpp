@@ -58,9 +58,17 @@ void Options::initDefaultValues() {
 	keyRight = KeyMapping("key.right", Keyboard::KEY_D);
 	keyJump  = KeyMapping("key.jump", Keyboard::KEY_SPACE);
 	keyBuild = KeyMapping("key.inventory", Keyboard::KEY_E);
+#ifdef WIN32
+	keySneak = KeyMapping("key.sneak", 16); // VK_SHIFT: Windows sends real virtual-key codes
+#else
 	keySneak = KeyMapping("key.sneak", Keyboard::KEY_LSHIFT);
+#endif
 #ifndef RPI
+#ifdef WIN32
+	keyCraft = KeyMapping("key.crafting", 0); // not bound (Q is "drop")
+#else
 	keyCraft = KeyMapping("key.crafting", Keyboard::KEY_Q);
+#endif
 	keyDrop  = KeyMapping("key.drop", Keyboard::KEY_Q);
 	keyChat  = KeyMapping("key.chat", Keyboard::KEY_T);
 	keyFog   = KeyMapping("key.fog", Keyboard::KEY_F);
@@ -268,6 +276,13 @@ void Options::update()
 				fancyGraphics = false;
 			}
 		}
+		// Controls: key bindings
+		for (int i = 0; i < NUM_REMAPPABLE_KEYS; ++i) {
+			if (key == keyMappings[i]->name) {
+				int k;
+				if (readInt(value, k) && k >= 0 && k < 256) keyMappings[i]->key = k;
+			}
+		}
 		// Game
 		if (key == OptionStrings::Game_DifficultyLevel) {
 			readInt(value, difficulty);
@@ -352,6 +367,9 @@ void Options::save()
 	addOptionToSaveOutput(stringVec, OptionStrings::Controls_UseTouchJoypad, isJoyTouchArea);
 	addOptionToSaveOutput(stringVec, OptionStrings::Controls_HideJoystick, hideJoystick);
 	addOptionToSaveOutput(stringVec, OptionStrings::Controls_FeedbackVibration, destroyVibration);
+
+	for (int i = 0; i < NUM_REMAPPABLE_KEYS; ++i)
+		addOptionToSaveOutput(stringVec, keyMappings[i]->name, keyMappings[i]->key);
 
 	optionsFile.save(stringVec); // write options.txt
 // 
@@ -510,4 +528,22 @@ void Options::notifyOptionUpdate( const Option* option, float value ) {
 
 void Options::notifyOptionUpdate( const Option* option, int value ) {
 	minecraft->optionUpdated(option, value);
+}
+
+
+// Restores the default key bindings of the settings screen
+void Options::resetKeys() {
+	keyUp.key = Keyboard::KEY_W;
+	keyLeft.key = Keyboard::KEY_A;
+	keyDown.key = Keyboard::KEY_S;
+	keyRight.key = Keyboard::KEY_D;
+	keyJump.key = Keyboard::KEY_SPACE;
+#ifdef WIN32
+	keySneak.key = 16;
+#else
+	keySneak.key = Keyboard::KEY_LSHIFT;
+#endif
+	keyDrop.key = Keyboard::KEY_Q;
+	keyBuild.key = Keyboard::KEY_E;
+	keyChat.key = Keyboard::KEY_T;
 }

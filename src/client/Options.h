@@ -143,6 +143,9 @@ public:
 	KeyMapping keyMenuCancel;
 
     KeyMapping* keyMappings[16];
+	// the first mappings (forward, left, back, right, jump, sneak, drop, inventory, chat) can be changed in the settings
+	static const int NUM_REMAPPABLE_KEYS = 9;
+	void resetKeys();
 
 	/*protected*/ Minecraft* minecraft;
     ///*private*/ File optionsFile;

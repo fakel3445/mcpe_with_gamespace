@@ -19,9 +19,6 @@ void KeyboardInput::setKey( int key, bool state )
 	if (key == options->keyJump.key) id = KEY_JUMP;
 	if (key == options->keySneak.key) id = KEY_SNEAK;
 	if (key == options->keyCraft.key) id = KEY_CRAFT;
-#ifdef WIN32
-	if (key == 16) id = KEY_SNEAK; // VK_SHIFT: Windows sends the real virtual-key code
-#endif
 	//printf("key: %d\n", id);
 	if (id >= 0) {
 		keys[id] = state;
