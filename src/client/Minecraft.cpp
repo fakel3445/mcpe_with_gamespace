@@ -804,6 +804,27 @@ void Minecraft::tickInput() {
 	}
 
 	TIMER_POP_PUSH("keyboard");
+#ifdef WIN32
+	{
+		// Q drops the selected item; holding it drops more and more quickly
+		static int qTicks = 0;
+		const bool qDown = (GetAsyncKeyState('Q') & 0x8000) != 0 && !screen && player->health > 0 && GetActiveWindow() != NULL;
+		if (qDown) {
+			if (qTicks == 0 || qTicks >= 8) { // first press: one item at once; after ~0.4 s one item per tick
+				ItemInstance* sel = player->inventory->getSelected();
+				if (sel && !sel->isNull() && sel->count > 0) {
+					ItemInstance* one = new ItemInstance(sel->id, 1, sel->getAuxValue());
+					if (!isCreativeMode()) {
+						sel->count--;
+						if (sel->count <= 0) player->inventory->clearSlot(player->inventory->selected);
+					}
+					player->drop(one, false);
+				}
+			}
+			++qTicks;
+		} else qTicks = 0;
+	}
+#endif
 	while (Keyboard::next()) {
 		int key = Keyboard::getEventKey();
 		bool isPressed = (Keyboard::getEventKeyState() == KeyboardAction::KEYDOWN);

@@ -1,10 +1,11 @@
-﻿Build started 30.11.2026 14:26:15.
+﻿Build started 30.11.2026 15:12:58.
      1>Project "C:\Users\Юра\Desktop\mcpe_with_gamespace\project\win32_gl\MinecraftWin32_GL.vcxproj" on node 3 (Build target(s)).
      1>ClCompile:
-         c:\Program Files (x86)\Microsoft Visual Studio 10.0\VC\bin\CL.exe /c /Zi /nologo /W3 /WX- /MP /Od /Oy- /D WIN32 /D _DEBUG /D _CRT_SECURE_NO_WARNINGS /D _CONSOLE /Gm- /EHsc /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Fo"Debug\\" /Fd"Debug\vc100.pdb" /Gd /TP /analyze- /errorReport:prompt ..\..\src\client\gui\Gui.cpp ..\..\src\client\gui\screens\OptionsScreen.cpp ..\..\src\client\Minecraft.cpp ..\..\src\client\renderer\ItemInHandRenderer.cpp ..\..\src\main.cpp ..\..\src\world\level\tile\SandTile.cpp
+         c:\Program Files (x86)\Microsoft Visual Studio 10.0\VC\bin\CL.exe /c /Zi /nologo /W3 /WX- /MP /Od /Oy- /D WIN32 /D _DEBUG /D _CRT_SECURE_NO_WARNINGS /D _CONSOLE /Gm- /EHsc /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Fo"Debug\\" /Fd"Debug\vc100.pdb" /Gd /TP /analyze- /errorReport:prompt ..\..\src\client\gui\Gui.cpp ..\..\src\client\gui\screens\OptionsScreen.cpp ..\..\src\client\Minecraft.cpp ..\..\src\client\player\input\KeyboardInput.cpp ..\..\src\client\renderer\ItemInHandRenderer.cpp ..\..\src\main.cpp ..\..\src\world\level\tile\SandTile.cpp
          Gui.cpp
          OptionsScreen.cpp
          Minecraft.cpp
+         KeyboardInput.cpp
          ItemInHandRenderer.cpp
          main.cpp
          SandTile.cpp
@@ -17,4 +18,4 @@
 
 Build FAILED.
 
-Time Elapsed 00:00:04.29
+Time Elapsed 00:00:10.14

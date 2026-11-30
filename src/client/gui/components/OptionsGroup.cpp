@@ -75,8 +75,8 @@ void OptionsGroup::createProgressSlider( const Options::Option* option, Minecraf
 									option,
 									minecraft->options.getProgrssMin(option),
 									minecraft->options.getProgrssMax(option));
-	element->width = 100;
-	element->height = 20;
+	element->width = 90;
+	element->height = 16;
 	// Label the slider with the option's own name (not the group's title)
 	OptionsItem* item = new OptionsItem(I18n::get(option->getCaptionId()), element);
 	addChild(item);

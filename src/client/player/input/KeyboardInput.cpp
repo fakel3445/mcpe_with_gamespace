@@ -19,6 +19,9 @@ void KeyboardInput::setKey( int key, bool state )
 	if (key == options->keyJump.key) id = KEY_JUMP;
 	if (key == options->keySneak.key) id = KEY_SNEAK;
 	if (key == options->keyCraft.key) id = KEY_CRAFT;
+#ifdef WIN32
+	if (key == 16) id = KEY_SNEAK; // VK_SHIFT: Windows sends the real virtual-key code
+#endif
 	//printf("key: %d\n", id);
 	if (id >= 0) {
 		keys[id] = state;
@@ -47,15 +50,15 @@ void KeyboardInput::tick( Player* player )
 	if (keys[KEY_RIGHT]) xa--;
 	jumping = keys[KEY_JUMP];
 	sneaking = keys[KEY_SNEAK];
-	if (sneaking) {
+	const bool flying = player && player->abilities.flying;
+	if (sneaking && !flying) {
 		xa *= 0.3f;
 		ya *= 0.3f;
 	}
 
-	#ifdef RPI
-		wantUp = jumping;
-		wantDown = sneaking;
-	#endif
+	// While flying: Space = up, Shift = down
+	wantUp = flying && jumping;
+	wantDown = flying && sneaking;
 
 	if (keys[KEY_CRAFT])
 		player->startCrafting((int)player->x, (int)player->y, (int)player->z, Recipe::SIZE_2X2);

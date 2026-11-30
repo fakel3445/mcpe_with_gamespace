@@ -23,6 +23,7 @@ public:
 	
 private:
 	virtual void setOption(Minecraft* minecraft);
+	void updateFromMouse(Minecraft* minecraft, int xm);
 
 private:
 	SliderType sliderType;

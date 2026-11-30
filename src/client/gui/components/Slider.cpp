@@ -25,40 +25,45 @@ Slider::Slider(Minecraft* minecraft, const Options::Option* option, const std::v
 	assert(stepVec.size() > 1);
 	numSteps = sliderSteps.size();
 	if(option != NULL) {
-		curStepValue;
-		int curStep;
 		curStepValue = minecraft->options.getIntValue(option);
 		std::vector<int>::iterator currentItem = std::find(sliderSteps.begin(), sliderSteps.end(), curStepValue);
 		if(currentItem != sliderSteps.end()) {
-			curStep = currentItem - sliderSteps.begin();
+			curStep = (int)(currentItem - sliderSteps.begin());
+			percentage = float(curStep) / (numSteps - 1);
 		}
 	}
 }
 
+// Same look as the text fields and switches: dark track, green filled part, light knob
 void Slider::render( Minecraft* minecraft, int xm, int ym ) {
-	int xSliderStart = x + 5;
-	int xSliderEnd = x + width - 5;
-	int ySliderStart = y + 6;
-	int ySliderEnd = y + 9;
-	int handleSizeX = 9;
-	int handleSizeY = 15;
-	int barWidth = xSliderEnd - xSliderStart;
-	//fill(x, y + 8, x + (int)(width * percentage), y + height, 0xffff00ff);
-	fill(xSliderStart, ySliderStart, xSliderEnd, ySliderEnd, 0xff606060);
-	if(sliderType == SliderStep) {
-		int stepDistance = barWidth / (numSteps -1);
-		for(int a = 0; a <= numSteps - 1; ++a) {
-			int renderSliderStepPosX = xSliderStart + a * stepDistance + 1;
-			fill(renderSliderStepPosX - 1, ySliderStart - 2, renderSliderStepPosX + 1, ySliderEnd + 2, 0xff606060);
+	const int h = height;
+	const int kw = 8;                                  // knob width
+	const int start = x + kw / 2, end = x + width - kw / 2;
+	const int travel = end - start;
+	const int knobCenter = start + (int)(percentage * travel);
+
+	minecraft->textures->loadAndBindTexture("gui/touchgui.png");
+	glColor4f2(1, 1, 1, 1);
+	blit(x, y, 66, 0, width, h, 66, 26);               // track
+
+	if (knobCenter > x + 2)
+		fill(x + 2, y + 3, knobCenter, y + h - 3, 0xff3f9a3f); // filled part
+	if (sliderType == SliderStep && numSteps > 1) {
+		for (int a = 0; a < numSteps; ++a) {
+			int tx = start + a * travel / (numSteps - 1);
+			fill(tx, y + 4, tx + 1, y + h - 4, 0x90ffffff);
 		}
 	}
+
 	minecraft->textures->loadAndBindTexture("gui/touchgui.png");
-	blit(xSliderStart + (int)(percentage * barWidth) - handleSizeX / 2, y, 226, 126, handleSizeX, handleSizeY, handleSizeX, handleSizeY);
+	glColor4f2(1, 1, 1, 1);
+	blit(knobCenter - kw / 2, y + 1, 0, 0, kw, h - 2, 66, 26); // knob
 }
 
 void Slider::mouseClicked( Minecraft* minecraft, int x, int y, int buttonNum ) {
 	if(pointInside(x, y)) {
 		mouseDownOnElement = true;
+		updateFromMouse(minecraft, x);
 	}
 }
 
@@ -78,11 +83,21 @@ void Slider::tick(Minecraft* minecraft) {
 		int ym = Mouse::getY();
 		minecraft->screen->toGUICoordinate(xm, ym);
 		if(mouseDownOnElement) {
-			percentage = float(xm - x) / float(width);
-			percentage = Mth::clamp(percentage, 0.0f, 1.0f);
-			setOption(minecraft);
+			updateFromMouse(minecraft, xm);
 		}
 	}
+}
+
+void Slider::updateFromMouse( Minecraft* minecraft, int xm ) {
+	const int kw = 8;
+	const int travel = width - kw;
+	if (travel <= 0) return;
+	percentage = Mth::clamp(float(xm - (x + kw / 2)) / float(travel), 0.0f, 1.0f);
+	if (sliderType == SliderStep && numSteps > 1) {
+		// the knob follows the mouse, the value snaps to the closest step on release
+		return;
+	}
+	setOption(minecraft);
 }
 
 void Slider::setOption( Minecraft* minecraft ) {
