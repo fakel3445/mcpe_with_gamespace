@@ -702,7 +702,7 @@ void Minecraft::tick(int nTick, int maxTick) {
 			{
 			if (nTick == maxTick) {
 				TIMER_POP_PUSH("textures");
-				textures->tick(true);
+				{ extern int g_diagOff; textures->tick((g_diagOff & 1) == 0); }
 			}
 			}
 		#endif
@@ -1725,6 +1725,19 @@ void Minecraft::setIsCreativeMode(bool isCreative)
 		if (player->inventory && player->inventory->isCreative() != _isCreativeMode)
 			player->inventory->switchMode(_isCreativeMode);
 	}
+}
+
+int g_diagOff = 0; // diagnostic bisect mask (see main_win32.h)
+
+void Minecraft::debugStats(char* buf, int n) {
+	buf[0] = 0;
+	if (!level) return;
+	_snprintf(buf, n, "entities=%d tileEnt=%d particles=%d lightQ=%d dirtyChunks=%d",
+		(int)level->entities.size(), (int)level->tileEntities.size(),
+		particleEngine ? particleEngine->debugCount() : -1,
+		level->debugLightUpdates(),
+		levelRenderer ? levelRenderer->debugDirty() : -1);
+	buf[n - 1] = 0;
 }
 
 bool Minecraft::isCreativeMode() {

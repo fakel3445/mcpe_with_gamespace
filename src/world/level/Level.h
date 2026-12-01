@@ -295,6 +295,7 @@ public:
 	void setNightMode(bool isNightMode);
 
 	EntityList entities;
+	int debugLightUpdates() const { return (int)_lightUpdates.size(); }
 	EntityMap entityIdLookup;
 	TileEntityList tileEntities;
 	TileEntityList pendingTileEntities;

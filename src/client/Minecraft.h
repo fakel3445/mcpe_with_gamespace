@@ -67,6 +67,7 @@ public:
 
 	void toggleDimension(){}
 	bool isCreativeMode();
+	void debugStats(char* buf, int n);
 	void setIsCreativeMode(bool isCreative);
 	void setScreen(Screen*);
 

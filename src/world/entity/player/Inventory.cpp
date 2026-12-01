@@ -132,12 +132,7 @@ void Inventory::setupDefault() {
 		addItem(new ItemInstance((Tile*)Tile::leaves, 1, 2));
 		addItem(new ItemInstance(Tile::stoneSlabHalf));
 	} else {
-#if defined(WIN32) && defined(_DEBUG)
-		// Survival (test items: Debug builds only)
-		addItem(new ItemInstance((Item*)Item::shears));
-		addItem(new ItemInstance(Tile::redBrick));
-		addItem(new ItemInstance(Tile::glass));
-#endif
+		// Survival: start with an empty inventory
 	}
 #else
 	if (_isCreative) {
@@ -273,19 +268,7 @@ void Inventory::setupDefault() {
 		addItem(new ItemInstance(Item::bow));
 		addItem(new ItemInstance(Item::sign));
 	} else {
-#if defined(WIN32)
-		// Survival
-		addItem(new ItemInstance(Item::ironIngot, 64));
-		addItem(new ItemInstance(Item::ironIngot, 34));
-		addItem(new ItemInstance(Tile::stonecutterBench));
-		addItem(new ItemInstance(Tile::workBench));
-		addItem(new ItemInstance(Tile::furnace));
-		addItem(new ItemInstance(Tile::wood, 54));
-		addItem(new ItemInstance(Item::stick, 14));
-		addItem(new ItemInstance(Item::coal, 31));
-		addItem(new ItemInstance(Tile::sand, 6));
-		addItem(new ItemInstance(Item::dye_powder, 23, DyePowderItem::PURPLE));
-#endif
+		// Survival: start with an empty inventory
 	}
 #endif
 

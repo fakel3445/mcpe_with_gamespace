@@ -100,6 +100,9 @@ private:
 
 	Level* level;
 	std::vector<Chunk*> dirtyChunks;
+public:
+	int debugDirty() const { return (int)dirtyChunks.size(); }
+private:
 
 	Chunk** chunks;
     Chunk** sortedChunks;

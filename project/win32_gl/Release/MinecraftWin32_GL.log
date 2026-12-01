@@ -1,8 +1,7 @@
-﻿Build started 30.11.2026 23:49:15.
+﻿Build started 01.12.2026 6:04:35.
      1>Project "C:\Users\Юра\Desktop\mcpe_with_gamespace\project\win32_gl\MinecraftWin32_GL.vcxproj" on node 3 (Build target(s)).
      1>ClCompile:
-         c:\Program Files (x86)\Microsoft Visual Studio 10.0\VC\bin\CL.exe /c /Zi /nologo /W3 /WX- /MP /O2 /Oy- /D WIN32 /D _CRT_SECURE_NO_WARNINGS /D NDEBUG /D _CONSOLE /Gm- /EHsc /MD /GS /fp:precise /Zc:wchar_t /Zc:forScope /Fo"Release\\" /Fd"Release\vc100.pdb" /Gd /TP /analyze- /errorReport:prompt ..\..\src\AppPlatform_win32.cpp ..\..\src\client\gamemode\CreativeMode.cpp ..\..\src\client\gamemode\GameMode.cpp ..\..\src\client\gui\components\Button.cpp ..\..\src\client\gui\components\ImageButton.cpp ..\..\src\client\gui\components\LargeImageButton.cpp ..\..\src\client\gui\components\RolledSelectionListH.cpp ..\..\src\client\gui\components\RolledSelectionListV.cpp ..\..\src\client\gui\components\ScrolledSelectionList.cpp ..\..\src\client\gui\components\SmallButton.cpp ..\..\src\client\gui\Font.cpp ..\..\src\client\gui\Gui.cpp ..\..\src\client\gui\GuiComponent.cpp ..\..\src\client\gui\Screen.cpp ..\..\src\client\gui\screens\ChatScreen.cpp ..\..\src\client\gui\screens\ConfirmScreen.cpp ..\..\src\client\gui\screens\DeathScreen.cpp ..\..\src\client\gui\screens\IngameBlockSelectionScreen.cpp ..\..\src\client\gui\screens\JoinGameScreen.cpp ..\..\src\client\gui\screens\OptionsScreen.cpp ..\..\src\client\gui\screens\PauseScreen.cpp ..\..\src\client\gui\screens\ProgressScreen.cpp ..\..\src\client\gui\screens\RenameMPLevelScreen.cpp ..\..\src\client\gui\screens\ScreenChooser.cpp ..\..\src\client\gui\screens\SelectWorldScreen.cpp ..\..\src\client\gui\screens\StartMenuScreen.cpp ..\..\src\client\gui\screens\touch\TouchIngameBlockSelectionScreen.cpp ..\..\src\client\gui\screens\touch\TouchJoinGameScreen.cpp ..\..\src\client\gui\screens\touch\TouchSelectWorldScreen.cpp ..\..\src\client\gui\screens\touch\TouchStartMenuScreen.cpp ..\..\src\client\Minecraft.cpp ..\..\src\client\model\ChickenModel.cpp ..\..\src\client\model\CowModel.cpp ..\..\src\client\model\geom\Cube.cpp ..\..\src\client\model\geom\ModelPart.cpp ..\..\src\client\model\geom\Polygon.cpp ..\..\src\client\model\HumanoidModel.cpp ..\..\src\client\model\PigModel.cpp ..\..\src\client\model\QuadrupedModel.cpp ..\..\src\client\Options.cpp ..\..\src\client\particle\Particle.cpp ..\..\src\client\particle\ParticleEngine.cpp ..\..\src\client\player\input\KeyboardInput.cpp ..\..\src\client\player\input\touchscreen\TouchscreenInput.cpp ..\..\src\client\player\LocalPlayer.cpp ..\..\src\client\renderer\Chunk.cpp ..\..\src\client\renderer\culling\Frustum.cpp ..\..\src\client\renderer\entity\ChickenRenderer.cpp ..\..\src\client\renderer\entity\EntityRenderDispatcher.cpp ..\..\src\client\renderer\entity\EntityRenderer.cpp ..\..\src\client\renderer\entity\HumanoidMobRenderer.cpp ..\..\src\client\renderer\entity\ItemRenderer.cpp ..\..\src\client\renderer\entity\MobRenderer.cpp ..\..\src\client\renderer\entity\TntRenderer.cpp ..\..\src\client\renderer\entity\TripodCameraRenderer.cpp ..\..\src\client\renderer\GameRenderer.cpp ..\..\src\client\renderer\gles.cpp ..\..\src\client\renderer\ItemInHandRenderer.cpp ..\..\src\client\renderer\LevelRenderer.cpp ..\..\src\client\renderer\ptexture\DynamicTexture.cpp ..\..\src\client\renderer\RenderChunk.cpp ..\..\src\client\renderer\RenderList.cpp ..\..\src\client\renderer\Tesselator.cpp ..\..\src\client\renderer\Textures.cpp ..\..\src\client\renderer\TileRenderer.cpp ..\..\src\main.cpp ..\..\src\network\ClientSideNetworkHandler.cpp ..\..\src\network\NetEventCallback.cpp ..\..\src\network\Packet.cpp ..\..\src\network\ServerSideNetworkHandler.cpp ..\..\src\NinecraftApp.cpp ..\..\src\util\PerfRenderer.cpp ..\..\src\world\entity\animal\Animal.cpp ..\..\src\world\entity\animal\Chicken.cpp ..\..\src\world\entity\animal\Cow.cpp ..\..\src\world\entity\animal\Pig.cpp ..\..\src\world\entity\animal\Sheep.cpp ..\..\src\world\entity\animal\WaterAnimal.cpp ..\..\src\world\entity\Entity.cpp ..\..\src\world\entity\item\FallingTile.cpp ..\..\src\world\entity\item\ItemEntity.cpp ..\..\src\world\entity\item\PrimedTnt.cpp ..\..\src\world\entity\item\TripodCamera.cpp ..\..\src\world\entity\Mob.cpp ..\..\src\world\entity\monster\Monster.cpp ..\..\src\world\entity\PathFinderMob.cpp ..\..\src\world\entity\player\Inventory.cpp ..\..\src\world\entity\player\Player.cpp ..\..\src\world\entity\projectile\Arrow.cpp ..\..\src\world\item\crafting\Recipes.cpp ..\..\src\world\item\DyePowderItem.cpp ..\..\src\world\item\Item.cpp ..\..\src\world\level\biome\Biome.cpp ..\..\src\world\level\biome\BiomeSource.cpp ..\..\src\world\level\chunk\LevelChunk.cpp ..\..\src\world\level\dimension\Dimension.cpp ..\..\src\world\level\Explosion.cpp ..\..\src\world\level\Level.cpp ..\..\src\world\level\levelgen\LargeFeature.cpp ..\..\src\world\level\levelgen\RandomLevelSource.cpp ..\..\src\world\level\LightUpdate.cpp ..\..\src\world\level\MobSpawner.cpp ..\..\src\world\level\Region.cpp ..\..\src\world\level\storage\ExternalFileLevelStorage.cpp ..\..\src\world\level\storage\ExternalFileLevelStorageSource.cpp ..\..\src\world\level\storage\LevelData.cpp ..\..\src\world\level\tile\DoorTile.cpp ..\..\src\world\level\tile\SandTile.cpp ..\..\src\world\level\tile\StoneSlabTile.cpp ..\..\src\world\level\tile\Tile.cpp
-         AppPlatform_win32.cpp
+         c:\Program Files (x86)\Microsoft Visual Studio 10.0\VC\bin\CL.exe /c /Zi /nologo /W3 /WX- /MP /O2 /Oy- /D WIN32 /D _CRT_SECURE_NO_WARNINGS /D NDEBUG /D _CONSOLE /Gm- /EHsc /MD /GS /fp:precise /Zc:wchar_t /Zc:forScope /Fo"Release\\" /Fd"Release\vc100.pdb" /Gd /TP /analyze- /errorReport:prompt ..\..\src\client\gamemode\CreativeMode.cpp ..\..\src\client\gamemode\GameMode.cpp ..\..\src\client\gui\components\Button.cpp ..\..\src\client\gui\components\ImageButton.cpp ..\..\src\client\gui\components\LargeImageButton.cpp ..\..\src\client\gui\components\RolledSelectionListH.cpp ..\..\src\client\gui\components\RolledSelectionListV.cpp ..\..\src\client\gui\components\ScrolledSelectionList.cpp ..\..\src\client\gui\Gui.cpp ..\..\src\client\gui\Screen.cpp ..\..\src\client\gui\screens\ChatScreen.cpp ..\..\src\client\gui\screens\ConfirmScreen.cpp ..\..\src\client\gui\screens\DeathScreen.cpp ..\..\src\client\gui\screens\IngameBlockSelectionScreen.cpp ..\..\src\client\gui\screens\JoinGameScreen.cpp ..\..\src\client\gui\screens\OptionsScreen.cpp ..\..\src\client\gui\screens\PauseScreen.cpp ..\..\src\client\gui\screens\ProgressScreen.cpp ..\..\src\client\gui\screens\RenameMPLevelScreen.cpp ..\..\src\client\gui\screens\ScreenChooser.cpp ..\..\src\client\gui\screens\SelectWorldScreen.cpp ..\..\src\client\gui\screens\StartMenuScreen.cpp ..\..\src\client\gui\screens\touch\TouchIngameBlockSelectionScreen.cpp ..\..\src\client\gui\screens\touch\TouchJoinGameScreen.cpp ..\..\src\client\gui\screens\touch\TouchSelectWorldScreen.cpp ..\..\src\client\gui\screens\touch\TouchStartMenuScreen.cpp ..\..\src\client\Minecraft.cpp ..\..\src\client\model\HumanoidModel.cpp ..\..\src\client\Options.cpp ..\..\src\client\particle\Particle.cpp ..\..\src\client\particle\ParticleEngine.cpp ..\..\src\client\player\input\touchscreen\TouchscreenInput.cpp ..\..\src\client\player\LocalPlayer.cpp ..\..\src\client\renderer\entity\ChickenRenderer.cpp ..\..\src\client\renderer\entity\EntityRenderDispatcher.cpp ..\..\src\client\renderer\entity\HumanoidMobRenderer.cpp ..\..\src\client\renderer\entity\MobRenderer.cpp ..\..\src\client\renderer\entity\TntRenderer.cpp ..\..\src\client\renderer\entity\TripodCameraRenderer.cpp ..\..\src\client\renderer\GameRenderer.cpp ..\..\src\client\renderer\ItemInHandRenderer.cpp ..\..\src\client\renderer\LevelRenderer.cpp ..\..\src\client\renderer\TileRenderer.cpp ..\..\src\main.cpp ..\..\src\network\ClientSideNetworkHandler.cpp ..\..\src\network\NetEventCallback.cpp ..\..\src\network\Packet.cpp ..\..\src\network\ServerSideNetworkHandler.cpp ..\..\src\NinecraftApp.cpp ..\..\src\util\PerfRenderer.cpp ..\..\src\world\entity\animal\Animal.cpp ..\..\src\world\entity\animal\Chicken.cpp ..\..\src\world\entity\animal\Cow.cpp ..\..\src\world\entity\animal\Pig.cpp ..\..\src\world\entity\animal\Sheep.cpp ..\..\src\world\entity\animal\WaterAnimal.cpp ..\..\src\world\entity\Entity.cpp ..\..\src\world\entity\item\FallingTile.cpp ..\..\src\world\entity\item\ItemEntity.cpp ..\..\src\world\entity\item\PrimedTnt.cpp ..\..\src\world\entity\item\TripodCamera.cpp ..\..\src\world\entity\Mob.cpp ..\..\src\world\entity\monster\Monster.cpp ..\..\src\world\entity\PathFinderMob.cpp ..\..\src\world\entity\player\Inventory.cpp ..\..\src\world\entity\player\Player.cpp ..\..\src\world\entity\projectile\Arrow.cpp ..\..\src\world\item\crafting\Recipes.cpp ..\..\src\world\item\DyePowderItem.cpp ..\..\src\world\item\Item.cpp ..\..\src\world\level\biome\Biome.cpp ..\..\src\world\level\biome\BiomeSource.cpp ..\..\src\world\level\chunk\LevelChunk.cpp ..\..\src\world\level\dimension\Dimension.cpp ..\..\src\world\level\Explosion.cpp ..\..\src\world\level\Level.cpp ..\..\src\world\level\levelgen\LargeFeature.cpp ..\..\src\world\level\levelgen\RandomLevelSource.cpp ..\..\src\world\level\LightUpdate.cpp ..\..\src\world\level\MobSpawner.cpp ..\..\src\world\level\Region.cpp ..\..\src\world\level\storage\ExternalFileLevelStorage.cpp ..\..\src\world\level\tile\DoorTile.cpp ..\..\src\world\level\tile\SandTile.cpp ..\..\src\world\level\tile\StoneSlabTile.cpp ..\..\src\world\level\tile\Tile.cpp
          CreativeMode.cpp
          GameMode.cpp
          Button.cpp
@@ -11,10 +10,7 @@
          RolledSelectionListH.cpp
          RolledSelectionListV.cpp
          ScrolledSelectionList.cpp
-         SmallButton.cpp
-         Font.cpp
          Gui.cpp
-         GuiComponent.cpp
          Screen.cpp
          ChatScreen.cpp
          ConfirmScreen.cpp
@@ -23,63 +19,47 @@
          JoinGameScreen.cpp
          OptionsScreen.cpp
          PauseScreen.cpp
-     1>..\..\src\client\gui\Gui.cpp(538): error C3861: 'drawArrayVT': identifier not found
-     1>..\..\src\client\gui\Gui.cpp(559): error C3861: 'drawArrayVT': identifier not found
-     1>..\..\src\client\gui\Gui.cpp(564): error C3861: 'drawArrayVT': identifier not found
          ProgressScreen.cpp
          RenameMPLevelScreen.cpp
          ScreenChooser.cpp
          SelectWorldScreen.cpp
+     1>..\..\src\client\gui\Gui.cpp(538): error C3861: 'drawArrayVT': identifier not found
+     1>..\..\src\client\gui\Gui.cpp(559): error C3861: 'drawArrayVT': identifier not found
+     1>..\..\src\client\gui\Gui.cpp(564): error C3861: 'drawArrayVT': identifier not found
          StartMenuScreen.cpp
          TouchIngameBlockSelectionScreen.cpp
          TouchJoinGameScreen.cpp
          TouchSelectWorldScreen.cpp
          TouchStartMenuScreen.cpp
          Minecraft.cpp
-         ChickenModel.cpp
-         CowModel.cpp
-         Cube.cpp
-         ModelPart.cpp
-         Polygon.cpp
          HumanoidModel.cpp
-         PigModel.cpp
-         QuadrupedModel.cpp
          Options.cpp
          Particle.cpp
          ParticleEngine.cpp
-         KeyboardInput.cpp
          TouchscreenInput.cpp
          LocalPlayer.cpp
-         Chunk.cpp
-         Frustum.cpp
          ChickenRenderer.cpp
          EntityRenderDispatcher.cpp
-         EntityRenderer.cpp
          HumanoidMobRenderer.cpp
-         ItemRenderer.cpp
          MobRenderer.cpp
          TntRenderer.cpp
          TripodCameraRenderer.cpp
          GameRenderer.cpp
-         gles.cpp
          ItemInHandRenderer.cpp
          LevelRenderer.cpp
-         DynamicTexture.cpp
-         RenderChunk.cpp
-         RenderList.cpp
-         Tesselator.cpp
-         Textures.cpp
          TileRenderer.cpp
          main.cpp
          ClientSideNetworkHandler.cpp
          NetEventCallback.cpp
          Packet.cpp
-     1>..\..\src\client\renderer\ItemInHandRenderer.cpp(222): error C3861: 'drawArrayVT_NoState': identifier not found
          ServerSideNetworkHandler.cpp
          NinecraftApp.cpp
+     1>..\..\src\client\renderer\ItemInHandRenderer.cpp(222): error C3861: 'drawArrayVT_NoState': identifier not found
          PerfRenderer.cpp
          Animal.cpp
          Chicken.cpp
+     1>c:\users\юра\desktop\mcpe_with_gamespace\src\main_win32.h(546): warning C4290: C++ exception specification ignored except to indicate a function is not __declspec(nothrow)
+     1>c:\users\юра\desktop\mcpe_with_gamespace\src\main_win32.h(547): warning C4290: C++ exception specification ignored except to indicate a function is not __declspec(nothrow)
          Cow.cpp
          Pig.cpp
          Sheep.cpp
@@ -110,8 +90,6 @@
          MobSpawner.cpp
          Region.cpp
          ExternalFileLevelStorage.cpp
-         ExternalFileLevelStorageSource.cpp
-         LevelData.cpp
          DoorTile.cpp
          SandTile.cpp
          StoneSlabTile.cpp
@@ -121,4 +99,4 @@
 
 Build FAILED.
 
-Time Elapsed 00:00:51.38
+Time Elapsed 00:02:18.72

@@ -11,6 +11,8 @@
 #include <EGL/egl.h>
 #define WIN32_LEAN_AND_MEAN 1
 #include <windows.h>
+#include <mmsystem.h>
+#pragma comment(lib, "winmm.lib")
 #include <windowsx.h>
 
 #include <WinSock2.h>
@@ -470,6 +472,155 @@ static void platformSetupWorkingDirectory() {
 	if (f) { fclose(f); SetCurrentDirectoryA(dir.c_str()); }
 }
 
+
+// ---- Optional allocation tracker: active only if a file "memtrace.txt" exists next to the exe ----
+#include <intrin.h>
+#include <new>
+#pragma intrinsic(_ReturnAddress)
+namespace memtrace {
+	struct Ent { void* p; unsigned ret; unsigned size; };
+	static const unsigned CAP = 1u << 22;
+	static Ent* tab = NULL;
+	static volatile LONG lk = 0;
+	static volatile bool on = false;
+	static unsigned used = 0;
+	static inline void lock() { while (InterlockedCompareExchange(&lk, 1, 0)) YieldProcessor(); }
+	static inline void unlock() { InterlockedExchange(&lk, 0); }
+	static inline unsigned hsh(void* p) { return (((unsigned)p >> 4) * 2654435761u) & (CAP - 1); }
+	static void init() {
+		FILE* f = fopen("memtrace.txt", "r");
+		if (!f) return;
+		fclose(f);
+		tab = (Ent*)VirtualAlloc(NULL, sizeof(Ent) * CAP, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
+		if (tab) on = true;
+	}
+	static void add(void* p, void* ret, size_t size) {
+		if (!on || !p) return;
+		lock();
+		if (used < CAP / 4 * 3) {
+			unsigned i = hsh(p);
+			while (tab[i].p && tab[i].p != (void*)1) i = (i + 1) & (CAP - 1);
+			tab[i].p = p; tab[i].ret = (unsigned)ret; tab[i].size = (unsigned)size; ++used;
+		}
+		unlock();
+	}
+	static void del(void* p) {
+		if (!on || !p) return;
+		lock();
+		unsigned i = hsh(p);
+		for (unsigned n = 0; n < CAP && tab[i].p; ++n, i = (i + 1) & (CAP - 1)) {
+			if (tab[i].p == p) { tab[i].p = (void*)1; --used; break; }
+		}
+		unlock();
+	}
+	// writes the top allocation sites (live bytes) to f
+	static void report(FILE* f) {
+		if (!on) return;
+		struct Site { unsigned ret; unsigned long long bytes; unsigned cnt; };
+		static Site sites[256];
+		int ns = 0;
+		unsigned long long total = 0;
+		lock();
+		for (unsigned i = 0; i < CAP; ++i) {
+			if (tab[i].p && tab[i].p != (void*)1) {
+				total += tab[i].size;
+				int k = 0;
+				for (; k < ns; ++k) if (sites[k].ret == tab[i].ret) break;
+				if (k == ns) { if (ns < 256) { sites[ns].ret = tab[i].ret; sites[ns].bytes = 0; sites[ns].cnt = 0; ++ns; } else continue; }
+				sites[k].bytes += tab[i].size; sites[k].cnt++;
+			}
+		}
+		unlock();
+		unsigned base = (unsigned)GetModuleHandleA(NULL);
+		fprintf(f, "  heapLive=%lluKB top:", total / 1024);
+		for (int t = 0; t < 6; ++t) {
+			int best = -1;
+			for (int k = 0; k < ns; ++k) if (sites[k].cnt && (best < 0 || sites[k].bytes > sites[best].bytes)) best = k;
+			if (best < 0) break;
+			fprintf(f, " [%08X %lluKB x%u]", sites[best].ret - base, sites[best].bytes / 1024, sites[best].cnt);
+			sites[best].cnt = 0;
+		}
+		fprintf(f, "\n");
+	}
+}
+void* operator new(size_t n) throw(std::bad_alloc) { void* p = malloc(n ? n : 1); if (!p) throw std::bad_alloc(); memtrace::add(p, _ReturnAddress(), n); return p; }
+void* operator new[](size_t n) throw(std::bad_alloc) { void* p = malloc(n ? n : 1); if (!p) throw std::bad_alloc(); memtrace::add(p, _ReturnAddress(), n); return p; }
+void* operator new(size_t n, const std::nothrow_t&) throw() { void* p = malloc(n ? n : 1); memtrace::add(p, _ReturnAddress(), n); return p; }
+void* operator new[](size_t n, const std::nothrow_t&) throw() { void* p = malloc(n ? n : 1); memtrace::add(p, _ReturnAddress(), n); return p; }
+void operator delete(void* p) throw() { memtrace::del(p); free(p); }
+void operator delete[](void* p) throw() { memtrace::del(p); free(p); }
+void operator delete(void* p, const std::nothrow_t&) throw() { memtrace::del(p); free(p); }
+void operator delete[](void* p, const std::nothrow_t&) throw() { memtrace::del(p); free(p); }
+
+// ---- Diagnostics (crash.log / perf.log next to the exe) ----
+#include <time.h>
+static FILE* g_diagOpen(const char* name, const char* mode) { return fopen(name, mode); }
+static unsigned g_workingSetMB() {
+	typedef struct { DWORD cb, PageFaultCount; SIZE_T Peak, WS, a, b, c, d, Pagefile, PeakPagefile; } PMC;
+	typedef BOOL (WINAPI *Fn)(HANDLE, PMC*, DWORD);
+	static Fn fn = NULL; static bool tried = false;
+	if (!tried) { tried = true; HMODULE k = GetModuleHandleA("kernel32.dll"); if (k) fn = (Fn)GetProcAddress(k, "K32GetProcessMemoryInfo"); if (!fn) { HMODULE p = LoadLibraryA("psapi.dll"); if (p) fn = (Fn)GetProcAddress(p, "GetProcessMemoryInfo"); } }
+	PMC m; memset(&m, 0, sizeof(m)); m.cb = sizeof(m);
+	if (fn && fn(GetCurrentProcess(), &m, sizeof(m))) return (unsigned)(m.Pagefile / (1024 * 1024)); // private bytes
+	return 0;
+}
+static LONG WINAPI g_crashFilter(EXCEPTION_POINTERS* ep) {
+	FILE* f = g_diagOpen("crash.log", "a");
+	if (f) {
+		time_t t = time(NULL);
+		fprintf(f, "=== crash %s", ctime(&t));
+		fprintf(f, "code=0x%08X address=%p private=%uMB\n", (unsigned)ep->ExceptionRecord->ExceptionCode, ep->ExceptionRecord->ExceptionAddress, g_workingSetMB());
+		HMODULE m = NULL;
+		GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT, (LPCSTR)ep->ExceptionRecord->ExceptionAddress, &m);
+		char mn[260] = {0}; if (m) GetModuleFileNameA(m, mn, 259);
+		fprintf(f, "module=%s base=%p offset=0x%X\n", mn, m, (unsigned)((char*)ep->ExceptionRecord->ExceptionAddress - (char*)m));
+		void* st[32]; USHORT n = CaptureStackBackTrace(0, 32, st, NULL);
+		for (USHORT i = 0; i < n; ++i) fprintf(f, "  #%u %p (+0x%X)\n", (unsigned)i, st[i], (unsigned)((char*)st[i] - (char*)GetModuleHandleA(NULL)));
+		fclose(f);
+	}
+	// minidump (dbghelp loaded dynamically)
+	HMODULE dh = LoadLibraryA("dbghelp.dll");
+	if (dh) {
+		typedef BOOL (WINAPI *MDW)(HANDLE, DWORD, HANDLE, int, void*, void*, void*);
+		MDW w = (MDW)GetProcAddress(dh, "MiniDumpWriteDump");
+		HANDLE hf = CreateFileA("crash.dmp", GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
+		if (w && hf != INVALID_HANDLE_VALUE) {
+			struct { DWORD tid; EXCEPTION_POINTERS* ep; BOOL cl; } ei = { GetCurrentThreadId(), ep, FALSE };
+			w(GetCurrentProcess(), GetCurrentProcessId(), hf, 0 /*MiniDumpNormal*/, &ei, NULL, NULL);
+		}
+		if (hf != INVALID_HANDLE_VALUE) CloseHandle(hf);
+	}
+	return EXCEPTION_EXECUTE_HANDLER;
+}
+extern int g_diagOff;
+static const char* g_phaseNames[] = { "baseline", "noTexUpload", "noEntities", "noParticles", "noTerrain", "noSky", "noHand", "noGui" };
+static int g_bisectPhase = -1; // -1: disabled
+static DWORD g_bisectStart = 0;
+static void g_bisectTick() {
+	if (g_bisectPhase == -2) return;
+	if (g_bisectPhase == -1) {
+		FILE* f = fopen("bisect.txt", "r");
+		if (!f) { g_bisectPhase = -2; return; }
+		fclose(f); g_bisectPhase = 0; g_bisectStart = GetTickCount();
+	}
+	DWORD now = GetTickCount();
+	if (now - g_bisectStart >= 30000) { g_bisectStart = now; g_bisectPhase = (g_bisectPhase + 1) % 8; }
+	g_diagOff = (g_bisectPhase == 0) ? 0 : (1 << (g_bisectPhase - 1));
+	if (g_bisectPhase == 7) g_diagOff = 64;
+}
+static void g_perfFrame(double frameMs) {
+	g_bisectTick();
+	static DWORD winStart = 0; static int frames = 0; static double worst = 0;
+	DWORD now = GetTickCount();
+	if (!winStart) winStart = now;
+	++frames; if (frameMs > worst) worst = frameMs;
+	if (now - winStart >= 10000) {
+		FILE* f = g_diagOpen("perf.log", "a");
+		if (f) { char ds[256]; ds[0] = 0; if (g_app) ((Minecraft*)g_app)->debugStats(ds, sizeof(ds)); fprintf(f, "phase=%s t=%lus fps=%.1f worstFrame=%.0fms private=%uMB %s\n", g_bisectPhase >= 0 ? g_phaseNames[g_bisectPhase] : "-", (unsigned long)(GetTickCount() / 1000), frames * 1000.0 / (now - winStart), worst, g_workingSetMB(), ds); memtrace::report(f); fclose(f); }
+		winStart = now; frames = 0; worst = 0;
+	}
+}
+
 int main(void) {
 	platformSetupWorkingDirectory();
 	AppContext appContext;
@@ -539,6 +690,8 @@ int main(void) {
 
 	//_beginthread(inputNetworkThread, 0, 0);
 	
+	memtrace::init();
+	SetUnhandledExceptionFilter(g_crashFilter);
 	// Main event loop
 	while(g_running && !app->wantToQuit())
 	{
@@ -553,7 +706,27 @@ int main(void) {
 				DispatchMessage(&sMessage);
 			}
 		}
-		app->update();
+		{
+			// frame limiter: the PowerVR GLES emulator leaks memory per frame, so don't render faster than needed
+			static LARGE_INTEGER qf, last; static bool qi = false; static double target = 0;
+			if (!qi) {
+				qi = true; QueryPerformanceFrequency(&qf); QueryPerformanceCounter(&last); timeBeginPeriod(1);
+				int lim = 60;
+				FILE* lf = fopen("fpslimit.txt", "r"); if (lf) { int v = 0; if (fscanf(lf, "%d", &v) == 1) lim = v; fclose(lf); }
+				target = lim > 0 ? 1000.0 / lim : 0;
+			}
+			DWORD t0 = GetTickCount(); app->update(); g_perfFrame((double)(GetTickCount() - t0));
+			if (target > 0) {
+				LARGE_INTEGER now; QueryPerformanceCounter(&now);
+				double ms = (now.QuadPart - last.QuadPart) * 1000.0 / qf.QuadPart;
+				while (ms < target) {
+					if (target - ms > 2.0) Sleep(1); else YieldProcessor();
+					QueryPerformanceCounter(&now);
+					ms = (now.QuadPart - last.QuadPart) * 1000.0 / qf.QuadPart;
+				}
+				last = now;
+			} else QueryPerformanceCounter(&last);
+		}
 		
 		//Sleep(30);
 	}

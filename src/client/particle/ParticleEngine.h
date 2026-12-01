@@ -16,6 +16,7 @@ typedef std::vector<Particle*> ParticleList;
 class ParticleEngine
 {
 public:
+    int debugCount() const { int n = 0; for (int i = 0; i < 4; ++i) n += (int)particles[i].size(); return n; }
     static const int MISC_TEXTURE = 0;
     static const int TERRAIN_TEXTURE = 1;
     static const int ITEM_TEXTURE = 2;

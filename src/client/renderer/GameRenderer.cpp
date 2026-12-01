@@ -141,6 +141,7 @@ void GameRenderer::setupCamera(float a, int eye) {
 extern int _t_keepPic;
 
 /*public*/
+extern int g_diagOff;
 void GameRenderer::render(float a) {
 	TIMER_PUSH("mouse");
 	if (mc->player && mc->mouseGrabbed) {
@@ -203,7 +204,7 @@ void GameRenderer::render(float a) {
 				TIMER_POP_PUSH("gui");
 				setupGuiScreen(false);
 				hasSetupGuiScreen = true;
-				mc->gui.render(a, mc->screen != NULL, xMouse, yMouse);
+				if (!(g_diagOff & 64)) mc->gui.render(a, mc->screen != NULL, xMouse, yMouse);
 			}
 		}}
 		TIMER_POP();
@@ -324,18 +325,18 @@ void GameRenderer::renderLevel(float a) {
         glDisable2(GL_BLEND);
         glEnable2(GL_CULL_FACE);
 		TIMER_POP_PUSH("terrain-0");
-        levelRenderer->render(cameraEntity, 0, a);
+        if (!(g_diagOff & 8)) levelRenderer->render(cameraEntity, 0, a);
 
 		TIMER_POP_PUSH("terrain-1");
         glEnable2(GL_ALPHA_TEST);
-        levelRenderer->render(cameraEntity, 1, a);
+        if (!(g_diagOff & 8)) levelRenderer->render(cameraEntity, 1, a);
         
         glShadeModel2(GL_FLAT);
 		TIMER_POP_PUSH("entities");
-		mc->levelRenderer->renderEntities(cameraEntity->getPos(a), &frustum, a);
+		if (!(g_diagOff & 2)) mc->levelRenderer->renderEntities(cameraEntity->getPos(a), &frustum, a);
 //        setupFog(0);
 		TIMER_POP_PUSH("particles");
-        particleEngine->render(cameraEntity, a);
+        if (!(g_diagOff & 4)) particleEngine->render(cameraEntity, a);
 
 		glDisable2(GL_BLEND);
         glBlendFunc2(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
@@ -401,7 +402,7 @@ void GameRenderer::renderLevel(float a) {
         if (zoom == 1) {
 			TIMER_POP_PUSH("hand");
             glClear(GL_DEPTH_BUFFER_BIT);
-            renderItemInHand(a, i);
+            if (!(g_diagOff & 32)) renderItemInHand(a, i);
         }
 
         if (!mc->options.anaglyph3d) {
@@ -961,10 +962,10 @@ void GameRenderer::prepareAndRenderClouds( LevelRenderer* levelRenderer, float a
 	glEnable2(GL_FOG);
 	glFogf(GL_FOG_START, renderDistance  * 0.2f);
 	glFogf(GL_FOG_END, renderDistance * 0.75f);
-	levelRenderer->renderSky(a);
+	if (!(g_diagOff & 16)) levelRenderer->renderSky(a);
 	glFogf(GL_FOG_START, renderDistance * 4.2f * 0.6f);
 	glFogf(GL_FOG_END, renderDistance * 4.2f);
-	levelRenderer->renderClouds(a);
+	if (!(g_diagOff & 16)) levelRenderer->renderClouds(a);
 	glFogf(GL_FOG_START, renderDistance  * 0.6f);
 	glFogf(GL_FOG_END, renderDistance);
 	glDisable2(GL_FOG);
