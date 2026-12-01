@@ -578,6 +578,22 @@ void ScrollingPane::setContentOffsetWithAnimation(Vec3 b, bool doScroll) {
 	//this->notifyPropertyChange("contentOffset")
 }
 
+void ScrollingPane::scrollWheel(int notches) {
+	if (!_scrollEnabled || notches == 0) return;
+	stopDecelerationAnimation();
+	adjustContentSize();
+	minPoint.set((float)(size.w - adjustedContentSize.w), (float)(size.h - adjustedContentSize.h), 0);
+	float x = _contentOffset.x, y = _contentOffset.y;
+	if (isNotSet(SF_LockY) && minPoint.y < 0) {
+		y += notches * (float)itemBbox.h;
+		y = Mth::Min(Mth::Max(minPoint.y, y), 0.0f);
+	} else if (isNotSet(SF_LockX) && minPoint.x < 0) {
+		x += notches * (float)itemBbox.w;
+		x = Mth::Min(Mth::Max(minPoint.x, x), 0.0f);
+	} else return;
+	setContentOffset(x, y);
+}
+
 void ScrollingPane::snapContentOffsetToBounds(bool a) {
 	bool b = false;
 	Vec3 c;

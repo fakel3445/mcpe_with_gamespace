@@ -506,3 +506,7 @@ void DeleteWorldScreen::postResult( bool isOk )
 	}
 	minecraft->screenChooser.setScreen(SCREEN_SELECTWORLD);
 }
+
+void SelectWorldScreen::mouseWheel(int dy) {
+	if (worldsList) worldsList->wheel(dy);
+}

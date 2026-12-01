@@ -63,6 +63,7 @@ public:
 	void buttonClicked(Button* button);
 	void mouseClicked(int x, int y, int buttonNum);
 	void keyPressed(int eventKey);
+	void mouseWheel(int dy);
 	void keyboardNewChar(char inputChar);
 
 	bool isInGameScreen();

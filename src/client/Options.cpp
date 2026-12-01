@@ -45,6 +45,10 @@ void Options::initDefaultValues() {
 		useTouchScreen = false;
 	else
 		useTouchScreen = true;
+#ifdef WIN32
+	useTouchScreen = false; // Java-style crosshair controls by default
+	hideJoystick = true;    // no on-screen joystick by default
+#endif
 	pixelsPerMillimeter = minecraft->platform()->getPixelsPerMillimeter();
 	//useMouseForDigging = true;
 

@@ -553,3 +553,7 @@ void CraftButton::renderBg(Minecraft* minecraft, int xm, int ym) {
 	else
 		bg->draw(Tesselator::instance, (float)x, (float)y);
 }
+
+void PaneCraftingScreen::mouseWheel(int dy) {
+	if (pane) pane->scrollWheel(dy);
+}

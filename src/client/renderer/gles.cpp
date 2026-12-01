@@ -1,3 +1,13 @@
+#ifdef MCPE_DESKTOP_GL
+	#ifndef NOMINMAX
+		#define NOMINMAX
+	#endif
+	#ifndef WIN32_LEAN_AND_MEAN
+		#define WIN32_LEAN_AND_MEAN
+	#endif
+	#include <WinSock2.h>
+	#include <Windows.h>
+#endif
 #include "gles.h"
 #include <cmath>
 #include <cstdio>
@@ -37,19 +47,44 @@ void __gluMakeIdentityf(GLfloat m[16]) {
     m[3] = 0;  m[7] = 0;  m[11] = 0;  m[15] = 1;
 }
 
+#ifdef MCPE_DESKTOP_GL
+PFN_glGenBuffers    glGenBuffers    = 0;
+PFN_glBindBuffer    glBindBuffer    = 0;
+PFN_glBufferData    glBufferData    = 0;
+PFN_glDeleteBuffers glDeleteBuffers = 0;
+#endif
+
 void glInit()
 {
-#ifndef OPENGL_ES
-	
+#if defined(MCPE_DESKTOP_GL)
+	glGenBuffers    = (PFN_glGenBuffers)   wglGetProcAddress("glGenBuffers");
+	glBindBuffer    = (PFN_glBindBuffer)   wglGetProcAddress("glBindBuffer");
+	glBufferData    = (PFN_glBufferData)   wglGetProcAddress("glBufferData");
+	glDeleteBuffers = (PFN_glDeleteBuffers)wglGetProcAddress("glDeleteBuffers");
+	if (!glGenBuffers) { // ARB fallbacks (very old drivers)
+		glGenBuffers    = (PFN_glGenBuffers)   wglGetProcAddress("glGenBuffersARB");
+		glBindBuffer    = (PFN_glBindBuffer)   wglGetProcAddress("glBindBufferARB");
+		glBufferData    = (PFN_glBufferData)   wglGetProcAddress("glBufferDataARB");
+		glDeleteBuffers = (PFN_glDeleteBuffers)wglGetProcAddress("glDeleteBuffersARB");
+	}
+	if (!glGenBuffers || !glBindBuffer || !glBufferData) {
+		MessageBoxA(NULL, "Your video driver does not support OpenGL 1.5 (vertex buffers).\nUpdate the graphics driver.", "Minecraft", MB_ICONERROR);
+		ExitProcess(1);
+	}
+#elif !defined(OPENGL_ES)
 	GLenum err = glewInit();
 	printf("Err: %d\n", err);
 #endif
 }
 
 void anGenBuffers(GLsizei n, GLuint* buffers) {
+#ifdef MCPE_DESKTOP_GL
+	glGenBuffers(n, buffers);
+#else
 	static GLuint k = 1;
 	for (int i = 0; i < n; ++i)
 		buffers[i] = ++k;
+#endif
 }
 
 #ifdef USE_VBO

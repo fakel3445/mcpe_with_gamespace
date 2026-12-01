@@ -17,6 +17,7 @@ public:
 	virtual int getItemAtPosition(int x, int y);
 
 	virtual bool capXPosition();
+	void wheel(int notches) { xo -= notches * itemWidth; xoo = xo; xInertia = 0; capXPosition(); }
 
 	virtual void tick();
 	virtual void render(int xm, int ym, float a);

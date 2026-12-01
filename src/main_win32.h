@@ -8,11 +8,14 @@
 */
 
 #include "client/renderer/gles.h"
+#ifndef MCPE_DESKTOP_GL
 #include <EGL/egl.h>
+#endif
 #define WIN32_LEAN_AND_MEAN 1
 #include <windows.h>
 #include <mmsystem.h>
 #pragma comment(lib, "winmm.lib")
+extern volatile int g_middleClick;
 #include <windowsx.h>
 
 #include <WinSock2.h>
@@ -304,6 +307,16 @@ LRESULT WINAPI windowProc ( HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam )
 		getReportedMousePos(hWnd, lParam, mx, my);
 		Mouse::feed( MouseAction::ACTION_RIGHT, 0, mx, my);
 		break;
+	}
+	case WM_MOUSEWHEEL: {
+		int notches = GET_WHEEL_DELTA_WPARAM(wParam) / WHEEL_DELTA;
+		if (notches == 0) notches = GET_WHEEL_DELTA_WPARAM(wParam) > 0 ? 1 : -1;
+		Mouse::feed( MouseAction::ACTION_WHEEL, 0, Mouse::getX(), Mouse::getY(), 0, (short)notches);
+		return 0;
+	}
+	case WM_MBUTTONDOWN: {
+		g_middleClick = 1;
+		return 0;
 	}
 	case WM_MOUSEMOVE: {
 		if (g_cursorCaptured) {
@@ -621,6 +634,12 @@ static void g_perfFrame(double frameMs) {
 	}
 }
 
+#ifdef MCPE_DESKTOP_GL
+static HDC   g_hdc   = NULL;
+static HGLRC g_hglrc = NULL;
+void mcpeSwapBuffers() { if (g_hdc) SwapBuffers(g_hdc); }
+#endif
+
 int main(void) {
 	platformSetupWorkingDirectory();
 	AppContext appContext;
@@ -628,6 +647,7 @@ int main(void) {
 
 #ifndef STANDALONE_SERVER
 
+#ifndef MCPE_DESKTOP_GL
 	EGLint aEGLAttributes[] = {
 		EGL_RED_SIZE,		8,
 		EGL_GREEN_SIZE,		8,
@@ -645,6 +665,7 @@ int main(void) {
 	EGLConfig m_eglConfig[1];
 	EGLint nConfigs;
 
+#endif
 	HWND hwnd;
 	g_running = true;
 
@@ -655,6 +676,38 @@ int main(void) {
 	SetForegroundWindow(hwnd);
 	SetFocus(hwnd);
 
+#ifdef MCPE_DESKTOP_GL
+	// WGL init (desktop OpenGL)
+	appContext.doRender = true;
+	g_hdc = GetDC(hwnd);
+	{
+		PIXELFORMATDESCRIPTOR pfd;
+		memset(&pfd, 0, sizeof(pfd));
+		pfd.nSize = sizeof(pfd);
+		pfd.nVersion = 1;
+		pfd.dwFlags = PFD_DRAW_TO_WINDOW | PFD_SUPPORT_OPENGL | PFD_DOUBLEBUFFER;
+		pfd.iPixelType = PFD_TYPE_RGBA;
+		pfd.cColorBits = 32;
+		pfd.cAlphaBits = 8;
+		pfd.cDepthBits = 24;
+		pfd.cStencilBits = 8;
+		pfd.iLayerType = PFD_MAIN_PLANE;
+		int pf = ChoosePixelFormat(g_hdc, &pfd);
+		if (!pf || !SetPixelFormat(g_hdc, pf, &pfd)) {
+			MessageBoxA(NULL, "Cannot set an OpenGL pixel format.", "Minecraft", MB_ICONERROR);
+			return 1;
+		}
+		g_hglrc = wglCreateContext(g_hdc);
+		if (!g_hglrc || !wglMakeCurrent(g_hdc, g_hglrc)) {
+			MessageBoxA(NULL, "Cannot create an OpenGL context.\nUpdate the graphics driver.", "Minecraft", MB_ICONERROR);
+			return 1;
+		}
+		printf("OpenGL: %s / %s\n", (const char*)glGetString(GL_VENDOR), (const char*)glGetString(GL_RENDERER));
+		typedef BOOL (WINAPI *PFN_swapInterval)(int);
+		PFN_swapInterval swapInterval = (PFN_swapInterval)wglGetProcAddress("wglSwapIntervalEXT");
+		if (swapInterval) swapInterval(1); // vsync
+	}
+#else
 	// EGL init.
 	appContext.display = eglGetDisplay(GetDC(hwnd));
 	//m_eglDisplay = eglGetDisplay((EGLNativeDisplayType) EGL_DEFAULT_DISPLAY);
@@ -675,6 +728,7 @@ int main(void) {
 
 	eglMakeCurrent(appContext.display, appContext.surface, appContext.surface, appContext.context);
 	
+#endif
 	glInit();
 
 #endif
@@ -711,7 +765,11 @@ int main(void) {
 			static LARGE_INTEGER qf, last; static bool qi = false; static double target = 0;
 			if (!qi) {
 				qi = true; QueryPerformanceFrequency(&qf); QueryPerformanceCounter(&last); timeBeginPeriod(1);
+				#ifdef MCPE_DESKTOP_GL
+				int lim = 0; // vsync already paces the frames
+#else
 				int lim = 60;
+#endif
 				FILE* lf = fopen("fpslimit.txt", "r"); if (lf) { int v = 0; if (fscanf(lf, "%d", &v) == 1) lim = v; fclose(lf); }
 				target = lim > 0 ? 1000.0 / lim : 0;
 			}
@@ -747,10 +805,16 @@ int main(void) {
 	
 #ifndef STANDALONE_SERVER
 	// Exit.
+#ifdef MCPE_DESKTOP_GL
+	wglMakeCurrent(NULL, NULL);
+	if (g_hglrc) wglDeleteContext(g_hglrc);
+	if (g_hdc) ReleaseDC(hwnd, g_hdc);
+#else
 	eglMakeCurrent(appContext.display, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT);
 	eglDestroyContext(appContext.display, appContext.context);
 	eglDestroySurface(appContext.display, appContext.surface);
 	eglTerminate(appContext.display);
+#endif
 #endif
 
 	return 0;

@@ -217,3 +217,7 @@ void JoinGameScreen::render( int xm, int ym, float a )
 }
 
 bool JoinGameScreen::isInGameScreen() { return false; }
+
+void JoinGameScreen::mouseWheel(int dy) {
+	if (gamesList) gamesList->wheel(dy);
+}

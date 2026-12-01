@@ -609,8 +609,8 @@ std::string uploadShot(const std::string& dir, const FileEntry& f) {
 	std::string data;
 	if (!readFile(dir + "/" + f.name, data)) return logged("UPLOAD shot", f.name, "io");
 	if (data.size() > 600u * 1024) { // old screenshots are stored uncompressed: shrink them for the upload (the file on disk stays as it is)
-		std::string small;
-		if (pngutil::recompress(data, small) && small.size() < data.size()) data.swap(small);
+		std::string shrunk; // 'small' is a macro in rpcndr.h
+		if (pngutil::recompress(data, shrunk) && shrunk.size() < data.size()) data.swap(shrunk);
 	}
 	if (data.size() > MAX_SHOT) return logged("UPLOAD shot", f.name, "too_big");
 	Reply r = apiCall("sput", "&w=" + urlEncode(acpToUtf8(f.name)) + "&m=" + toStr(f.mtime), &data, "application/octet-stream");

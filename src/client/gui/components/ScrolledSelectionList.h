@@ -36,6 +36,7 @@ public:
 	virtual int getItemAtPosition(int x, int y);
 
 	virtual void capYPosition();
+	void wheel(int notches) { yo -= notches * itemHeight; yInertia = 0; capYPosition(); }
 
 	virtual void render(int xm, int ym, float a);
 	virtual void renderHoleBackground(float y0, float y1, int a0, int a1);

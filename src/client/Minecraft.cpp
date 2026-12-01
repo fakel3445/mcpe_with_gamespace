@@ -342,6 +342,9 @@ Minecraft::~Minecraft()
 }
 
 // Only called by server
+#ifdef WIN32
+extern volatile int g_middleClick;
+#endif
 void Minecraft::selectLevel( const std::string& levelId, const std::string& levelName, const LevelSettings& settings )
 {
 #if defined(CREATORMODE)
@@ -804,6 +807,27 @@ void Minecraft::tickInput() {
 	}
 
 	TIMER_POP_PUSH("keyboard");
+#ifdef WIN32
+	{
+		// Middle mouse button in creative: copy the pointed block into the selected hotbar slot
+		if (g_middleClick) {
+			g_middleClick = 0;
+			if (!screen && player && level && isCreativeMode() && hitResult.type == TILE) {
+				int tid = level->getTile(hitResult.x, hitResult.y, hitResult.z);
+				if (tid > 0) {
+					int data = level->getData(hitResult.x, hitResult.y, hitResult.z);
+					Inventory* inv = player->inventory;
+					int slot = inv->getSlot(tid, data);
+					if (slot < 0) slot = inv->getSlot(tid, 0);
+					if (slot >= 0) {
+						inv->moveToSelectedSlot(slot, true);
+						gui.flashSlot(inv->selected);
+					}
+				}
+			}
+		}
+	}
+#endif
 #ifdef WIN32
 	{
 		// Q drops the selected item; holding it drops more and more quickly
@@ -1727,6 +1751,7 @@ void Minecraft::setIsCreativeMode(bool isCreative)
 	}
 }
 
+volatile int g_middleClick = 0; // set by the window procedure (middle mouse button)
 int g_diagOff = 0; // diagnostic bisect mask (see main_win32.h)
 
 void Minecraft::debugStats(char* buf, int n) {

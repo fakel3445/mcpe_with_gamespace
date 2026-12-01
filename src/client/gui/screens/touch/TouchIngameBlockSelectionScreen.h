@@ -38,6 +38,7 @@ public:
 	void buttonClicked(Button* button);
 protected:
 	virtual void keyPressed(int eventKey);
+	virtual void mouseWheel(int dy);
 	virtual void mouseClicked(int x, int y, int buttonNum);
 	virtual void mouseReleased(int x, int y, int buttonNum);
 private:

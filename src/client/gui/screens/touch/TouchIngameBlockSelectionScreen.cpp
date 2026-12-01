@@ -276,3 +276,7 @@ void Touch::IngameBlockSelectionScreen::keyPressed(int eventKey) {
 	}
 	super::keyPressed(eventKey);
 }
+
+void Touch::IngameBlockSelectionScreen::mouseWheel(int dy) {
+	if (_blockList) _blockList->scrollWheel(dy);
+}

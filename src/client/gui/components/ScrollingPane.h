@@ -62,6 +62,8 @@ public:
 
 	//void render(int xx, int yy);
 	bool queryHoldTime(int* gridId, int* heldMs);
+	// mouse wheel: scrolls by whole rows/columns (positive = up/left)
+	void scrollWheel(int notches);
 
 protected:
 	GridItem getItemForPos(float x, float y, bool isScreenPos);

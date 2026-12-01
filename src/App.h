@@ -7,6 +7,10 @@
 #ifdef STANDALONE_SERVER
 #define NO_EGL
 #endif
+#ifdef MCPE_DESKTOP_GL
+#define NO_EGL
+void mcpeSwapBuffers(); // defined in main_win32.h (WGL)
+#endif
 
 #include "AppPlatform.h"
 #ifndef NO_EGL 
@@ -62,6 +66,9 @@ public:
 #ifndef NO_EGL
 		if (_context.doRender)
 			eglSwapBuffers(_context.display, _context.surface);
+#elif defined(MCPE_DESKTOP_GL)
+		if (_context.doRender)
+			mcpeSwapBuffers();
 #endif
 	}
 

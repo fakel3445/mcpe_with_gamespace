@@ -10,7 +10,80 @@
 #endif
 
 // Other systems might run it, if they #define OPENGL_ES
-#if defined(OPENGL_ES) // || defined(ANDROID)
+#if defined(MCPE_DESKTOP_GL)
+	// Desktop OpenGL (fixed function pipeline + VBOs), no GLES emulator needed
+	#define USE_VBO
+	#ifndef OPENGL_ES
+		#define OPENGL_ES // select the VBO code paths shared with the mobile version
+	#endif
+	// GL/GL.h only needs these three macros; avoid pulling <Windows.h> into every file
+	// GL/GL.h only needs these three macros; avoid pulling <Windows.h> into every file.
+	// Ours are #undef'ed right after the include so a later <Windows.h> can define them without C4005 warnings.
+	#ifndef APIENTRY
+		#define APIENTRY __stdcall
+		#define MCPE_UNDEF_APIENTRY
+	#endif
+	#ifndef WINGDIAPI
+		#define WINGDIAPI __declspec(dllimport)
+		#define MCPE_UNDEF_WINGDIAPI
+	#endif
+	#ifndef CALLBACK
+		#define CALLBACK __stdcall
+		#define MCPE_UNDEF_CALLBACK
+	#endif
+	#include <stddef.h>
+	#include <GL/GL.h>
+	#ifdef MCPE_UNDEF_APIENTRY
+		#undef APIENTRY
+		#undef MCPE_UNDEF_APIENTRY
+	#endif
+	#ifdef MCPE_UNDEF_WINGDIAPI
+		#undef WINGDIAPI
+		#undef MCPE_UNDEF_WINGDIAPI
+	#endif
+	#ifdef MCPE_UNDEF_CALLBACK
+		#undef CALLBACK
+		#undef MCPE_UNDEF_CALLBACK
+	#endif
+
+	#ifndef GL_CLAMP_TO_EDGE
+		#define GL_CLAMP_TO_EDGE 0x812F
+	#endif
+	#ifndef GL_RESCALE_NORMAL
+		#define GL_RESCALE_NORMAL 0x803A
+	#endif
+	#ifndef GL_UNSIGNED_SHORT_5_6_5
+		#define GL_UNSIGNED_SHORT_5_6_5 0x8363
+	#endif
+	#ifndef GL_UNSIGNED_SHORT_5_5_5_1
+		#define GL_UNSIGNED_SHORT_5_5_5_1 0x8034
+	#endif
+	#ifndef GL_UNSIGNED_SHORT_4_4_4_4
+		#define GL_UNSIGNED_SHORT_4_4_4_4 0x8033
+	#endif
+	#define GL_ARRAY_BUFFER   0x8892
+	#define GL_STREAM_DRAW    0x88E0
+	#define GL_STATIC_DRAW    0x88E4
+	#define GL_DYNAMIC_DRAW   0x88E8
+	#define GL_COMPRESSED_RGB_PVRTC_4BPPV1_IMG  0
+	#define GL_COMPRESSED_RGBA_PVRTC_4BPPV1_IMG 0
+
+	typedef ptrdiff_t mcGLsizeiptr;
+	typedef void (__stdcall *PFN_glGenBuffers)(GLsizei n, GLuint* buffers);
+	typedef void (__stdcall *PFN_glBindBuffer)(GLenum target, GLuint buffer);
+	typedef void (__stdcall *PFN_glBufferData)(GLenum target, mcGLsizeiptr size, const GLvoid* data, GLenum usage);
+	typedef void (__stdcall *PFN_glDeleteBuffers)(GLsizei n, const GLuint* buffers);
+	extern PFN_glGenBuffers    glGenBuffers;
+	extern PFN_glBindBuffer    glBindBuffer;
+	extern PFN_glBufferData    glBufferData;
+	extern PFN_glDeleteBuffers glDeleteBuffers;
+
+	#define glFogx(a,b)           glFogi(a,b)
+	#define glOrthof(a,b,c,d,e,f) glOrtho(a,b,c,d,e,f)
+	#define glClearDepthf(d)      glClearDepth(d)
+	#define glDepthRangef(a,b)    glDepthRange(a,b)
+	#define glCompressedTexImage2D(a,b,c,d,e,f,g,h) ((void)0)
+#elif defined(OPENGL_ES) // || defined(ANDROID)
 	#define USE_VBO
 	#define GL_QUADS 0x0007
     #if defined(__APPLE__)

@@ -368,3 +368,7 @@ void ArmorScreen::renderPlayer(float xo, float yo) {
 
 	glPopMatrix();
 }
+
+void ArmorScreen::mouseWheel(int dy) {
+	if (inventoryPane) inventoryPane->scrollWheel(dy);
+}
