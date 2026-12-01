@@ -12,6 +12,7 @@ const char* OptionStrings::Controls_UseTouchScreen     = "ctrl_usetouchscreen";
 const char* OptionStrings::Controls_UseTouchJoypad     = "ctrl_usetouchjoypad";
 const char* OptionStrings::Controls_IsLefthanded       = "ctrl_islefthanded";
 const char* OptionStrings::Controls_HideJoystick       = "ctrl_hidejoystick";
+const char* OptionStrings::Graphics_VSync              = "gfx_vsync";
 const char* OptionStrings::Game_Language              = "game_language";
 const char* OptionStrings::Game_Music                 = "game_music";
 const char* OptionStrings::Game_Sound                 = "game_sound";

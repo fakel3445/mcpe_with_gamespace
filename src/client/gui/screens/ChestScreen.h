@@ -28,6 +28,7 @@ public:
 	void setupPositions();
 
 	void tick();
+	void mouseWheel(int dy);
 	void render(int xm, int ym, float a);
 	bool renderGameBehind();
 	void buttonClicked(Button* button);

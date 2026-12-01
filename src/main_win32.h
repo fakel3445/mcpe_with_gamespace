@@ -386,8 +386,11 @@ void platform(HWND *result, int width, int height) {
 	wc.hInstance = hInstance;
 	// data/icon/icon.png (big) and data/icon/icon_small.png (small); generated icon as fallback
 	const int bigSize = GetSystemMetrics(SM_CXICON), smallSize = GetSystemMetrics(SM_CXSMICON);
-	HICON gameIcon = loadIconFromPng("icon.png", bigSize);
-	HICON gameIconSmall = loadIconFromPng("icon_small.png", smallSize);
+	// Icon embedded in the exe (app.rc / icon.ico) first, data/icon/*.png as a fallback
+	HICON gameIcon = (HICON)LoadImage(hInstance, MAKEINTRESOURCE(1), IMAGE_ICON, bigSize, bigSize, LR_DEFAULTCOLOR);
+	HICON gameIconSmall = (HICON)LoadImage(hInstance, MAKEINTRESOURCE(1), IMAGE_ICON, smallSize, smallSize, LR_DEFAULTCOLOR);
+	if (!gameIcon) gameIcon = loadIconFromPng("icon.png", bigSize);
+	if (!gameIconSmall) gameIconSmall = loadIconFromPng("icon_small.png", smallSize);
 	if (!gameIcon) gameIcon = loadIconFromPng("icon_small.png", bigSize);
 	if (!gameIconSmall) gameIconSmall = loadIconFromPng("icon.png", smallSize);
 	if (!gameIcon) gameIcon = createGameIcon();
@@ -637,7 +640,15 @@ static void g_perfFrame(double frameMs) {
 #ifdef MCPE_DESKTOP_GL
 static HDC   g_hdc   = NULL;
 static HGLRC g_hglrc = NULL;
-void mcpeSwapBuffers() { if (g_hdc) SwapBuffers(g_hdc); }
+extern int g_vsync;
+typedef BOOL (WINAPI *PFN_wglSwapInterval)(int);
+static PFN_wglSwapInterval g_swapInterval = NULL;
+static int g_vsyncApplied = -1;
+void mcpeSwapBuffers() {
+	if (!g_hdc) return;
+	if (g_swapInterval && g_vsyncApplied != g_vsync) { g_swapInterval(g_vsync ? 1 : 0); g_vsyncApplied = g_vsync; }
+	SwapBuffers(g_hdc);
+}
 #endif
 
 int main(void) {
@@ -703,9 +714,7 @@ int main(void) {
 			return 1;
 		}
 		printf("OpenGL: %s / %s\n", (const char*)glGetString(GL_VENDOR), (const char*)glGetString(GL_RENDERER));
-		typedef BOOL (WINAPI *PFN_swapInterval)(int);
-		PFN_swapInterval swapInterval = (PFN_swapInterval)wglGetProcAddress("wglSwapIntervalEXT");
-		if (swapInterval) swapInterval(1); // vsync
+		g_swapInterval = (PFN_wglSwapInterval)wglGetProcAddress("wglSwapIntervalEXT"); // applied from the options in mcpeSwapBuffers()
 	}
 #else
 	// EGL init.

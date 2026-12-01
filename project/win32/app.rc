@@ -1,0 +1,2 @@
+// Application icon (embedded in the exe; also used for the game window)
+1 ICON "icon.ico"

@@ -26,6 +26,7 @@ void Options::initDefaultValues() {
 
 	isJoyTouchArea = false;
 	hideJoystick = false;
+	vsync = true;
 	language = "en_US";
 	showDebugInfo = false;
 	worldEditEnabled = true;
@@ -167,6 +168,7 @@ const Options::Option
 	Options::Option::DESTROY_VIBRATION   (18, "options.destroyvibration", false, true),
 	Options::Option::CROSSHAIR_MODE      (20, "options.crosshairmode", false, true),
 	Options::Option::HIDE_JOYSTICK       (21, "options.hidejoystick", false, true),
+	Options::Option::VSYNC               (23, "options.vsync", false, true),
 	Options::Option::WORLDEDIT           (22, "options.worldedit", false, true),
 	Options::Option::PIXELS_PER_MILLIMETER(19, "options.pixelspermilimeter", true, false);
 
@@ -207,6 +209,10 @@ const char* Options::GUI_SCALE[] = {
 	"options.guiScale.normal",
 	"options.guiScale.large"
 };
+
+#ifdef WIN32
+int g_vsync = 1; // read by mcpeSwapBuffers() in main_win32.h
+#endif
 
 void Options::update()
 {
@@ -260,6 +266,9 @@ void Options::update()
 			if (minecraft->supportNonTouchScreen())
 				readBool(value, useTouchScreen);
 		}
+		if (key == OptionStrings::Graphics_VSync) {
+			readBool(value, vsync);
+		}
 		if (key == OptionStrings::Controls_HideJoystick) {
 			readBool(value, hideJoystick);
 		}
@@ -309,6 +318,9 @@ void Options::update()
 #endif
     
     //LOGI("Lefty is: %d\n", isLeftHanded);
+#ifdef WIN32
+	g_vsync = vsync ? 1 : 0;
+#endif
 }
 
 void Options::load()
@@ -375,6 +387,7 @@ void Options::save()
 	addOptionToSaveOutput(stringVec, OptionStrings::Controls_UseTouchScreen, useTouchScreen);
 	addOptionToSaveOutput(stringVec, OptionStrings::Controls_UseTouchJoypad, isJoyTouchArea);
 	addOptionToSaveOutput(stringVec, OptionStrings::Controls_HideJoystick, hideJoystick);
+	addOptionToSaveOutput(stringVec, OptionStrings::Graphics_VSync, vsync);
 	addOptionToSaveOutput(stringVec, OptionStrings::Controls_FeedbackVibration, destroyVibration);
 
 	for (int i = 0; i < NUM_REMAPPABLE_KEYS; ++i)

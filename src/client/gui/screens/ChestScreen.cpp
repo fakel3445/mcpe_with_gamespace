@@ -19,6 +19,7 @@
 #include "../../../world/level/tile/entity/ChestTileEntity.h"
 #include "../../../world/inventory/ContainerMenu.h"
 #include "../../../util/Mth.h"
+#include "../../../platform/input/Mouse.h"
 
 //static NinePatchLayer* guiPaneFrame = NULL;
 
@@ -190,6 +191,13 @@ void ChestScreen::setupPositions() {
 	//guiSlotItemSelected->setSize((float)width, 22);
 
 	setupPane();
+}
+
+// Mouse wheel: scroll the pane (player's inventory on the left, chest on the right) under the cursor
+void ChestScreen::mouseWheel(int dy) {
+	int xm = Mouse::getEvent().x * width / minecraft->width;
+	Touch::InventoryPane* p = (xm < width / 2) ? inventoryPane : chestPane;
+	if (p) p->scrollWheel(dy);
 }
 
 void ChestScreen::tick() {

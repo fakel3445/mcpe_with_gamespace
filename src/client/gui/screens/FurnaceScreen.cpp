@@ -178,6 +178,10 @@ void FurnaceScreen::setupPositions() {
 	}
 }
 
+void FurnaceScreen::mouseWheel(int dy) {
+	if (inventoryPane) inventoryPane->scrollWheel(dy);
+}
+
 void FurnaceScreen::tick() {
 	if (inventoryPane)
 		inventoryPane->tick();

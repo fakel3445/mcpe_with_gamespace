@@ -344,6 +344,7 @@ Minecraft::~Minecraft()
 // Only called by server
 #ifdef WIN32
 extern volatile int g_middleClick;
+extern int g_vsync;
 #endif
 void Minecraft::selectLevel( const std::string& levelId, const std::string& levelName, const LevelSettings& settings )
 {
@@ -1804,6 +1805,9 @@ ICreator* Minecraft::getCreator()
 }
 
 void Minecraft::optionUpdated( const Options::Option* option, bool value ) {
+#ifdef WIN32
+	if (option == &Options::Option::VSYNC) g_vsync = value ? 1 : 0;
+#endif
 #ifndef STANDALONE_SERVER
 	if (option == &Options::Option::CROSSHAIR_MODE || option == &Options::Option::USE_TOUCHSCREEN) {
 		// Switch between touch controls and crosshair (Java-style) controls right away

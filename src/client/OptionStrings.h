@@ -15,6 +15,7 @@ public:
 	static const char* Controls_UseTouchJoypad;
     static const char* Controls_IsLefthanded;
     static const char* Controls_HideJoystick;
+    static const char* Graphics_VSync;
     static const char* Game_Language;
     static const char* Game_Music;
     static const char* Game_Sound;

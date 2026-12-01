@@ -49,6 +49,7 @@ public:
 		static const Option CROSSHAIR_MODE;   // Java-style: crosshair + WASD + mouse buttons
 		static const Option WORLDEDIT;        // enable WorldEdit commands
 		static const Option HIDE_JOYSTICK;    // hide the on-screen move buttons (touch mode)
+		static const Option VSYNC;            // vertical synchronization (PC)
 
 		static const Option PIXELS_PER_MILLIMETER;
 
@@ -170,6 +171,7 @@ public:
 	bool serverVisible;
 	bool isJoyTouchArea;
 	bool hideJoystick;
+	bool vsync;
 	bool useTouchScreen;
 	float pixelsPerMillimeter;
     Options(Minecraft* minecraft, const std::string& workingDirectory)
@@ -240,6 +242,7 @@ public:
 		if (option == &Option::USE_TOUCH_JOYPAD) isJoyTouchArea = !isJoyTouchArea;
 		if (option == &Option::DESTROY_VIBRATION) destroyVibration = !destroyVibration;
 		if (option == &Option::HIDE_JOYSTICK) hideJoystick = !hideJoystick;
+		if (option == &Option::VSYNC) vsync = !vsync;
 		if (option == &Option::WORLDEDIT) worldEditEnabled = !worldEditEnabled;
 		if (option == &Option::CROSSHAIR_MODE) useTouchScreen = !useTouchScreen;
 		if (option == &Option::ANAGLYPH) {
@@ -302,6 +305,8 @@ public:
 			return destroyVibration;
 		if (item == &Option::HIDE_JOYSTICK)
 			return hideJoystick;
+		if (item == &Option::VSYNC)
+			return vsync;
 		if (item == &Option::WORLDEDIT)
 			return worldEditEnabled;
 		if (item == &Option::CROSSHAIR_MODE)

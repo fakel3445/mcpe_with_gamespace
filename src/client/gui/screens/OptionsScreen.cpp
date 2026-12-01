@@ -210,6 +210,9 @@ void OptionsScreen::generateOptionScreens() {
 		.addOptionItem(&Options::Option::VIEW_BOBBING, minecraft)
 		.addOptionItem(&Options::Option::AMBIENT_OCCLUSION, minecraft)
 		.addOptionItem(&Options::Option::LIMIT_FRAMERATE, minecraft)
+#ifdef WIN32
+		.addOptionItem(&Options::Option::VSYNC, minecraft)
+#endif
 		.addOptionItem(&Options::Option::PIXELS_PER_MILLIMETER, minecraft);
 // 	int mojangGroup = optionPanes[0]->createOptionsGroup("Mojang");
 // 	static const int arr[] = {5,4,3,15};

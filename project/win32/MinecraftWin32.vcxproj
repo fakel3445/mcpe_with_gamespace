@@ -363,6 +363,10 @@
     <ClCompile Include="..\..\src\world\phys\HitResult.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ResourceCompile Include="app.rc" />
+    <None Include="icon.ico" />
+  </ItemGroup>
+  <ItemGroup>
     <ClInclude Include="..\..\src\App.h" />
     <ClInclude Include="..\..\src\AppPlatform.h" />
     <ClInclude Include="..\..\src\AppConstants.h" />
@@ -1124,7 +1128,8 @@
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
     </ClCompile>
     <Link>
-      <SubSystem>Console</SubSystem>
+      <SubSystem>Windows</SubSystem>
+      <EntryPointSymbol>mainCRTStartup</EntryPointSymbol>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
