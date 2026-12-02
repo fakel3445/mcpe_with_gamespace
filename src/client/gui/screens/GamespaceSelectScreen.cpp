@@ -177,7 +177,7 @@ void GamespaceSelectScreen::render(int xm, int ym, float a)
 		drawString(font, I18n::get("gs.pick.empty"), 8, listTop() + 4, 0xffcccccc);
 	} else {
 		const int first = page * per;
-		const std::string tagW = I18n::get("gs.tag.world"), tagS = I18n::get("gs.tag.shot");
+		const std::string tagW = I18n::get("gs.tag.world"), tagS = I18n::get("gs.tag.shot"), tagL = I18n::get("gs.tag.lib"), markL = I18n::get("gs.tag.libmark");
 		const std::string pc = I18n::get("gs.tag.pc"), web = I18n::get("gs.tag.web");
 		for (int r = 0; r < per && first + r < (int)items.size(); ++r) {
 			const int i = first + r;
@@ -188,7 +188,7 @@ void GamespaceSelectScreen::render(int xm, int ym, float a)
 			fill(8, ry + 2, 18, ry + 12, 0xffffffff);
 			fill(9, ry + 3, 17, ry + 11, checked[i] ? 0xff35a035 : 0xff202020);
 			// right side: where the item exists (+ date)
-			std::string where = (it.local ? pc : std::string()) + ((it.local && it.remote) ? "+" : "") + (it.remote ? web : std::string());
+			std::string where = (it.local ? pc : std::string()) + ((it.local && it.remote) ? "+" : "") + (it.remote ? (it.kind == 2 ? markL : web) : std::string());
 			std::string date = dateText(it.local ? it.lmtime : it.rmtime);
 			int rw = font->width(where) + 6;
 			int dw = font->width(date) + 6;
@@ -197,11 +197,11 @@ void GamespaceSelectScreen::render(int xm, int ym, float a)
 			font->draw(where, (float)(rightEdge - font->width(where)), (float)(ry + 3), 0xff90d0ff, false);
 			if (showDate) font->draw(date, (float)(rightEdge - rw - font->width(date)), (float)(ry + 3), 0xffa0a0a0, false);
 			// name (cut to fit)
-			std::string tag = it.kind == 0 ? tagW : tagS;
-			std::string name = tag + ": " + it.id;
+			std::string tag = it.kind == 0 ? tagW : (it.kind == 1 ? tagS : tagL);
+			std::string name = it.kind == 2 ? tag + ": " + it.title + " (" + it.author + ")" : tag + ": " + it.id;
 			int maxW = width - 8 - 24 - rw - (showDate ? dw : 0) - 6;
 			while (name.length() > 4 && font->width(name) > maxW) name.erase(name.length() - 1);
-			font->draw(name, 24.0f, (float)(ry + 3), it.kind == 0 ? 0xffffffff : 0xffffe080, false);
+			font->draw(name, 24.0f, (float)(ry + 3), it.kind == 0 ? 0xffffffff : (it.kind == 1 ? 0xffffe080 : 0xff90ee90), false);
 		}
 	}
 

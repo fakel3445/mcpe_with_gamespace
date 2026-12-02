@@ -5,6 +5,7 @@
 class Level;
 class LevelSource;
 class Mob;
+class ChestTileEntity;
 
 #include "../../../util/Random.h"
 
@@ -41,6 +42,12 @@ public:
     bool use(Level* level, int x, int y, int z, Player* player);
 
     TileEntity* newTileEntity();
+
+	// Double chests: two chests side by side with the same facing form one large chest.
+	// Returns true when the chest at x,y,z is half of a large chest; (dx,dz) points to the other half.
+	static bool getPartner(LevelSource* level, int x, int y, int z, int& dx, int& dz);
+	static ChestTileEntity* findPartnerEntity(ChestTileEntity* te); // NULL for a single chest
+	void updateShape(LevelSource* level, int x, int y, int z);
 
 private:
 	bool isFullChest(Level* level, int x, int y, int z);

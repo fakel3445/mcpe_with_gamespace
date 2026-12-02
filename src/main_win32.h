@@ -29,6 +29,7 @@ extern volatile int g_middleClick;
 #include "util/Mth.h"
 #include "AppPlatform_win32.h"
 #include "client/gamespace/Gamespace.h"
+#include "client/Stats.h"
 
 static App* g_app = 0;
 static volatile bool g_running = true;
@@ -748,6 +749,7 @@ int main(void) {
 	((MAIN_CLASS*)g_app)->externalCacheStoragePath = ".";
 	g_app->init(appContext);
 	Gamespace::get().init((Minecraft*)g_app);
+	Stats::init((Minecraft*)g_app);
 	Gamespace::get().onGameStart((Minecraft*)g_app); // auto-sync at startup (if enabled)
 	g_app->setSize(appContext.platform->getScreenWidth(), appContext.platform->getScreenHeight());
 
@@ -802,6 +804,7 @@ int main(void) {
 	g_wantCursorCapture = false;
 	applyCursorCapture();
 
+	Stats::save();
 	Gamespace::get().shutdown(); // let a running sync finish
 	Sleep(50);
 	delete app;

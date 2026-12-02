@@ -1,3 +1,4 @@
+#include "../../client/Stats.h"
 #include "Mob.h"
 
 #include <cmath>
@@ -486,6 +487,7 @@ void Mob::knockback( Entity* source, int dmg, float xd, float zd )
 
 void Mob::die( Entity* source )
 {
+	if (source != NULL && source->isPlayer() && !isPlayer() && !level->isClientSide) ++Stats::mobsKilled;
 	if (deathScore > 0 && source != NULL) source->awardKillScore(this, deathScore);
 
 	if (!level->isClientSide) {

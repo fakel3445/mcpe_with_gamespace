@@ -1,14 +1,23 @@
-﻿Build started 01.12.2026 14:34:13.
+﻿Build started 02.12.2026 8:02:17.
      1>Project "C:\Users\Юра\Desktop\mcpe_with_gamespace\project\win32_gl\MinecraftWin32_GL.vcxproj" on node 3 (Build target(s)).
      1>ClCompile:
-         c:\Program Files (x86)\Microsoft Visual Studio 10.0\VC\bin\CL.exe /c /Zi /nologo /W3 /WX- /MP /O2 /Oy- /D WIN32 /D _CRT_SECURE_NO_WARNINGS /D NDEBUG /D _CONSOLE /Gm- /EHsc /MD /GS /fp:precise /Zc:wchar_t /Zc:forScope /Fo"Release\\" /Fd"Release\vc100.pdb" /Gd /TP /analyze- /errorReport:prompt ..\..\src\client\gui\Gui.cpp ..\..\src\client\renderer\ItemInHandRenderer.cpp ..\..\src\main.cpp ..\..\src\world\level\tile\SandTile.cpp
+         c:\Program Files (x86)\Microsoft Visual Studio 10.0\VC\bin\CL.exe /c /Zi /nologo /W3 /WX- /MP /O2 /Oy- /D WIN32 /D _CRT_SECURE_NO_WARNINGS /D NDEBUG /D _CONSOLE /Gm- /EHsc /MD /GS /fp:precise /Zc:wchar_t /Zc:forScope /Fo"Release\\" /Fd"Release\vc100.pdb" /Gd /TP /analyze- /errorReport:prompt ..\..\src\client\gamemode\GameMode.cpp ..\..\src\client\gui\Gui.cpp ..\..\src\client\gui\screens\PauseScreen.cpp ..\..\src\client\gui\screens\ScreenChooser.cpp ..\..\src\client\gui\screens\StartMenuScreen.cpp ..\..\src\client\gui\screens\touch\TouchStartMenuScreen.cpp ..\..\src\client\Minecraft.cpp ..\..\src\client\player\LocalPlayer.cpp ..\..\src\client\renderer\ItemInHandRenderer.cpp ..\..\src\main.cpp ..\..\src\world\entity\Mob.cpp ..\..\src\world\level\tile\SandTile.cpp ..\..\src\world\level\tile\Tile.cpp
+         GameMode.cpp
          Gui.cpp
+         PauseScreen.cpp
+         ScreenChooser.cpp
+         StartMenuScreen.cpp
+         TouchStartMenuScreen.cpp
+         Minecraft.cpp
+         LocalPlayer.cpp
          ItemInHandRenderer.cpp
          main.cpp
+         Mob.cpp
          SandTile.cpp
-     1>c:\users\юра\desktop\mcpe_with_gamespace\src\main_win32.h(562): warning C4290: C++ exception specification ignored except to indicate a function is not __declspec(nothrow)
      1>c:\users\юра\desktop\mcpe_with_gamespace\src\main_win32.h(563): warning C4290: C++ exception specification ignored except to indicate a function is not __declspec(nothrow)
+     1>c:\users\юра\desktop\mcpe_with_gamespace\src\main_win32.h(564): warning C4290: C++ exception specification ignored except to indicate a function is not __declspec(nothrow)
      1>..\..\src\world\level\tile\SandTile.cpp(22): error C2661: 'FallingTile::FallingTile' : no overloaded function takes 5 arguments
+         Tile.cpp
      1>..\..\src\client\renderer\ItemInHandRenderer.cpp(222): error C3861: 'drawArrayVT_NoState': identifier not found
      1>..\..\src\client\gui\Gui.cpp(538): error C3861: 'drawArrayVT': identifier not found
      1>..\..\src\client\gui\Gui.cpp(559): error C3861: 'drawArrayVT': identifier not found
@@ -17,4 +26,4 @@
 
 Build FAILED.
 
-Time Elapsed 00:00:01.82
+Time Elapsed 00:00:23.63

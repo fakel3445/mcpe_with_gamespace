@@ -1,3 +1,4 @@
+#include "../Stats.h"
 #include "LocalPlayer.h"
 #include "../Minecraft.h"
 #include "../../ErrorCodes.h"
@@ -367,6 +368,7 @@ void LocalPlayer::respawn()
 
 void LocalPlayer::die(Entity* source)
 {
+	++Stats::deaths;
 	// If we're an online client, send the inventory to be dropped
 	// If we're the server, drop the inventory immediately
 	if (level->isClientSide) {

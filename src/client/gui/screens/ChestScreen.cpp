@@ -17,6 +17,7 @@
 #include "../../../network/RakNetInstance.h"
 #include "../../../world/level/tile/entity/TileEntity.h"
 #include "../../../world/level/tile/entity/ChestTileEntity.h"
+#include "../../../world/level/tile/ChestTile.h"
 #include "../../../world/inventory/ContainerMenu.h"
 #include "../../../util/Mth.h"
 #include "../../../platform/input/Mouse.h"
@@ -123,11 +124,43 @@ ChestScreen::ChestScreen(Player* player, ChestTileEntity* chest)
 	guiSlotMarker(NULL),
 	player(player),
 	chest(chest),
+	chest2(NULL),
 	selectedSlot(-1),
 	doRecreatePane(false)
 	//guiSlotItem(NULL),
 	//guiSlotItemSelected(NULL)
 {
+	if (!chest->clientSideOnly) chest2 = ChestTile::findPartnerEntity(chest);
+}
+
+// ---- the two halves of a large chest behave like one container of 54 slots ----
+ChestTileEntity* ChestScreen::chestPart(int idx, int& local) const {
+	if (!chest2) { local = idx; return chest; }
+	ChestTileEntity* a = chest; ChestTileEntity* b = chest2;
+	if (b->x < a->x || (b->x == a->x && b->z < a->z)) { a = chest2; b = chest; } // fixed order, whichever half was clicked
+	const int n = a->getContainerSize();
+	if (idx < n) { local = idx; return a; }
+	local = idx - n;
+	return b;
+}
+int ChestScreen::chestSize() const {
+	return chest->getContainerSize() + (chest2 ? chest2->getContainerSize() : 0);
+}
+ItemInstance* ChestScreen::chestGetItem(int idx) const {
+	int local; ChestTileEntity* c = chestPart(idx, local);
+	return c->getItem(local);
+}
+void ChestScreen::chestClear(int idx) {
+	int local; ChestTileEntity* c = chestPart(idx, local);
+	c->clearSlot(local);
+}
+void ChestScreen::chestAddItem(ItemInstance* item) {
+	if (!chest2) { chest->add(item); return; }
+	int local;
+	ChestTileEntity* first = chestPart(0, local);
+	ChestTileEntity* second = (first == chest) ? chest2 : chest;
+	first->add(item);
+	if (item->count > 0) second->add(item);
 }
 
 ChestScreen::~ChestScreen() {
@@ -220,12 +253,8 @@ void ChestScreen::handleRenderPane(Touch::InventoryPane* pane, Tesselator& t, in
 		if (pane->queryHoldTime(&id, &ms)) {
 			heldMs = ms;
 
-			FillingContainer* c = (pane == inventoryPane)?
-					upcast<FillingContainer>(minecraft->player->inventory)
-				:	upcast<FillingContainer>(chest);
-
-			const int slotIndex = id + c->getNumLinkedSlots();
-			ItemInstance* item = c->getItem(slotIndex);
+			FillingContainer* c = upcast<FillingContainer>(minecraft->player->inventory);
+			ItemInstance* item = (pane == inventoryPane)? c->getItem(id + c->getNumLinkedSlots()) : chestGetItem(id);
 			int count = (item && !item->isNull())? item->count : 0;
 			float maxHoldMs = item? 700 + 10 * item->count: MaxHoldMs;
 
@@ -315,10 +344,10 @@ void ChestScreen::buttonClicked(Button* button) {
 bool ChestScreen::handleAddItem(FillingContainer* from, FillingContainer* to, int itemIndex) {
 	const int itemOffset = from->getNumLinkedSlots();
 	const int slotIndex = itemIndex + itemOffset;
-	ItemInstance* item = from->getItem(slotIndex);
+	bool fromChest = (from == chest);
+	ItemInstance* item = fromChest? chestGetItem(itemIndex) : from->getItem(slotIndex);
 
 	bool added = false;
-	bool fromChest = (from == chest);
 	Touch::InventoryPane* pane = fromChest? chestPane : inventoryPane;
 	Touch::InventoryPane* toPane = fromChest? inventoryPane : chestPane;
 
@@ -332,7 +361,8 @@ bool ChestScreen::handleAddItem(FillingContainer* from, FillingContainer* to, in
 		takenItem.count = wantedCount;
 
 		ItemDiffer differ(getItems(toPane));
-		to->add(&takenItem);
+		if (fromChest) to->add(&takenItem);
+		else           chestAddItem(&takenItem);
 
 		added = (takenItem.count != wantedCount);
 
@@ -371,13 +401,15 @@ bool ChestScreen::handleAddItem(FillingContainer* from, FillingContainer* to, in
 		}
 
 		// Send to server, needs a bit special handling
-		if (fromChest) {
+		if (fromChest && !chest2) {
 			ItemInstance ins(item->count <= 0? ItemInstance() : *item);
 			ContainerSetSlotPacket p(menu->containerId, slotIndex, ins);
 			minecraft->raknetInstance->send(p);
 		}
-		if (item->count <= 0)
-			from->clearSlot(slotIndex);
+		if (item->count <= 0) {
+			if (fromChest) chestClear(itemIndex);
+			else           from->clearSlot(slotIndex);
+		}
 	}
 	// Clear the marker indices
 	pane->markerIndex = toPane->markerIndex = -1;
@@ -411,8 +443,8 @@ std::vector<const ItemInstance*> ChestScreen::getItems( const Touch::InventoryPa
 		return inventoryItems;
 	}
 	else {
-		for (int i = 0; i < chest->getContainerSize(); ++i)
-			chestItems[i] = chest->getItem(i);
+		for (int i = 0; i < chestSize(); ++i)
+			chestItems[i] = chestGetItem(i);
 		return chestItems;
 	}
 }
@@ -427,8 +459,8 @@ void ChestScreen::setupPane()
 		inventoryItems.push_back(item);
 	}
 	chestItems.clear();
-	for (int i = 0; i < chest->getContainerSize(); ++i) {
-		ItemInstance* item = chest->getItem(i);
+	for (int i = 0; i < chestSize(); ++i) {
+		ItemInstance* item = chestGetItem(i);
 		/*if (!item || item->isNull()) continue;*/
 		chestItems.push_back(item);
 	}
@@ -457,7 +489,7 @@ void ChestScreen::setupPane()
 	panesBbox.w += (rect.x - panesBbox.x);
 
 	if (chestPane) delete chestPane;
-	chestPane = new Touch::InventoryPane(this, minecraft, rect, paneWidth, BorderPixels, chest->getContainerSize(), ItemSize, (int)BorderPixels);
+	chestPane = new Touch::InventoryPane(this, minecraft, rect, paneWidth, BorderPixels, chestSize(), ItemSize, (int)BorderPixels);
 	chestPane->fillMarginX = 0;
 	chestPane->fillMarginY = 0;
 	LOGI("Creating new panes\n:"

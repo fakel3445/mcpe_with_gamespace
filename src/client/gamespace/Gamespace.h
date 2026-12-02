@@ -13,10 +13,11 @@ class Minecraft;
  */
 // One world or screenshot, as seen on this PC and on the server
 struct GsItem {
-	int kind;                 // 0 = world, 1 = screenshot
+	int kind;                 // 0 = world, 1 = screenshot, 2 = world of the web library (download only)
 	std::string id;           // world folder / screenshot file name
 	bool local, remote;       // exists on this PC / on the server
 	unsigned int lmtime, rmtime, size;
+	std::string title, author; // kind 2: id is the public world number, title/author are shown instead
 };
 
 class Gamespace
@@ -61,6 +62,8 @@ public:
 	// Hooks for automatic sync
 	void onGameStart(Minecraft* mc);
 	void onLeaveGame(Minecraft* mc);
+	// Called about once a minute while a world is open (site shows "playing now")
+	void heartbeat(Minecraft* mc);
 
 private:
 	Gamespace() {}

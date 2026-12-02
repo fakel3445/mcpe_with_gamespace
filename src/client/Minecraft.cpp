@@ -1,4 +1,5 @@
 #include "gamespace/Gamespace.h"
+#include "Stats.h"
 #ifdef WIN32
 #include "gamespace/PngUtil.h"
 #endif
@@ -454,6 +455,7 @@ void Minecraft::leaveGame(bool renameLevel /*=false*/)
 		screenChooser.setScreen(SCREEN_STARTMENU);
 #endif
 #ifdef WIN32
+	Stats::onLeaveGame();
 	Gamespace::get().onLeaveGame(this); // auto-sync after the world has been saved
 #endif
 }
@@ -631,6 +633,7 @@ void Minecraft::update() {
 }
 
 void Minecraft::tick(int nTick, int maxTick) {
+	Stats::tick(this);
 	if (missTime > 0) missTime--;
 #ifndef STANDALONE_SERVER
 	if (!screen && player) {

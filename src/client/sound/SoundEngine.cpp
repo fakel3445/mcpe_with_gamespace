@@ -223,6 +223,26 @@ void SoundEngine::playUI(const std::string& name, float volume, float pitch) {
 		soundSystem.playAt(sound, 0, 0, 0, volume, pitch);
 	}
 }
+#elif defined(WIN32)
+// Windows: positions are given relative to the listener, see SoundSystemWin
+void SoundEngine::play(const std::string& name, float x, float y, float z, float volume, float pitch) {
+	if (!options || (volume *= options->sound) <= 0) return;
+
+	volume = Mth::clamp( volume * _getVolumeMult(x, y, z), 0.0f, 1.0f);
+	if (volume <= 0) return;
+
+	SoundDesc sound;
+	if (sounds.get(name, sound)) soundSystem.playAt(sound, x - _x, y - _y, z - _z, volume, pitch);
+}
+void SoundEngine::playUI(const std::string& name, float volume, float pitch) {
+	if (!options || (volume *= options->sound) <= 0) return;
+
+	volume = Mth::clamp(volume, 0.0f, 1.0f);
+	if (volume <= 0) return;
+
+	SoundDesc sound;
+	if (sounds.get(name, sound)) soundSystem.playAt(sound, 0, 0, 0, volume, pitch);
+}
 #elif defined(RPI)
 void SoundEngine::play(const std::string& name, float x, float y, float z, float volume, float pitch) {}
 void SoundEngine::playUI(const std::string& name, float volume, float pitch) {}

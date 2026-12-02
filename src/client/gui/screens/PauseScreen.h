@@ -33,6 +33,7 @@ private:
 	Button* bQuit;
 	Button* bQuitAndSaveLocally;
 	Button* bServerVisibility;
+	Button* bStats;
 //	Button* bThirdPerson;
 
 	OptionButton bSound;

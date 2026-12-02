@@ -68,6 +68,14 @@ private:
 	NinePatchLayer* guiPaneFrame;
 	Player* player;
 	ChestTileEntity* chest;
+	ChestTileEntity* chest2; // other half of a large chest (NULL for a single chest)
+
+	// the chest pane shows both halves one after another
+	int chestSize() const;
+	ItemInstance* chestGetItem(int idx) const;
+	void chestClear(int idx);
+	void chestAddItem(ItemInstance* item);
+	ChestTileEntity* chestPart(int idx, int& local) const;
 };
 
 #endif /*NET_MINECRAFT_CLIENT_GUI_SCREENS__ChestScreen_H__*/

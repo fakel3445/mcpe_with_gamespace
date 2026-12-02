@@ -67,6 +67,7 @@
     <ClCompile Include="..\..\src\client\gui\screens\JoinGameScreen.cpp" />
     <ClCompile Include="..\..\src\client\gui\screens\OptionsScreen.cpp" />
     <ClCompile Include="..\..\src\client\gui\screens\PauseScreen.cpp" />
+    <ClCompile Include="..\..\src\client\gui\screens\StatsScreen.cpp" />
     <ClCompile Include="..\..\src\client\gui\screens\ProgressScreen.cpp" />
     <ClCompile Include="..\..\src\client\gui\screens\RenameMPLevelScreen.cpp" />
     <ClCompile Include="..\..\src\client\gui\screens\ScreenChooser.cpp" />
@@ -80,6 +81,7 @@
     <ClCompile Include="..\..\src\client\gui\screens\UploadPhotoScreen.cpp" />
     <ClCompile Include="..\..\src\client\IConfigListener.cpp" />
     <ClCompile Include="..\..\src\client\Minecraft.cpp" />
+    <ClCompile Include="..\..\src\client\Stats.cpp" />
     <ClCompile Include="..\..\src\client\model\ChickenModel.cpp" />
     <ClCompile Include="..\..\src\client\model\CowModel.cpp" />
     <ClCompile Include="..\..\src\client\model\geom\Cube.cpp" />
@@ -133,6 +135,7 @@
     <ClCompile Include="..\..\src\client\renderer\TileRenderer.cpp" />
     <ClCompile Include="..\..\src\client\sound\Sound.cpp" />
     <ClCompile Include="..\..\src\client\sound\SoundEngine.cpp" />
+    <ClCompile Include="..\..\src\platform\audio\SoundSystemWin.cpp" />
     <ClCompile Include="..\..\src\locale\I18n.cpp" />
     <ClCompile Include="..\..\src\main.cpp" />
     <ClCompile Include="..\..\src\nbt\Tag.cpp" />
@@ -427,6 +430,8 @@
     <ClInclude Include="..\..\src\client\gui\screens\JoinGameScreen.h" />
     <ClInclude Include="..\..\src\client\gui\screens\OptionsScreen.h" />
     <ClInclude Include="..\..\src\client\gui\screens\PauseScreen.h" />
+    <ClInclude Include="..\..\src\client\gui\screens\StatsScreen.h" />
+    <ClInclude Include="..\..\src\client\Stats.h" />
     <ClInclude Include="..\..\src\client\gui\screens\PrerenderTilesScreen.h" />
     <ClInclude Include="..\..\src\client\gui\screens\ProgressScreen.h" />
     <ClInclude Include="..\..\src\client\gui\screens\RenameMPLevelScreen.h" />
@@ -620,6 +625,7 @@
     <ClInclude Include="..\..\src\NinecraftApp.h" />
     <ClInclude Include="..\..\src\Performance.h" />
     <ClInclude Include="..\..\src\platform\audio\SoundSystem.h" />
+    <ClInclude Include="..\..\src\platform\audio\SoundSystemWin.h" />
     <ClInclude Include="..\..\src\platform\audio\SoundSystemSL.h" />
     <ClInclude Include="..\..\src\platform\CThread.h" />
     <ClInclude Include="..\..\src\platform\file.h" />

@@ -1,6 +1,7 @@
 #include "Gamespace.h"
 #include "GsAes.h"
 #include "../Minecraft.h"
+#include "../Stats.h"
 #include "../../locale/I18n.h"
 #include <string>
 #include <vector>
@@ -28,7 +29,7 @@ const char* DEFAULT_URL = "https://gamespace.gt.tc/";
 const unsigned int MAX_SHOT = 5 * 1024 * 1024; // keep in sync with config.php (max_shot)
 const unsigned int MAX_BLOB = 8 * 1024 * 1024; // keep in sync with config.php (max_blob)
 
-enum Op { OP_LOGIN, OP_REGISTER, OP_SYNC, OP_UPLOAD, OP_DOWNLOAD, OP_REFRESH, OP_TRANSFER };
+enum Op { OP_LOGIN, OP_REGISTER, OP_SYNC, OP_UPLOAD, OP_DOWNLOAD, OP_REFRESH, OP_TRANSFER, OP_PING };
 
 struct Task {
 	Op op;
@@ -38,6 +39,7 @@ struct Task {
 	bool shots;                 // include screenshots in sync / upload all / download all
 	std::vector<GsItem> sel;    // OP_TRANSFER: the chosen items
 	bool selUp;
+	bool playing;               // OP_PING: a world is open right now
 	bool quiet;                 // OP_REFRESH: do not touch the status line
 };
 
@@ -517,6 +519,55 @@ bool unpackWorld(const std::string& blob, const std::string& dir, unsigned int m
 	return true;
 }
 
+// ---------- library worlds (published on the site, added to the user's library there) ----------
+// gamespace_lib.txt remembers which library world went into which folder, so "download" never makes copies
+std::string libMapFile() {
+	std::string f = g_cfgFile;
+	size_t p = f.rfind("gamespace.txt");
+	return p == std::string::npos ? f + ".lib" : f.substr(0, p) + "gamespace_lib.txt";
+}
+void loadLibMap(std::vector<std::pair<std::string, std::string> >& m) {
+	std::string s;
+	if (!readFile(libMapFile(), s)) return;
+	size_t pos = 0;
+	while (pos < s.size()) {
+		size_t nl = s.find('\n', pos);
+		if (nl == std::string::npos) nl = s.size();
+		std::string line = s.substr(pos, nl - pos);
+		pos = nl + 1;
+		while (!line.empty() && (line[line.size() - 1] == '\r')) line.erase(line.size() - 1);
+		size_t t = line.find('\t');
+		if (t != std::string::npos && t > 0) m.push_back(std::make_pair(line.substr(0, t), line.substr(t + 1)));
+	}
+}
+void saveLibMap(const std::vector<std::pair<std::string, std::string> >& m) {
+	std::string s;
+	for (size_t i = 0; i < m.size(); ++i) s += m[i].first + "\t" + m[i].second + "\n";
+	FILE* f = fopen(libMapFile().c_str(), "wb");
+	if (!f) return;
+	fwrite(s.data(), 1, s.size(), f);
+	fclose(f);
+}
+bool dirExists(const std::string& path) {
+	DWORD a = GetFileAttributesA(path.c_str());
+	return a != INVALID_FILE_ATTRIBUTES && (a & FILE_ATTRIBUTE_DIRECTORY);
+}
+// a free folder name for a downloaded library world, made from its title
+std::string libFolderName(const std::string& worldsDir, const std::string& title) {
+	std::string n;
+	for (size_t i = 0; i < title.size() && n.size() < 50; ++i) {
+		char c = title[i];
+		if (c == '/' || c == '\\' || c == ':' || c == '*' || c == '?' || c == '"' || c == '<' || c == '>' || c == '|' || (unsigned char)c < 32) c = '_';
+		n += c;
+	}
+	while (!n.empty() && (n[0] == '_' || n[0] == ' ' || n[0] == '.')) n.erase(0, 1);
+	while (!n.empty() && (n[n.size() - 1] == ' ' || n[n.size() - 1] == '.')) n.erase(n.size() - 1);
+	if (n.empty()) n = "World";
+	std::string name = n;
+	for (int k = 2; dirExists(worldsDir + "/" + name) && k < 100; ++k) name = n + " (" + toStr((unsigned int)k) + ")";
+	return name;
+}
+
 // ---------- operations ----------
 struct RemoteWorld { std::string id; unsigned int mtime, size; };
 
@@ -649,6 +700,11 @@ void runSync(const Task& t, bool doUp, bool doDown, bool force) {
 		else setStatus("gs.status.error", errorText(err));
 		return;
 	}
+	{
+		// statistics: absolute totals, the server keeps the maximum per field (old servers just refuse)
+		std::string body = Stats::toQuery() + "&playing=0";
+		apiCall("statput", "", &body, "application/x-www-form-urlencoded");
+	}
 	std::vector<LocalWorld> local;
 	listWorlds(t.worldsDir, local);
 	int up = 0, down = 0, failed = 0, skippedOpen = 0;
@@ -734,6 +790,31 @@ void runRefresh(const Task& t) {
 		for (size_t i = 0; i < items.size(); ++i) if (items[i].kind == 1 && items[i].id == rs[j].id) { items[i].remote = true; items[i].rmtime = rs[j].mtime; found = true; }
 		if (!found) { GsItem it; it.kind = 1; it.id = rs[j].id; it.local = false; it.remote = true; it.lmtime = 0; it.rmtime = rs[j].mtime; it.size = rs[j].size; items.push_back(it); }
 	}
+	// worlds from the web library (old servers do not know "liblist": just no items)
+	{
+		Reply lr = apiCall("liblist", "", NULL, NULL);
+		if (lr.ok) {
+			std::vector<std::pair<std::string, std::string> > map; loadLibMap(map);
+			size_t pos = 0;
+			while (pos < lr.body.size()) {
+				size_t nl = lr.body.find('\n', pos);
+				if (nl == std::string::npos) nl = lr.body.size();
+				std::string line = lr.body.substr(pos, nl - pos);
+				pos = nl + 1;
+				while (!line.empty() && (line[line.size() - 1] == '\r')) line.erase(line.size() - 1);
+				if (line.compare(0, 2, "L\t") != 0) continue;
+				std::vector<std::string> f; size_t a = 2;
+				for (;;) { size_t b = line.find('\t', a); if (b == std::string::npos) { f.push_back(line.substr(a)); break; } f.push_back(line.substr(a, b - a)); a = b + 1; }
+				if (f.size() < 5) continue;
+				GsItem it; it.kind = 2; it.id = f[0];
+				it.title = utf8ToAcp(urlDecode(f[1])); it.author = utf8ToAcp(urlDecode(f[2]));
+				it.rmtime = (unsigned int)strtoul(f[3].c_str(), NULL, 10); it.size = (unsigned int)strtoul(f[4].c_str(), NULL, 10);
+				it.remote = true; it.local = false; it.lmtime = 0;
+				for (size_t m = 0; m < map.size(); ++m) if (map[m].first == it.id && dirExists(t.worldsDir + "/" + map[m].second)) { it.local = true; it.lmtime = it.rmtime; }
+				items.push_back(it);
+			}
+		}
+	}
 	{ Lock l; g_items = items; g_itemsReady = true; }
 	if (!t.quiet) setStatus("gs.status.listed");
 }
@@ -751,6 +832,19 @@ void runTransfer(const Task& t) {
 			else { FileEntry f; f.name = it.id; f.mtime = it.lmtime; e = uploadShot(t.shotsDir, f); }
 		} else {
 			if (!it.remote) continue;
+			if (it.kind == 2) {
+				if (it.local) continue; // already downloaded
+				std::string blob;
+				e = fetchBlob("libget", it.id, blob);
+				if (e.empty()) {
+					std::string folder = libFolderName(t.worldsDir, it.title);
+					if (!unpackWorld(blob, t.worldsDir + "/" + folder, it.rmtime)) e = "bad_data";
+					else { std::vector<std::pair<std::string, std::string> > map; loadLibMap(map); map.push_back(std::make_pair(it.id, folder)); saveLibMap(map); }
+				}
+				logged("DOWNLOAD library", it.title, e);
+				if (e.empty()) ++ok; else { ++failed; lastErr = e; if (e == "auth") { authFailed(); return; } }
+				continue;
+			}
 			RemoteWorld w; w.id = it.id; w.mtime = it.rmtime; w.size = it.size;
 			if (it.kind == 0) { if (t.levelOpen) { ++skippedOpen; continue; } e = downloadWorld(t.worldsDir, w); }
 			else e = downloadShot(t.shotsDir, w);
@@ -788,6 +882,7 @@ DWORD WINAPI threadProc(LPVOID p) {
 			case OP_DOWNLOAD: runSync(task, false, true, true); break;
 			case OP_REFRESH: runRefresh(task); break;
 			case OP_TRANSFER: runTransfer(task); break;
+			case OP_PING: { std::string b = std::string("playing=") + (task.playing ? "1" : "0"); apiCall("ping", "", &b, "application/x-www-form-urlencoded"); break; }
 			default: break;
 		}
 		Lock l;
@@ -818,7 +913,7 @@ Task* newTask(Op op, Minecraft* mc) {
 	Task* t = new Task();
 	t->op = op;
 	{ Lock l; t->worldsDir = g_worldsDir; t->shotsDir = g_root + "/screenshots"; t->shots = g_shots; }
-	t->selUp = true; t->quiet = false;
+	t->selUp = true; t->quiet = false; t->playing = false;
 	t->levelOpen = mc && mc->level != NULL;
 	return t;
 }
@@ -916,10 +1011,20 @@ void Gamespace::uploadAll(Minecraft* mc) { if (g_csInit && loggedIn()) startTask
 void Gamespace::downloadAll(Minecraft* mc) { if (g_csInit && loggedIn()) startTask(newTask(OP_DOWNLOAD, mc), false); }
 
 void Gamespace::onGameStart(Minecraft* mc) {
-	if (g_csInit && loggedIn() && autoSync()) startTask(newTask(OP_SYNC, mc), true);
+	if (!g_csInit || !loggedIn()) return;
+	if (autoSync()) startTask(newTask(OP_SYNC, mc), true);
+	else startTask(newTask(OP_PING, mc), false); // "last seen" even without auto-sync
 }
 void Gamespace::onLeaveGame(Minecraft* mc) {
-	if (g_csInit && loggedIn() && autoSync()) startTask(newTask(OP_SYNC, mc), true);
+	if (!g_csInit || !loggedIn()) return;
+	if (autoSync()) startTask(newTask(OP_SYNC, mc), true);
+	else startTask(newTask(OP_PING, mc), true); // playing=0
+}
+// every minute while a world is open: "currently playing"
+void Gamespace::heartbeat(Minecraft* mc) {
+	if (!g_csInit || !loggedIn()) return;
+	Task* t = newTask(OP_PING, mc); t->playing = true;
+	startTask(t, false);
 }
 
 #else // ---- other platforms: the feature is not available ----
@@ -947,5 +1052,6 @@ void Gamespace::uploadAll(Minecraft*) {}
 void Gamespace::downloadAll(Minecraft*) {}
 void Gamespace::onGameStart(Minecraft*) {}
 void Gamespace::onLeaveGame(Minecraft*) {}
+void Gamespace::heartbeat(Minecraft*) {}
 
 #endif

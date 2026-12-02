@@ -7,6 +7,8 @@
 	#include "../../platform/audio/SoundSystemSL.h"
 #elif defined(__APPLE__)
     #include "../../platform/audio/SoundSystemAL.h"
+#elif defined(WIN32)
+	#include "../../platform/audio/SoundSystemWin.h"
 #else
 	#include "../../platform/audio/SoundSystem.h"
 #endif
@@ -25,6 +27,8 @@ class SoundEngine
 		SoundSystemSL soundSystem;
     #elif defined(__APPLE__)
         SoundSystemAL soundSystem;
+	#elif defined(WIN32)
+		SoundSystemWin soundSystem;
 	#else
 	    SoundSystem soundSystem;
 	#endif

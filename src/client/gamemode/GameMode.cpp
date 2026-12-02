@@ -1,3 +1,4 @@
+#include "../Stats.h"
 #include "GameMode.h"
 #include "../Minecraft.h"
 #include "../../network/packet/UseItemPacket.h"
@@ -70,6 +71,7 @@ bool GameMode::destroyBlock(int x, int y, int z, int face) {
 	int data = level->getData(x, y, z);
     bool changed = level->setTile(x, y, z, 0);
     if (changed) {
+        ++Stats::blocksBroken;
 #ifndef STANDALONE_SERVER
         minecraft->soundEngine->play(oldTile->soundType->getBreakSound(), x + 0.5f, y + 0.5f, z + 0.5f, (oldTile->soundType->getVolume() + 1) / 2, oldTile->soundType->getPitch() * 0.8f);
 #endif
@@ -103,11 +105,15 @@ bool GameMode::useItemOn(Player* player, Level* level, ItemInstance* item, int x
 		int aux = item->getAuxValue();
 		int count = item->count;
 		bool success = item->useOn(player, level, x, y, z, face, clickX, clickY, clickZ);
+		if (success && item->id > 0 && item->id < 256) ++Stats::blocksPlaced;
 		item->setAuxValue(aux);
 		item->count = count;
 		return success;
 	} else {
-		return item->useOn(player, level, x, y, z, face, clickX, clickY, clickZ);
+		int tileItem = (item->id > 0 && item->id < 256);
+		bool success = item->useOn(player, level, x, y, z, face, clickX, clickY, clickZ);
+		if (success && tileItem) ++Stats::blocksPlaced;
+		return success;
 	}
 }
 
