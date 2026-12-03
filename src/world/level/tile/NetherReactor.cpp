@@ -1,5 +1,6 @@
 #include "NetherReactor.h"
 #include "../../entity/player/Player.h"
+#include "../../../client/Achievements.h"
 #include "../Level.h"
 #include "entity/NetherReactorTileEntity.h"
 #include "NetherReactorPattern.h"
@@ -23,6 +24,7 @@ bool NetherReactor::use( Level* level, int x, int y, int z, Player* player ) {
 	}
 	if(!canSpawnStartNetherReactor(level, x, y, z, player)) return false;
 	player->displayClientMessage("Active!");
+	Achievements::onReactor(true, player);
 	NetherReactorTileEntity* reactor = static_cast<NetherReactorTileEntity*>(level->getTileEntity(x, y, z));
 	if (reactor != NULL) {
 		reactor->lightItUp(x, y, z);

@@ -134,6 +134,7 @@ public:
 	bool blocking;
 	bool guestRestored;  // (host side) data of a returning network player was loaded from the world
 	bool isBlocking() { return blocking; }
+	bool isBlockingPose(); // synced flag, for rendering other players
 	static bool isSwordItem(const ItemInstance* item);
 	virtual int startSleepInBed(int x, int y, int z);
 	virtual void stopSleepInBed(bool forcefulWakeUp, bool updateLevelList, bool saveRespawnPoint);

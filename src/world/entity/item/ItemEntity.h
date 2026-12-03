@@ -39,6 +39,7 @@ public:
 	ItemInstance item;
 	int age;
 	int throwTime;
+	int throwerId;   // entity id of the player who threw it (0 = nobody)
 	float bobOffs;
 private:
 	int tickCount;

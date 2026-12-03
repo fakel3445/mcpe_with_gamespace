@@ -65,7 +65,7 @@ void Slider::render( Minecraft* minecraft, int xm, int ym ) {
 		if (s >= (int)stepLabels.size()) s = (int)stepLabels.size() - 1;
 		const std::string& t = stepLabels[s];
 		float tx = x + (width - minecraft->font->width(t)) / 2.0f;
-		minecraft->font->draw(t, tx, (float)(y + (h - 8) / 2), 0xffffffff, true);
+		minecraft->font->drawShadow(t, tx, (float)(y + (h - 8) / 2), 0xffffffff);
 	}
 }
 

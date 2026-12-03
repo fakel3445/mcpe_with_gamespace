@@ -4,6 +4,7 @@
 #include "../../level/Level.h"
 #include "../../item/ItemInstance.h"
 #include "../../item/BowItem.h"
+#include "../../../client/Achievements.h"
 #include "../../item/Item.h"
 #include "../../../util/Mth.h"
 #include "../../inventory/BaseContainerMenu.h"
@@ -220,7 +221,12 @@ bool Player::checkBed() {
 	return (level->getTile(bedPosition.x, bedPosition.y, bedPosition.z) == Tile::bed->id);
 }
 
+bool Player::isBlockingPose() {
+	return getSharedFlag(SharedFlagsInformation::FLAG_BLOCKING);
+}
+
 void Player::tick() {
+	if (level && !level->isClientSide) setSharedFlag(SharedFlagsInformation::FLAG_BLOCKING, blocking); // others see the raised sword
 	bool shouldSleep = entityData.getFlag<SharedFlagsInformation::SharedFlagsInformationType>(DATA_PLAYER_FLAGS_ID, PLAYER_SLEEP_FLAG);
 	if(shouldSleep != isSleeping()) {
 		if(isSleeping()) {
@@ -526,6 +532,7 @@ void Player::drop(ItemInstance* item, bool randomly) {
 		item = NULL;
 	}
     thrownItem->throwTime = 20 * 2;
+    thrownItem->throwerId = entityId;
 
     float pow = 0.1f;
     if (randomly) {
@@ -697,7 +704,10 @@ bool Player::hurt(Entity* source, int dmg) {
 		// like Minecraft 1.7.10: a raised sword takes (1 + damage) / 2 of what hits from the front
 		float yr = yRot * Mth::PI / 180.0f;
 		float dx = source->x - x, dz = source->z - z;
-		if (dx * -Mth::sin(yr) + dz * Mth::cos(yr) > 0) dmg = (1 + dmg) / 2;
+		if (dx * -Mth::sin(yr) + dz * Mth::cos(yr) > 0) {
+			dmg = (1 + dmg) / 2;
+			Achievements::blockedHit(this);
+		}
 	}
 
    if (dmg == 0) return false;

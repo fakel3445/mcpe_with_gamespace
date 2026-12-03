@@ -4,12 +4,14 @@
 #include <string>
 
 class Minecraft;
+class ItemInstance;
+class Entity;
 
 /** Achievements of this PC (saved in games/com.mojang/achievements.txt, mirrored to the Gamespace site). */
 class Achievements
 {
 public:
-	static const int COUNT = 16;
+	static const int COUNT = 34;
 	static void init(Minecraft* mc);
 	static void check();                    // looks at Stats; call about once a second while playing
 	static void unlock(const char* id);     // for event based ones ("chest", "bigchest")
@@ -17,6 +19,13 @@ public:
 	static const char* id(int i);
 	static bool has(int i);
 	static unsigned int when(int i);        // unix time or 0
+	// events
+	static void onCraft(const ItemInstance& result);        // something was crafted by the local player
+	static void onKill(Entity* victim, Entity* killer, bool byArrow);     // killer is already resolved from an arrow to its shooter
+	static void onItemTaken(Entity* thrower, Entity* picker, int itemId); // thrown item picked up by someone else
+	static const int EVENT_DIAMOND_GIFT = 100; // EntityEventPacket id: "your thrown diamond was picked up"
+	static void blockedHit(Entity* who);                   // a sword blocked a hit
+	static void onReactor(bool lit, Entity* who = 0);                       // nether reactor lit / burnt out
 	static std::string ids();               // "a,b,c" of unlocked ones, for the server
 };
 

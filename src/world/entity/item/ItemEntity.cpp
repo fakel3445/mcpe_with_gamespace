@@ -1,4 +1,5 @@
 #include "ItemEntity.h"
+#include "../../../client/Achievements.h"
 #include "../../entity/player/Player.h"
 #include "../../item/ItemInstance.h"
 #include "../../level/Level.h"
@@ -16,6 +17,7 @@ ItemEntity::ItemEntity( Level* level, float x, float y, float z, const ItemInsta
 	age(0),
 	tickCount(0),
 	throwTime(0),
+	throwerId(0),
 	lifeTime(LIFETIME),
 	bobOffs((float) (Mth::random() * Mth::PI * 2))
 {
@@ -39,6 +41,7 @@ ItemEntity::ItemEntity( Level* level )
 	age(0),
 	tickCount(0),
 	throwTime(0),
+	throwerId(0),
 	lifeTime(LIFETIME),
 	bobOffs((float) (Mth::random() * Mth::PI * 2))
 {
@@ -118,6 +121,7 @@ void ItemEntity::playerTouch( Player* player )
 	if (throwTime == 0 && player->isAlive() && player->inventory->add(&item)) {
 	    level->playSound(this, "random.pop", 0.3f, ((sharedRandom.nextFloat() - sharedRandom.nextFloat()) * 0.7f + 1.0f) * 2.f);
 	    player->take(this, orgCount);
+		if (throwerId != 0) Achievements::onItemTaken(level->getEntity(throwerId), player, item.id);
 		//if (item.count <= 0) remove(); //@todo
 		remove();
 	}

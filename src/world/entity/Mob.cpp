@@ -1,4 +1,6 @@
 #include "../../client/Stats.h"
+#include "../../client/Achievements.h"
+#include "projectile/Arrow.h"
 #include "Mob.h"
 
 #include <cmath>
@@ -487,7 +489,15 @@ void Mob::knockback( Entity* source, int dmg, float xd, float zd )
 
 void Mob::die( Entity* source )
 {
-	if (source != NULL && source->isPlayer() && !isPlayer() && !level->isClientSide) ++Stats::mobsKilled;
+	if (!level->isClientSide && !isPlayer() && source != NULL) {
+		Entity* killer = source;
+		bool byArrow = false;
+		if (source->isEntityType(EntityTypes::IdArrow)) { byArrow = true; killer = level->getEntity(((Arrow*)source)->ownerId); }
+		if (killer != NULL && killer->isPlayer()) {
+			++Stats::mobsKilled;
+			Achievements::onKill(this, killer, byArrow);
+		}
+	}
 	if (deathScore > 0 && source != NULL) source->awardKillScore(this, deathScore);
 
 	if (!level->isClientSide) {

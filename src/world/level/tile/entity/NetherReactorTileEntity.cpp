@@ -1,4 +1,5 @@
 #include "NetherReactorTileEntity.h"
+#include "../../../../client/Achievements.h"
 #include "../../../../nbt/CompoundTag.h"
 #include "../../../../SharedConstants.h"
 #include "../../../phys/Vec3.h"
@@ -215,6 +216,7 @@ void NetherReactorTileEntity::finishReactorRun() {
 	NetherReactor::setPhase(level, x, y, z, 2);
 	level->setNightMode(false);
 	hasFinished = true;
+	Achievements::onReactor(false);
 	deterioateDome(x, y, z);
 	for(int curX = x - 1; curX <= x + 1; ++curX) {
 		for(int curY = y - 1; curY <= y + 1; ++curY) {

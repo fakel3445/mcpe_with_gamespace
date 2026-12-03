@@ -1,6 +1,7 @@
 #include "IngameBlockSelectionScreen.h"
 #include "../../renderer/TileRenderer.h"
 #include "../../player/LocalPlayer.h"
+#include "../../Achievements.h"
 #include "../../renderer/gles.h"
 #include "../../Minecraft.h"
 #include "../../sound/SoundEngine.h"
@@ -35,6 +36,7 @@ IngameBlockSelectionScreen::IngameBlockSelectionScreen()
 
 void IngameBlockSelectionScreen::init()
 {
+	Achievements::unlock("inventory");
 	Inventory* inventory = minecraft->player->inventory;
 	InventoryCols = minecraft->isCreativeMode()? 13 : 9;
 	InventorySize = inventory->getContainerSize() - Inventory::MAX_SELECTION_SIZE;

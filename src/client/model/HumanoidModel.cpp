@@ -8,6 +8,7 @@ HumanoidModel::HumanoidModel( float g /*= 0*/, float yOffset /*= 0*/ )
 :	holdingLeftHand(false),
 	holdingRightHand(false),
 	sneaking(false),
+	blocking(false),
 	bowAndArrow(false),
 	head(0, 0),
 	//ear (24, 0),
@@ -150,6 +151,10 @@ void HumanoidModel::setupAnim( float time, float r, float bob, float yRot, float
 	}
 	arm0.yRot = 0;
 	arm1.yRot = 0;
+	if (blocking) {
+		arm0.xRot = arm0.xRot * 0.5f - 0.9424778f;
+		arm0.yRot = -Mth::PI / 6.0f;
+	}
 
 	if (attackTime > -9990) {
 		float swing = attackTime;

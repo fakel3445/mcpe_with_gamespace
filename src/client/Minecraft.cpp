@@ -20,6 +20,7 @@
 #include "../world/entity/player/Player.h"
 #include "../world/entity/player/Inventory.h"
 #include "../network/packet/SendInventoryPacket.h"
+#include "../network/packet/PlayerArmorEquipmentPacket.h"
 //#include "../network/Packet.h"
 #include "../world/entity/player/Inventory.h"
 #include "../world/level/chunk/ChunkCache.h"
@@ -432,6 +433,8 @@ void Minecraft::leaveGame(bool renameLevel /*=false*/)
 	if (level && player && level->isClientSide && player->guestInvReady) {
 		SendInventoryPacket inv(player, false);
 		raknetInstance->send(inv);
+		PlayerArmorEquipmentPacket armor(player);
+		raknetInstance->send(armor);
 	} else if (level && !level->isClientSide && netCallback) {
 		((ServerSideNetworkHandler*)netCallback)->saveGuests();
 	}
@@ -660,6 +663,15 @@ void Minecraft::tick(int nTick, int maxTick) {
 				SendInventoryPacket inv(player, false);
 				raknetInstance->send(inv);
 			}
+			if (player->guestInvReady && (guestTick % 20) == 0) {
+				static int lastArmorHash = -1;
+				int h = player->getArmorTypeHash();
+				if (h != lastArmorHash || (guestTick % 400) == 0) {
+					lastArmorHash = h;
+					PlayerArmorEquipmentPacket armor(player);
+					raknetInstance->send(armor);
+				}
+			}
 		} else if (netCallback && (guestTick % 200) == 0) {
 			((ServerSideNetworkHandler*)netCallback)->saveGuests();
 		}
@@ -820,6 +832,14 @@ void Minecraft::tickInput() {
 		if (allowGuiClicks && e.action == MouseAction::ACTION_LEFT && e.data == MouseAction::DATA_DOWN) {
 			gui.handleClick(MouseAction::ACTION_LEFT, Mouse::getX(), Mouse::getY());
 		}
+#ifdef WIN32
+		// mouse controls: one left click = one hit on the pointed mob / player
+		if (e.action == MouseAction::ACTION_LEFT && e.data == MouseAction::DATA_DOWN
+			&& mouseDiggable && !options.useTouchScreen && !screen && hitResult.type == ENTITY) {
+			BuildActionIntention hit(BuildActionIntention::BAI_ATTACK);
+			handleBuildAction(&hit);
+		}
+#endif
 
 		if (e.action == MouseAction::ACTION_WHEEL) {
 			Inventory* v = player->inventory;
@@ -1191,6 +1211,12 @@ void Minecraft::handleBuildAction(BuildActionIntention* action) {
 	}
 	if(player->isUsingItem())
 		return;
+#ifdef WIN32
+	// a sword in hand only blocks with the right mouse button: it never opens crafting tables,
+	// furnaces, chests, doors, trapdoors ... or uses anything
+	if (action->isInteract() && !options.useTouchScreen && Player::isSwordItem(player->inventory->getSelected()))
+		return;
+#endif
     bool mayUse = true;
 
 	if (!hitResult.isHit()) {

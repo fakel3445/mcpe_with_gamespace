@@ -3,6 +3,7 @@
 #include "../../Screen.h"
 #include "../../components/NinePatch.h"
 #include "../../../Minecraft.h"
+#include "../../../Achievements.h"
 #include "../../../player/LocalPlayer.h"
 #include "../../../renderer/Tesselator.h"
 #include "../../../renderer/entity/ItemRenderer.h"
@@ -460,6 +461,7 @@ void PaneCraftingScreen::craftSelectedItem()
 		}
 		// ... add the new one! (in this order, to fill empty slots better)
 		// if it doesn't fit, throw it on the ground!
+		Achievements::onCraft(resultItem);
 		if (!minecraft->player->inventory->add(&resultItem)) {
 			minecraft->player->drop(new ItemInstance(resultItem), false);
 		}

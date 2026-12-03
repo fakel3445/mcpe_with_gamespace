@@ -1,5 +1,6 @@
 
 #include "ClientSideNetworkHandler.h"
+#include "../client/Achievements.h"
 #include "packet/PacketInclude.h"
 #include "RakNetInstance.h"
 #include "../world/level/chunk/ChunkSource.h"
@@ -453,6 +454,10 @@ void ClientSideNetworkHandler::handle(const RakNet::RakNetGUID& source, EntityEv
 	if (!level) return;
 
 	Entity* e = level->getEntity(packet->entityId);
+	if (packet->eventId == Achievements::EVENT_DIAMOND_GIFT) {
+		if (e && e == (Entity*)minecraft->player) Achievements::unlock("gift");
+		return;
+	}
 	if (e) e->handleEntityEvent(packet->eventId);
 }
 
@@ -692,15 +697,13 @@ void ClientSideNetworkHandler::handle(const RakNet::RakNetGUID& source, PlayerAr
 		return;
 
 	Entity* entity = level->getEntity(packet->entityId);
+	if (!entity && minecraft->player && minecraft->player->entityId == packet->entityId)
+		entity = minecraft->player;
 	if (!entity || !entity->isPlayer())
 		return;
 
+	// (also used by the host to give a returning guest his armor back)
 	Player* player = (Player*)entity;
-	// make sure it's not our local player, since that should be UpdateArmorPacket
-	if (player->owner == rakPeer->GetMyGUID()) {
-		printf("Attempted to modify local player's armor visually\n");
-		return;
-	}
 
 	packet->fillIn(player);
 }

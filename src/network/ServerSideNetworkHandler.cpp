@@ -300,6 +300,10 @@ void ServerSideNetworkHandler::onReady_ClientGeneration(const RakNet::RakNetGUID
 		}
 		ContainerSetContentPacket content(0, items);
 		minecraft->raknetInstance->send(source, content);
+		if (newPlayer->getArmorTypeHash()) {
+			PlayerArmorEquipmentPacket armorPacket(newPlayer);
+			minecraft->raknetInstance->send(source, armorPacket);
+		}
 	}
 #ifndef STANDALONE_SERVER
 	minecraft->gui.addMessage(newPlayer->name + " joined the game");
@@ -332,6 +336,11 @@ void ServerSideNetworkHandler::onReady_ClientGeneration(const RakNet::RakNetGUID
 	bitStream.Reset();
 	AddPlayerPacket(newPlayer).write(&bitStream);
 	rakPeer->Send(&bitStream, HIGH_PRIORITY, RELIABLE_ORDERED, 0, source, true);
+	if (newPlayer->getArmorTypeHash()) {
+		bitStream.Reset();
+		PlayerArmorEquipmentPacket(newPlayer).write(&bitStream);
+		rakPeer->Send(&bitStream, HIGH_PRIORITY, RELIABLE_ORDERED, 0, source, true);
+	}
 }
 
 //

@@ -4,6 +4,7 @@
 #include "../TileRenderer.h"
 #include "../../model/HumanoidModel.h"
 #include "../../../world/level/tile/Tile.h"
+#include "../../../world/entity/SharedFlags.h"
 #include "../../../world/entity/player/Player.h"
 #include "../../../world/entity/player/Inventory.h"
 #include "../../../world/item/ItemInstance.h"
@@ -77,7 +78,9 @@ void HumanoidMobRenderer::render( Entity* mob_, float x, float y, float z, float
 		humanoidModel->holdingRightHand = true;
 
 	humanoidModel->sneaking = mob->isSneaking();
+	humanoidModel->blocking = mob->isPlayer() && ((Player*)mob)->isBlockingPose();
 
 	super::render(mob_, x, y, z, rot, a);
 	humanoidModel->holdingRightHand = false;
+	humanoidModel->blocking = false;
 }

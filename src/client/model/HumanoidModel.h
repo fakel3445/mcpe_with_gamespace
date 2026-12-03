@@ -22,6 +22,7 @@ public:
 	bool holdingLeftHand;
 	bool holdingRightHand;
 	bool sneaking;
+	bool blocking;
 	bool bowAndArrow;
 };
 
