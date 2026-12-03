@@ -20,6 +20,9 @@ public:
 	virtual void mouseReleased( Minecraft* minecraft, int x, int y, int buttonNum );
 
 	virtual void tick(Minecraft* minecraft);
+
+	// Optional text shown in the middle of a step slider for the current step
+	void setLabels(const std::vector<std::string>& l) { stepLabels = l; }
 	
 private:
 	virtual void setOption(Minecraft* minecraft);
@@ -28,6 +31,7 @@ private:
 private:
 	SliderType sliderType;
 	std::vector<int> sliderSteps;
+	std::vector<std::string> stepLabels;
 	bool mouseDownOnElement;
 	float percentage;
 	int curStepValue;

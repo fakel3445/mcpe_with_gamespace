@@ -191,6 +191,7 @@ void OptionsScreen::generateOptionScreens() {
 
 	// Game pane
 	optionPanes[1]->createOptionsGroup("options.group.game")
+		.addOptionItem(&Options::Option::DIFFICULTY, minecraft)
 		.addOptionItem(&Options::Option::THIRD_PERSON, minecraft)
 		.addOptionItem(&Options::Option::HIDE_GUI, minecraft)
 		.addOptionItem(&Options::Option::WORLDEDIT, minecraft)
@@ -200,6 +201,7 @@ void OptionsScreen::generateOptionScreens() {
 	optionPanes[2]->createOptionsGroup("options.group.controls")
 		.addOptionItem(&Options::Option::CROSSHAIR_MODE, minecraft)
 		.addOptionItem(&Options::Option::HIDE_JOYSTICK, minecraft)
+		.addOptionItem(&Options::Option::AUTO_JUMP, minecraft)
 		.addOptionItem(&Options::Option::INVERT_MOUSE, minecraft)
 		.addOptionItem(&Options::Option::LEFT_HANDED, minecraft)
 		.addOptionItem(&Options::Option::USE_TOUCH_JOYPAD, minecraft)
@@ -207,13 +209,18 @@ void OptionsScreen::generateOptionScreens() {
 
 	// Graphics pane
 	optionPanes[3]->createOptionsGroup("options.group.graphics")
+		.addOptionItem(&Options::Option::RENDER_DISTANCE, minecraft)
+#ifdef WIN32
+		.addOptionItem(&Options::Option::GUI_SCALE, minecraft)
+#endif
 		.addOptionItem(&Options::Option::VIEW_BOBBING, minecraft)
 		.addOptionItem(&Options::Option::AMBIENT_OCCLUSION, minecraft)
 		.addOptionItem(&Options::Option::LIMIT_FRAMERATE, minecraft)
 #ifdef WIN32
-		.addOptionItem(&Options::Option::VSYNC, minecraft)
-#endif
+		.addOptionItem(&Options::Option::VSYNC, minecraft);
+#else
 		.addOptionItem(&Options::Option::PIXELS_PER_MILLIMETER, minecraft);
+#endif
 // 	int mojangGroup = optionPanes[0]->createOptionsGroup("Mojang");
 // 	static const int arr[] = {5,4,3,15};
 // 	std::vector<int> vec (arr, arr + sizeof(arr) / sizeof(arr[0]) );

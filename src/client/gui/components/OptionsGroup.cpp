@@ -3,6 +3,7 @@
 #include "ImageButton.h"
 #include "OptionsItem.h"
 #include "Slider.h"
+#include <stdio.h>
 #include "../../../locale/I18n.h"
 OptionsGroup::OptionsGroup( std::string labelID )  {
 	label = I18n::get(labelID);
@@ -84,5 +85,22 @@ void OptionsGroup::createProgressSlider( const Options::Option* option, Minecraf
 }
 
 void OptionsGroup::createStepSlider( const Options::Option* option, Minecraft* minecraft ) {
-
+	std::vector<int> steps;
+	std::vector<std::string> labels;
+	if (option == &Options::Option::DIFFICULTY) {
+		for (int i = 0; i < 4; ++i) { steps.push_back(i); labels.push_back(I18n::get(Options::DIFFICULTY_NAMES[i])); }
+	} else if (option == &Options::Option::RENDER_DISTANCE) {
+		// from the shortest to the farthest distance (viewDistance 3 .. 0)
+		for (int i = 3; i >= 0; --i) { steps.push_back(i); labels.push_back(I18n::get(Options::RENDER_DISTANCE_NAMES[i])); }
+	} else if (option == &Options::Option::GUI_SCALE) {
+		steps.push_back(0); labels.push_back(I18n::get("options.guiScale.auto"));
+		for (int i = 1; i <= 4; ++i) { steps.push_back(i); char b[8]; sprintf(b, "%dx", i); labels.push_back(b); }
+	} else return;
+	Slider* element = new Slider(minecraft, option, steps);
+	element->setLabels(labels);
+	element->width = 90;
+	element->height = 16;
+	OptionsItem* item = new OptionsItem(I18n::get(option->getCaptionId()), element);
+	addChild(item);
+	setupPositions();
 }

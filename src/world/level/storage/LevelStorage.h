@@ -29,6 +29,10 @@ public:
 
     virtual void closeAll() = 0;
 
+	// Data of players that joined over the network (inventory, position...), stored per player name
+	virtual bool saveGuest(const std::string& name, Player* player) { return false; }
+	virtual bool loadGuest(const std::string& name, Player* player) { return false; }
+
 	virtual void saveGame(Level* level) {}
 	virtual void loadEntities(Level* level, LevelChunk* levelChunk) {}
 

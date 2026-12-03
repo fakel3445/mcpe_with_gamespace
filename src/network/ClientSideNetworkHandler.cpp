@@ -832,6 +832,11 @@ void ClientSideNetworkHandler::handle(const RakNet::RakNetGUID& source, Containe
 	if (packet->type == ContainerType::CONTAINER) {
 		ChestTileEntity* te = new ChestTileEntity();
 		te->clientSideOnly = true;
+		if (packet->size > te->getContainerSize()) {
+			// large chest: the second half is kept in clientPartner (slots 27..53)
+			te->clientPartner = new ChestTileEntity();
+			te->clientPartner->clientSideOnly = true;
+		}
 		minecraft->player->openContainer(te);
 		if (minecraft->player->containerMenu)
 			minecraft->player->containerMenu->containerId = packet->containerId;
@@ -850,6 +855,7 @@ void ClientSideNetworkHandler::handle(const RakNet::RakNetGUID& source, Containe
 		return;
 
     if (packet->containerId == 0) {
+        minecraft->player->guestInvReady = true; // the host has given us back what we had
         for (unsigned int i = 0; i < packet->items.size(); ++i) {
             minecraft->player->inventory->setItem(Inventory::MAX_SELECTION_SIZE + i, &packet->items[i]);
         }

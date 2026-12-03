@@ -77,6 +77,8 @@ private:
 public:
 	IMoveInput* input;
 	bool autoJumpEnabled;
+	bool guestInvReady;   // online client: the inventory may be sent to the host now
+	int  guestInvTicks;
 protected:
 	Minecraft* minecraft;
 	int jumpTriggerTime;

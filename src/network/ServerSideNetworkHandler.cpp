@@ -4,6 +4,7 @@
 #include "../world/entity/player/Player.h"
 #include "../world/entity/player/Inventory.h"
 #include "../world/Container.h"
+#include "../world/level/storage/LevelStorage.h"
 #include "../world/inventory/BaseContainerMenu.h"
 #include "packet/PacketInclude.h"
 
@@ -134,6 +135,19 @@ void ServerSideNetworkHandler::displayGameMessage(const std::string& message)
 	raknetInstance->send(packet);
 }
 
+// Writes the inventory and position of all connected guests (called every few seconds and when the world closes)
+void ServerSideNetworkHandler::saveGuests()
+{
+	if (!level) return;
+	LevelStorage* st = level->getLevelStorage();
+	if (!st) return;
+	for (unsigned int i = 0; i < level->players.size(); ++i) {
+		Player* p = level->players[i];
+		if (p == minecraft->player) continue;
+		st->saveGuest(p->name, p);
+	}
+}
+
 void ServerSideNetworkHandler::onNewClient(const RakNet::RakNetGUID& clientGuid)
 {
 	LOGI("onNewClient, client guid: %s\n", clientGuid.ToString());
@@ -155,6 +169,7 @@ void ServerSideNetworkHandler::onDisconnect(const RakNet::RakNetGUID& guid)
 			message += " disconnected from the game";
 			displayGameMessage(message);
 
+			if (LevelStorage* st = level->getLevelStorage()) st->saveGuest(player->name, player);
 			//RemoveEntityPacket packet(player->entityId);
 			//raknetInstance->send(packet);
 			player->reallyRemoveIfPlayer = true;
@@ -199,6 +214,9 @@ void ServerSideNetworkHandler::handle(const RakNet::RakNetGUID& source, LoginPac
 	minecraft->gameMode->initAbilities(newPlayer->abilities);
 	newPlayer->owner = source;
 	newPlayer->name = packet->clientName.C_String();
+	// a returning guest gets his inventory and last position back
+	if (LevelStorage* st = level->getLevelStorage())
+		newPlayer->guestRestored = st->loadGuest(newPlayer->name, newPlayer);
 	_pendingPlayers.push_back(newPlayer);
 
 	// Reset the player so he doesn't spawn inside blocks
@@ -273,6 +291,16 @@ void ServerSideNetworkHandler::onReady_ClientGeneration(const RakNet::RakNetGUID
 	}
 
 	level->addEntity(newPlayer);
+	if (newPlayer->guestRestored) {
+		std::vector<ItemInstance> items;
+		Inventory* inv = newPlayer->inventory;
+		for (int i = Inventory::MAX_SELECTION_SIZE; i < inv->getContainerSize(); ++i) {
+			ItemInstance* it = inv->getItem(i);
+			items.push_back(it ? *it : ItemInstance());
+		}
+		ContainerSetContentPacket content(0, items);
+		minecraft->raknetInstance->send(source, content);
+	}
 #ifndef STANDALONE_SERVER
 	minecraft->gui.addMessage(newPlayer->name + " joined the game");
 #else
@@ -547,6 +575,14 @@ void ServerSideNetworkHandler::handle(const RakNet::RakNetGUID& source, PlayerAc
 		Player* player = (Player*) entity;
 		if(packet->action == PlayerActionPacket::RELEASE_USE_ITEM) {
 			minecraft->gameMode->releaseUsingItem(player);
+			return;
+		}
+		else if(packet->action == PlayerActionPacket::START_BLOCKING) {
+			player->blocking = Player::isSwordItem(player->inventory->getSelected());
+			return;
+		}
+		else if(packet->action == PlayerActionPacket::STOP_BLOCKING) {
+			player->blocking = false;
 			return;
 		}
 		else if(packet->action == PlayerActionPacket::STOP_SLEEPING) {

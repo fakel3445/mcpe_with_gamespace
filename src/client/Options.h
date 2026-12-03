@@ -49,6 +49,7 @@ public:
 		static const Option CROSSHAIR_MODE;   // Java-style: crosshair + WASD + mouse buttons
 		static const Option WORLDEDIT;        // enable WorldEdit commands
 		static const Option HIDE_JOYSTICK;    // hide the on-screen move buttons (touch mode)
+		static const Option AUTO_JUMP;        // jump up blocks automatically
 		static const Option VSYNC;            // vertical synchronization (PC)
 
 		static const Option PIXELS_PER_MILLIMETER;
@@ -101,6 +102,7 @@ private:
 	static const float SENSITIVITY_MAX_VALUE;
 	static const float PIXELS_PER_MILLIMETER_MIN_VALUE;
 	static const float PIXELS_PER_MILLIMETER_MAX_VALUE;
+public:
     static const char* RENDER_DISTANCE_NAMES[];
     static const char* DIFFICULTY_NAMES[];
     static const char* GUI_SCALE[];
@@ -172,6 +174,7 @@ public:
 	bool isJoyTouchArea;
 	bool hideJoystick;
 	bool vsync;
+	bool autoJump;
 	bool useTouchScreen;
 	float pixelsPerMillimeter;
     Options(Minecraft* minecraft, const std::string& workingDirectory)
@@ -225,8 +228,13 @@ public:
 	void set(const Option* item, int value) {
 		if(item == &Option::DIFFICULTY) {
 			difficulty = value;
+		} else if (item == &Option::RENDER_DISTANCE) {
+			viewDistance = value;
+		} else if (item == &Option::GUI_SCALE) {
+			guiScale = value;
 		}
 		notifyOptionUpdate(item, value);
+		save();
 	}
 
     void toggle(const Option* option, int dir) {
@@ -243,6 +251,7 @@ public:
 		if (option == &Option::DESTROY_VIBRATION) destroyVibration = !destroyVibration;
 		if (option == &Option::HIDE_JOYSTICK) hideJoystick = !hideJoystick;
 		if (option == &Option::VSYNC) vsync = !vsync;
+		if (option == &Option::AUTO_JUMP) autoJump = !autoJump;
 		if (option == &Option::WORLDEDIT) worldEditEnabled = !worldEditEnabled;
 		if (option == &Option::CROSSHAIR_MODE) useTouchScreen = !useTouchScreen;
 		if (option == &Option::ANAGLYPH) {
@@ -265,6 +274,8 @@ public:
 
 	int getIntValue(const Option* item) {
 		if(item == &Option::DIFFICULTY) return difficulty;
+		if(item == &Option::RENDER_DISTANCE) return viewDistance;
+		if(item == &Option::GUI_SCALE) return guiScale;
 		return 0;
 	}
 
@@ -305,6 +316,7 @@ public:
 			return destroyVibration;
 		if (item == &Option::HIDE_JOYSTICK)
 			return hideJoystick;
+		if (item == &Option::AUTO_JUMP) return autoJump;
 		if (item == &Option::VSYNC)
 			return vsync;
 		if (item == &Option::WORLDEDIT)

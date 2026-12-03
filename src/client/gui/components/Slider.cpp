@@ -1,5 +1,6 @@
 #include "Slider.h"
 #include "../../Minecraft.h"
+#include "../Font.h"
 #include "../../renderer/Textures.h"
 #include "../Screen.h"
 #include "../../../util/Mth.h"
@@ -58,6 +59,14 @@ void Slider::render( Minecraft* minecraft, int xm, int ym ) {
 	minecraft->textures->loadAndBindTexture("gui/touchgui.png");
 	glColor4f2(1, 1, 1, 1);
 	blit(knobCenter - kw / 2, y + 1, 0, 0, kw, h - 2, 66, 26); // knob
+	if (sliderType == SliderStep && !stepLabels.empty() && numSteps > 1) {
+		int s = (int)(percentage * (numSteps - 1) + 0.5f);
+		if (s < 0) s = 0;
+		if (s >= (int)stepLabels.size()) s = (int)stepLabels.size() - 1;
+		const std::string& t = stepLabels[s];
+		float tx = x + (width - minecraft->font->width(t)) / 2.0f;
+		minecraft->font->draw(t, tx, (float)(y + (h - 8) / 2), 0xffffffff, true);
+	}
 }
 
 void Slider::mouseClicked( Minecraft* minecraft, int x, int y, int buttonNum ) {

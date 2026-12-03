@@ -4,6 +4,8 @@
 #include "../../level/Level.h"
 #include "../../item/ItemInstance.h"
 #include "../../item/BowItem.h"
+#include "../../item/Item.h"
+#include "../../../util/Mth.h"
 #include "../../inventory/BaseContainerMenu.h"
 #include "../../../nbt/CompoundTag.h"
 
@@ -27,6 +29,8 @@ static void loadArmor(ItemInstance* armor, ListTag* listTag);
 Player::Player(Level* level, bool isCreative)
 :	super(level),
 	userType(0),
+	blocking(false),
+	guestRestored(false),
 	playerHasRespawnPosition(false),
 	hasFakeInventory(false),
 	containerMenu(NULL),
@@ -662,6 +666,13 @@ bool Player::isHurt() {
 	return health > 0 && health < getMaxHealth();
 }
 
+bool Player::isSwordItem(const ItemInstance* item) {
+	if (item == NULL || item->count <= 0) return false;
+	int id = item->id;
+	return id == Item::sword_wood->id || id == Item::sword_stone->id || id == Item::sword_iron->id
+		|| id == Item::sword_gold->id || id == Item::sword_emerald->id;
+}
+
 bool Player::hurt(Entity* source, int dmg) {
 	if (abilities.invulnerable) return false;
 
@@ -681,6 +692,13 @@ bool Player::hurt(Entity* source, int dmg) {
         else if (level->difficulty == Difficulty::EASY) dmg = dmg / 3 + 1;
         else if (level->difficulty == Difficulty::HARD) dmg = dmg * 3 / 2;
     }
+
+	if (blocking && dmg > 0 && source != NULL) {
+		// like Minecraft 1.7.10: a raised sword takes (1 + damage) / 2 of what hits from the front
+		float yr = yRot * Mth::PI / 180.0f;
+		float dx = source->x - x, dz = source->z - z;
+		if (dx * -Mth::sin(yr) + dz * Mth::cos(yr) > 0) dmg = (1 + dmg) / 2;
+	}
 
    if (dmg == 0) return false;
 

@@ -27,3 +27,6 @@ const char* OptionStrings::Multiplayer_LastServer     = "mp_last_server";
 const char* OptionStrings::Controls_FeedbackVibration  = "feedback_vibration";
 
 const char* OptionStrings::Game_DifficultyLevel = "game_difficulty";
+const char* OptionStrings::Game_GuiScale = "gfx_guiscale";
+const char* OptionStrings::Graphics_RenderDistance = "gfx_renderdistance";
+const char* OptionStrings::Game_AutoJump = "game_autojump";

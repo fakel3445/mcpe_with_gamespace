@@ -31,6 +31,7 @@ public:
 
 	virtual void onNewClient(const RakNet::RakNetGUID& clientGuid);
 	virtual void onDisconnect(const RakNet::RakNetGUID& guid);
+	void saveGuests();
 
 	void onReady_ClientGeneration(const RakNet::RakNetGUID& source);
 	void onReady_RequestedChunks(const RakNet::RakNetGUID& source);

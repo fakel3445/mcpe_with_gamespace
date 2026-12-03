@@ -1,5 +1,5 @@
 #include "StatsScreen.h"
-#include "PauseScreen.h"
+#include "OptionsScreen.h"
 #include "../../../locale/I18n.h"
 #include "../components/Button.h"
 #include "../components/ImageButton.h"
@@ -50,5 +50,5 @@ void StatsScreen::render(int xm, int ym, float a) {
 }
 
 void StatsScreen::buttonClicked(Button* button) {
-	if (button->id == bBack->id) minecraft->setScreen(new PauseScreen(false));
+	if (button->id == bBack->id) minecraft->setScreen(new OptionsScreen());
 }

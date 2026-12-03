@@ -2,6 +2,8 @@
 
 #include "../network/RakNetInstance.h"
 #include "../network/packet/ContainerOpenPacket.h"
+#include "../world/inventory/DoubleChestMenu.h"
+#include "../world/level/tile/ChestTile.h"
 #include "../network/packet/ContainerClosePacket.h"
 #include "../network/packet/ContainerSetDataPacket.h"
 #include "../network/packet/ContainerSetSlotPacket.h"
@@ -81,6 +83,16 @@ void ServerPlayer::hurtArmor(int dmg) {
 void ServerPlayer::openContainer( ChestTileEntity* container) {
 	LOGI("Client is opening a container\n");
 	nextContainerCounter();
+	ChestTileEntity* other = ChestTile::findPartnerEntity(container);
+	if (other) {
+		// large chest: both halves in a fixed order (by x, then z)
+		ChestTileEntity* a = container; ChestTileEntity* b = other;
+		if (b->x < a->x || (b->x == a->x && b->z < a->z)) { a = other; b = container; }
+		ContainerOpenPacket packet(_containerCounter, ContainerType::CONTAINER, "Large chest", a->getContainerSize() + b->getContainerSize());
+		_mc->raknetInstance->send(owner, packet);
+		setContainerMenu(new DoubleChestMenu(a, b));
+		return;
+	}
 	ContainerOpenPacket packet(_containerCounter, ContainerType::CONTAINER, container->getName(), container->getContainerSize());
 	_mc->raknetInstance->send(owner, packet);
 	setContainerMenu(new ContainerMenu(container, container->runningId));

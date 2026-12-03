@@ -259,7 +259,7 @@ void ItemInHandRenderer::render( float a )
 		glColor4f2(br, br, br, 1);
 		bool isUsing = player->getUseItemDuration() > 0;
 		bool isBow = item->id == Item::bow->id;
-		bool noSwingAnimation = isUsing && (isBow || (item->getUseAnimation() != UseAnim::none));
+		bool noSwingAnimation = (isUsing && (isBow || (item->getUseAnimation() != UseAnim::none))) || player->isBlocking();
 		const float swing = noSwingAnimation ? 0 : player->getAttackAnim(a);
 		const float sqrtSwing = Mth::sqrt(swing);
 		const float swing3 = Mth::sin(swing * swing * Mth::PI);
@@ -299,6 +299,13 @@ void ItemInHandRenderer::render( float a )
 		glRotatef2(-swing2 * 80, 1, 0, 0);
 		float ss = 0.4f;
 		glScalef2(ss, ss, ss);
+		if (player->isBlocking()) {
+			// the sword is held up in front of the player (as in Minecraft 1.7.10)
+			glTranslatef(-0.5f, 0.2f, 0.0f);
+			glRotatef(30.0f, 0, 1, 0);
+			glRotatef(-80.0f, 1, 0, 0);
+			glRotatef(60.0f, 0, 1, 0);
+		}
 		if (player->getUseItemDuration() > 0) {
 			UseAnim::UseAnimation anim = item->getUseAnimation();
 			if(anim == UseAnim::bow) {

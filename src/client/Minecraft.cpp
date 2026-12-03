@@ -17,12 +17,16 @@
 #include "../network/RakNetInstance.h"
 #include "../network/ClientSideNetworkHandler.h"
 #include "../network/ServerSideNetworkHandler.h"
+#include "../world/entity/player/Player.h"
+#include "../world/entity/player/Inventory.h"
+#include "../network/packet/SendInventoryPacket.h"
 //#include "../network/Packet.h"
 #include "../world/entity/player/Inventory.h"
 #include "../world/level/chunk/ChunkCache.h"
 #include "../world/level/tile/Tile.h"
 #include "../world/level/storage/LevelStorageSource.h"
 #include "../world/level/storage/LevelStorage.h"
+#include "../world/level/storage/LevelData.h"
 #include "player/input/KeyboardInput.h"
 #ifndef STANDALONE_SERVER
 #include "player/input/touchscreen/TouchInputHolder.h"
@@ -387,6 +391,12 @@ void Minecraft::setLevel(Level* level, const std::string& message /* ="" */, Loc
 			}
 		}
 		this->level = level;
+		if (!level->isClientSide) {
+			// each world remembers its own difficulty (also when it was changed with /difficulty)
+			LevelData* ld = level->getLevelData();
+			if (ld->getDifficulty() >= 0 && ld->getDifficulty() <= 3) options.difficulty = ld->getDifficulty();
+			else ld->setDifficulty(options.difficulty);
+		}
 		_hasSignaledGeneratingLevelFinished = false;
 #ifdef STANDALONE_SERVER
 		const bool threadedLevelCreation = false;
@@ -419,6 +429,12 @@ void Minecraft::leaveGame(bool renameLevel /*=false*/)
 	isGeneratingLevel = false;
 	bool saveLevel = level && (!level->isClientSide || renameLevel);
 
+	if (level && player && level->isClientSide && player->guestInvReady) {
+		SendInventoryPacket inv(player, false);
+		raknetInstance->send(inv);
+	} else if (level && !level->isClientSide && netCallback) {
+		((ServerSideNetworkHandler*)netCallback)->saveGuests();
+	}
 	raknetInstance->disconnect();
 	if (saveLevel) {
 		// If server or wanting to save level as client, save all unsaved chunks!
@@ -634,6 +650,20 @@ void Minecraft::update() {
 
 void Minecraft::tick(int nTick, int maxTick) {
 	Stats::tick(this);
+	if (level && player && !pause) {
+		static int guestTick = 0;
+		++guestTick;
+		if (level->isClientSide) {
+			// guest: keep the host up to date with our inventory (it is saved with the world there)
+			if (!player->guestInvReady && ++player->guestInvTicks > 100) player->guestInvReady = true;
+			if (player->guestInvReady && (guestTick % 100) == 0) {
+				SendInventoryPacket inv(player, false);
+				raknetInstance->send(inv);
+			}
+		} else if (netCallback && (guestTick % 200) == 0) {
+			((ServerSideNetworkHandler*)netCallback)->saveGuests();
+		}
+	}
 	if (missTime > 0) missTime--;
 #ifndef STANDALONE_SERVER
 	if (!screen && player) {
@@ -686,6 +716,7 @@ void Minecraft::tick(int nTick, int maxTick) {
 			levelRenderer->tick();
 #endif
 			level->difficulty = options.difficulty;
+			if (!level->isClientSide) level->getLevelData()->setDifficulty(options.difficulty);
 			if (level->isClientSide) level->difficulty = Difficulty::EASY;
 
 			TIMER_POP_PUSH("level");
@@ -1074,25 +1105,6 @@ void Minecraft::tickInput() {
 		if (!bai.isRemoveContinue())
 			handleBuildAction(&bai);
 	}
-#ifdef WIN32
-	{
-		// left button held on an entity: hit it (immediately, then repeatedly)
-		static int atkTicks = 0;
-		if (buildHandled && bai.isAttack() && bai.isRemoveContinue() && !screen) {
-			if (hitResult.type == ENTITY && hitResult.entity && !player->isUsingItem()
-				&& !(WorldEdit::isHoldingWand(this) && WorldEdit::isAvailable(this))) {
-				if (atkTicks == 0 || atkTicks >= 10) {
-					atkTicks = 0;
-					player->swing();
-					InteractPacket packet(InteractPacket::Attack, player->entityId, hitResult.entity->entityId);
-					raknetInstance->send(packet);
-					gameMode->attack(player, hitResult.entity);
-				}
-				++atkTicks;
-			} else atkTicks = 0;
-		} else atkTicks = 0;
-	}
-#endif
 
 	bool isTryingToDestroyBlock = (options.useMouseForDigging
 			?	(Mouse::isButtonDown(MouseAction::ACTION_LEFT) && mouseDiggable)
@@ -1105,7 +1117,12 @@ void Minecraft::tickInput() {
 	handleMouseClick(buildHandled && bai.isInteract()
 		|| options.useMouseForDigging && Mouse::isButtonDown(MouseAction::ACTION_RIGHT));
 #else
+#ifdef WIN32
+	// with mouse controls only the left button digs (the right button just places / uses / blocks)
+	handleMouseDown(MouseAction::ACTION_LEFT, isTryingToDestroyBlock || (options.useTouchScreen && buildHandled && bai.isInteract()));
+#else
 	handleMouseDown(MouseAction::ACTION_LEFT, isTryingToDestroyBlock || (buildHandled && bai.isInteract()));
+#endif
 #endif
 
 	lastTickTime = getTimeMs();
@@ -1126,7 +1143,7 @@ void Minecraft::handleMouseDown(int button, bool down) {
 #ifndef STANDALONE_SERVER
 #ifndef RPI
 	if(player->isUsingItem()) {
-		if(!down && !Keyboard::isKeyDown(options.keyUse.key)) {
+		if(!down && !Keyboard::isKeyDown(options.keyUse.key) && Mouse::getButtonState(MouseAction::ACTION_RIGHT) == 0) {
 			gameMode->releaseUsingItem(player);
 		}
 		return;
@@ -1409,6 +1426,10 @@ void Minecraft::setSize(int w, int h) {
 	else
 		Gui::GuiScale = 1.0f;
 
+#ifdef WIN32
+	// fixed GUI size chosen in the settings (1x .. 4x); 0 = automatic
+	if (options.guiScale >= 1 && options.guiScale <= 4) Gui::GuiScale = (float)options.guiScale;
+#endif
 	Gui::InvGuiScale = 1.0f / Gui::GuiScale;
 	int screenWidth  = (int)(width  * Gui::InvGuiScale);
 	int screenHeight = (int)(height * Gui::InvGuiScale);
@@ -1833,5 +1854,8 @@ void Minecraft::optionUpdated( const Options::Option* option, float value ) {
 }
 
 void Minecraft::optionUpdated( const Options::Option* option, int value ) {
+#ifndef STANDALONE_SERVER
+	if (option == &Options::Option::GUI_SCALE) setSize(width, height); // re-layout everything with the new size
+#endif
 
 }

@@ -1,7 +1,6 @@
 #include "PauseScreen.h"
 #include "../../../locale/I18n.h"
 #include "StartMenuScreen.h"
-#include "StatsScreen.h"
 #include "../components/ImageButton.h"
 #include "../../Minecraft.h"
 #include "../../../util/Mth.h"
@@ -15,7 +14,6 @@ PauseScreen::PauseScreen(bool wasBackPaused)
 	bQuit(0),
 	bQuitAndSaveLocally(0),
 	bServerVisibility(0),
-	bStats(0),
 //	bThirdPerson(0),
 	wasBackPaused(wasBackPaused),
 	bSound(&Options::Option::SOUND, 1, 0),
@@ -42,7 +40,6 @@ PauseScreen::~PauseScreen() {
 	delete bQuit;
 	delete bQuitAndSaveLocally;
 	delete bServerVisibility;
-	delete bStats;
 //	delete bThirdPerson;
 }
 
@@ -52,20 +49,17 @@ void PauseScreen::init() {
 		bQuit = new Touch::TButton(2, I18n::get("pause.quitToTitle"));
 		bQuitAndSaveLocally = new Touch::TButton(3, I18n::get("pause.quitAndCopy"));
 		bServerVisibility = new Touch::TButton(4, "");
-		bStats = new Touch::TButton(6, I18n::get("pause.stats"));
 //		bThirdPerson = new Touch::TButton(5, "Toggle 3:rd person view");
 	} else {
 		bContinue = new Button(1, I18n::get("pause.backToGame"));
 		bQuit = new Button(2, I18n::get("pause.quitToTitle"));
 		bQuitAndSaveLocally = new Button(3, I18n::get("pause.quitAndCopy"));
 		bServerVisibility = new Button(4, "");
-		bStats = new Button(6, I18n::get("pause.stats"));
 //		bThirdPerson = new Button(5, "Toggle 3:rd person view");
 	}
 
 	buttons.push_back(bContinue);
 	buttons.push_back(bQuit);
-	buttons.push_back(bStats);
 
 	bSound.updateImage(&minecraft->options);
 	bThirdPerson.updateImage(&minecraft->options);
@@ -108,7 +102,6 @@ void PauseScreen::setupPositions() {
 
 	bContinue->width = bQuit->width = /*bThirdPerson->w =*/ 160;
 	bQuitAndSaveLocally->width = bServerVisibility->width = 160;
-	bStats->width = 160;
 
 	bContinue->x = (width - bContinue->width) / 2;
 	bContinue->y = yBase + 32 * 1;
@@ -122,9 +115,6 @@ void PauseScreen::setupPositions() {
     
 	bQuitAndSaveLocally->x = bServerVisibility->x = (width - bQuitAndSaveLocally->width) / 2;
 	bQuitAndSaveLocally->y = bServerVisibility->y = yBase + 32 * 3;
-
-	bStats->x = (width - bStats->width) / 2;
-	bStats->y = yBase + 32 * 4;
 
 	bSound.y = bThirdPerson.y = 8;
 	bSound.x = 4;
@@ -161,10 +151,6 @@ void PauseScreen::buttonClicked(Button* button) {
 	if (button->id == bContinue->id) {
 		minecraft->setScreen(NULL);
 		//minecraft->grabMouse();
-	}
-	if (button->id == bStats->id) {
-		minecraft->setScreen(new StatsScreen());
-		return;
 	}
     if (button->id == bQuit->id) {
 		minecraft->leaveGame();

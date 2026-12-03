@@ -13,6 +13,8 @@ public:
 	static const int DROP_ITEM = 4;
 	static const int RELEASE_USE_ITEM = 5;
 	static const int STOP_SLEEPING = 6;
+	static const int START_BLOCKING = 7;  // raised sword (guest -> host)
+	static const int STOP_BLOCKING = 8;
 
 	PlayerActionPacket()
 	:	x(0),

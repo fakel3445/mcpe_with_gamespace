@@ -30,6 +30,7 @@ extern volatile int g_middleClick;
 #include "AppPlatform_win32.h"
 #include "client/gamespace/Gamespace.h"
 #include "client/Stats.h"
+#include "client/Achievements.h"
 
 static App* g_app = 0;
 static volatile bool g_running = true;
@@ -750,6 +751,7 @@ int main(void) {
 	g_app->init(appContext);
 	Gamespace::get().init((Minecraft*)g_app);
 	Stats::init((Minecraft*)g_app);
+	Achievements::init((Minecraft*)g_app);
 	Gamespace::get().onGameStart((Minecraft*)g_app); // auto-sync at startup (if enabled)
 	g_app->setSize(appContext.platform->getScreenWidth(), appContext.platform->getScreenHeight());
 

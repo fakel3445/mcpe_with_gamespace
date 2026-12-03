@@ -30,6 +30,9 @@ public:
     static const char* Controls_FeedbackVibration;
 
 	static const char* Game_DifficultyLevel;
+	static const char* Game_GuiScale;
+	static const char* Graphics_RenderDistance;
+	static const char* Game_AutoJump;
 };
 
 #endif /*NET_MINECRAFT_CLIENT__OptionsStrings_H__*/

@@ -1,6 +1,7 @@
 #include "../Stats.h"
 #include "LocalPlayer.h"
 #include "../Minecraft.h"
+#include "../../platform/input/Mouse.h"
 #include "../../ErrorCodes.h"
 #include "../../world/entity/EntityEvent.h"
 #include "../../world/entity/player/Player.h"
@@ -51,6 +52,8 @@ LocalPlayer::LocalPlayer(Minecraft* minecraft, Level* level, User* user, int dim
 	sentInventoryItemId(-1),
 	sentInventoryItemData(-1),
 	autoJumpEnabled(true),
+	guestInvReady(false),
+	guestInvTicks(0),
 	armorTypeHash(0)
 {
 	this->dimension = dimension;
@@ -167,6 +170,18 @@ void LocalPlayer::tick() {
 
 /*public*/
 void LocalPlayer::aiStep() {
+#ifdef WIN32
+	// raised sword: right mouse button held with a sword in hand (not while eating / drawing a bow)
+	bool wasBlocking = blocking;
+	blocking = (minecraft->screen == NULL && !minecraft->options.useTouchScreen && !isUsingItem()
+		&& Player::isSwordItem(inventory->getSelected())
+		&& Mouse::getButtonState(MouseAction::ACTION_RIGHT) != 0);
+	if (blocking != wasBlocking && level->isClientSide) {
+		// the host calculates the damage, so it has to know about the raised sword
+		PlayerActionPacket packet(blocking ? PlayerActionPacket::START_BLOCKING : PlayerActionPacket::STOP_BLOCKING, 0, 0, 0, 0, entityId);
+		minecraft->raknetInstance->send(packet);
+	}
+#endif
 	jumpTriggerTime--;
 	ascendTriggerTime--;
 	descendTriggerTime--;
@@ -250,7 +265,7 @@ void LocalPlayer::move(float xa, float ya, float za) {
 
 		float newX = x, newZ = z;
 
-		if (autoJumpTime <= 0 && autoJumpEnabled)
+		if (autoJumpTime <= 0 && autoJumpEnabled && minecraft->options.autoJump)
 		{
 			// auto-jump when crossing the middle of a tile, and the tile in the front is blocked
 			bool jump = false;

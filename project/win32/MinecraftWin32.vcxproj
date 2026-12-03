@@ -68,6 +68,7 @@
     <ClCompile Include="..\..\src\client\gui\screens\OptionsScreen.cpp" />
     <ClCompile Include="..\..\src\client\gui\screens\PauseScreen.cpp" />
     <ClCompile Include="..\..\src\client\gui\screens\StatsScreen.cpp" />
+    <ClCompile Include="..\..\src\client\gui\screens\AchievementsScreen.cpp" />
     <ClCompile Include="..\..\src\client\gui\screens\ProgressScreen.cpp" />
     <ClCompile Include="..\..\src\client\gui\screens\RenameMPLevelScreen.cpp" />
     <ClCompile Include="..\..\src\client\gui\screens\ScreenChooser.cpp" />
@@ -82,6 +83,7 @@
     <ClCompile Include="..\..\src\client\IConfigListener.cpp" />
     <ClCompile Include="..\..\src\client\Minecraft.cpp" />
     <ClCompile Include="..\..\src\client\Stats.cpp" />
+    <ClCompile Include="..\..\src\client\Achievements.cpp" />
     <ClCompile Include="..\..\src\client\model\ChickenModel.cpp" />
     <ClCompile Include="..\..\src\client\model\CowModel.cpp" />
     <ClCompile Include="..\..\src\client\model\geom\Cube.cpp" />
@@ -432,6 +434,8 @@
     <ClInclude Include="..\..\src\client\gui\screens\PauseScreen.h" />
     <ClInclude Include="..\..\src\client\gui\screens\StatsScreen.h" />
     <ClInclude Include="..\..\src\client\Stats.h" />
+    <ClInclude Include="..\..\src\client\Achievements.h" />
+    <ClInclude Include="..\..\src\client\gui\screens\AchievementsScreen.h" />
     <ClInclude Include="..\..\src\client\gui\screens\PrerenderTilesScreen.h" />
     <ClInclude Include="..\..\src\client\gui\screens\ProgressScreen.h" />
     <ClInclude Include="..\..\src\client\gui\screens\RenameMPLevelScreen.h" />
@@ -1131,6 +1135,7 @@
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <PreprocessorDefinitions>MCPE_DESKTOP_GL;WIN32;NDEBUG;_CONSOLE;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
     </ClCompile>
     <Link>

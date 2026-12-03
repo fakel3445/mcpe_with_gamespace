@@ -17,6 +17,7 @@ LevelData::LevelData()
 {
 	//LOGI("ctor 1: %p\n", this);
 	spawnMobs = (gameType == GameType::Survival);
+	difficulty = -1;
 }
 
 LevelData::LevelData( const LevelSettings& settings, const std::string& levelName, int generatorVersion /*= -1*/ )
@@ -39,6 +40,7 @@ LevelData::LevelData( const LevelSettings& settings, const std::string& levelNam
 
 	this->generatorVersion = generatorVersion;
 	spawnMobs = (gameType == GameType::Survival);
+	difficulty = -1;
 }
 
 LevelData::LevelData( CompoundTag* tag )
@@ -66,6 +68,7 @@ LevelData::LevelData( const LevelData& rhs )
 	playerData(rhs.playerData)
 {
 	//LOGI("c-ctor: %p (%p)\n", this, &rhs);
+	difficulty = rhs.difficulty;
 	setPlayerTag(rhs.loadedPlayerTag);
 	//PlayerData playerData;
 }
@@ -88,6 +91,7 @@ LevelData& LevelData::operator=( const LevelData& rhs )
 		playerDataVersion	= rhs.playerDataVersion;
 		generatorVersion	= rhs.generatorVersion;
 		storageVersion		= rhs.storageVersion;
+		difficulty			= rhs.difficulty;
 		setPlayerTag(rhs.loadedPlayerTag);
 	}
 
@@ -161,6 +165,7 @@ void LevelData::setTagData( CompoundTag* tag, CompoundTag* playerTag )
 	if (!tag) return;
 	tag->putLong("RandomSeed", seed);
 	tag->putInt("GameType", gameType);
+	tag->putInt("Difficulty", difficulty);
 	tag->putInt("SpawnX", xSpawn);
 	tag->putInt("SpawnY", ySpawn);
 	tag->putInt("SpawnZ", zSpawn);
@@ -181,6 +186,7 @@ void LevelData::getTagData( const CompoundTag* tag )
 	if (!tag) return;
 	seed = (long)tag->getLong("RandomSeed");
 	gameType = tag->getInt("GameType");
+	difficulty = tag->contains("Difficulty") ? tag->getInt("Difficulty") : -1;
 	xSpawn = tag->getInt("SpawnX");
 	ySpawn = tag->getInt("SpawnY");
 	zSpawn = tag->getInt("SpawnZ");

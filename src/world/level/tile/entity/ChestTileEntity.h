@@ -49,6 +49,8 @@ public:
     /*@Override*/
     void setRemoved();
 
+	// client side only: the other half of a large chest opened over the network
+	ChestTileEntity* clientPartner;
 	bool hasCheckedNeighbors;
 	ChestTileEntity* n;
 	ChestTileEntity* e;

@@ -229,6 +229,7 @@ void ChatCommands::execute(Minecraft* mc, const std::string& line)
 		else if (d == "hard" || d == "3") v = 3;
 		if (v < 0) { say(mc, I18n::get("chat.badArgument")); return; }
 		mc->options.difficulty = v;
+		mc->options.save();
 		say(mc, I18n::get("chat.difficulty"));
 	}
 	else {

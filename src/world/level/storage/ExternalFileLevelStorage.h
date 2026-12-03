@@ -65,6 +65,8 @@ public:
 	void loadEntities(Level* level, LevelChunk* levelChunk);
 	void saveEntities(Level* level, LevelChunk* levelChunk);
 	void saveGame(Level* level);
+	bool saveGuest(const std::string& name, Player* player);
+	bool loadGuest(const std::string& name, Player* player);
     void saveAll(Level* level, std::vector<LevelChunk*>& levelChunks);
 
 	virtual void tick();

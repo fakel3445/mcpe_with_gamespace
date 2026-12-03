@@ -1,4 +1,6 @@
 #include "ChestScreen.h"
+#include "../../Achievements.h"
+#include "../../../world/inventory/DoubleChestMenu.h"
 #include "touch/TouchStartMenuScreen.h"
 #include "../Screen.h"
 #include "../components/NinePatch.h"
@@ -112,7 +114,7 @@ typedef struct FlyingItem {
 static std::vector<FlyingItem> flyingItems;
 
 ChestScreen::ChestScreen(Player* player, ChestTileEntity* chest)
-:	super(new ContainerMenu(chest, chest->runningId)), //@huge @attn
+:	super(chest->clientPartner? (BaseContainerMenu*)new DoubleChestMenu(chest, chest->clientPartner) : (BaseContainerMenu*)new ContainerMenu(chest, chest->runningId)), //@huge @attn
 	inventoryPane(NULL),
 	chestPane(NULL),
 	btnClose(4, ""),
@@ -130,7 +132,8 @@ ChestScreen::ChestScreen(Player* player, ChestTileEntity* chest)
 	//guiSlotItem(NULL),
 	//guiSlotItemSelected(NULL)
 {
-	if (!chest->clientSideOnly) chest2 = ChestTile::findPartnerEntity(chest);
+	chest2 = chest->clientSideOnly ? chest->clientPartner : ChestTile::findPartnerEntity(chest);
+	Achievements::unlock(chest2 ? "bigchest" : "chest");
 }
 
 // ---- the two halves of a large chest behave like one container of 54 slots ----
@@ -175,8 +178,10 @@ ChestScreen::~ChestScreen() {
 
 	delete menu;
 
-	if (chest->clientSideOnly)
+	if (chest->clientSideOnly) {
+		delete chest2;
 		delete chest;
+	}
 }
 
 void ChestScreen::init() {
@@ -401,7 +406,7 @@ bool ChestScreen::handleAddItem(FillingContainer* from, FillingContainer* to, in
 		}
 
 		// Send to server, needs a bit special handling
-		if (fromChest && !chest2) {
+		if (fromChest) {
 			ItemInstance ins(item->count <= 0? ItemInstance() : *item);
 			ContainerSetSlotPacket p(menu->containerId, slotIndex, ins);
 			minecraft->raknetInstance->send(p);

@@ -5,6 +5,8 @@
 #include "../../Minecraft.h"
 #include "../../gamespace/Gamespace.h"
 #include "../screens/GamespaceSelectScreen.h"
+#include "../screens/StatsScreen.h"
+#include "../screens/AchievementsScreen.h"
 #include "../../../locale/I18n.h"
 #include "../../../platform/time.h"
 #include "../../../platform/input/Mouse.h"
@@ -73,6 +75,7 @@ std::string capAuto()    { return I18n::get(Gamespace::get().autoSync() ? "optio
 std::string capSync()    { return I18n::get("gs.sync"); }
 std::string capShots()   { return I18n::get(Gamespace::get().includeShots() ? "options.on" : "options.off"); }
 std::string capPick()    { return I18n::get("gs.pick.btn"); }
+std::string capOpen()    { return I18n::get("gs.pick.btn"); }
 
 // --- actions ---
 void actSignIn(Minecraft* mc) {
@@ -90,6 +93,8 @@ void actNick(Minecraft* mc) {
 void actAuto(Minecraft* mc) { Gamespace::get().setAutoSync(!Gamespace::get().autoSync()); }
 void actSync(Minecraft* mc) { Gamespace::get().syncNow(mc); }
 void actShots(Minecraft* mc) { Gamespace::get().setIncludeShots(!Gamespace::get().includeShots()); }
+void actStats(Minecraft* mc) { mc->setScreen(new StatsScreen()); }
+void actAch(Minecraft* mc) { mc->setScreen(new AchievementsScreen()); }
 void actPick(Minecraft* mc) { mc->setScreen(new GamespaceSelectScreen()); }
 
 OptionsItem* addRow(OptionsGroup& group, const std::string& label, GuiElement* element) {
@@ -122,6 +127,8 @@ GamespacePane::GamespacePane(Minecraft* minecraft)
 	rowShots = addRow(group, I18n::get("gs.shots"), new GsButton(90, 16, capShots, actShots));
 	rowSync = addRow(group, I18n::get("gs.worlds"), new GsButton(90, 16, capSync, actSync));
 	rowPick = addRow(group, I18n::get("gs.pick"), new GsButton(90, 16, capPick, actPick));
+	addRow(group, I18n::get("stats.title"), new GsButton(90, 16, capOpen, actStats));
+	addRow(group, I18n::get("ach.title"), new GsButton(90, 16, capOpen, actAch));
 
 	lastSignedIn = Gamespace::get().loggedIn();
 	applyVisibility(lastSignedIn);

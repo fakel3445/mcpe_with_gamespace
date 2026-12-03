@@ -1,5 +1,6 @@
 #include "Stats.h"
 #include "Minecraft.h"
+#include "Achievements.h"
 #include "gamespace/Gamespace.h"
 #include "../locale/I18n.h"
 #include "player/LocalPlayer.h"
@@ -59,6 +60,7 @@ void Stats::tick(Minecraft* mc) {
 	if (g_lastLevel != (void*)mc->level) { g_lastLevel = (void*)mc->level; g_hasLast = false; }
 	if (mc->pause) return;
 	++playTicks;
+	if (playTicks % 20 == 0) Achievements::check();
 	g_dirty = true;
 	float x = mc->player->x, z = mc->player->z;
 	if (g_hasLast) {

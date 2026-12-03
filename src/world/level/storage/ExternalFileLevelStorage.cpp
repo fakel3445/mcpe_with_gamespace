@@ -142,6 +142,74 @@ void ExternalFileLevelStorage::saveLevelData( const std::string& levelPath, Leve
     remove(tmpFile.c_str());
 }
 
+static std::string guestFile(const std::string& levelPath, const std::string& name) {
+	std::string safe;
+	for (unsigned int i = 0; i < name.size(); ++i) {
+		unsigned char c = (unsigned char)name[i];
+		if ((c >= '0' && c <= '9') || (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || c == '_' || c == '-') safe += (char)c;
+		else { char b[8]; sprintf(b, "%%%02X", c); safe += b; }
+	}
+	if (safe.empty()) safe = "player";
+	return levelPath + "/guests/" + safe + ".dat";
+}
+
+bool ExternalFileLevelStorage::saveGuest(const std::string& name, Player* player)
+{
+	if (!player) return false;
+	createFolderIfNotExists((levelPath + "/guests").c_str());
+	std::string fileName = guestFile(levelPath, name);
+	std::string tmp = fileName + ".tmp";
+
+	RakNet::BitStream data;
+	{
+		RakDataOutput buf(data);
+		CompoundTag* tag = new CompoundTag();
+		player->saveWithoutId(tag);
+		NbtIo::write(tag, &buf);
+		tag->deleteChildren();
+		delete tag;
+	}
+	FILE* f = fopen(tmp.c_str(), "wb");
+	if (!f) return false;
+	int version = 2;
+	int size = data.GetNumberOfBytesUsed();
+	fwrite(&version, sizeof(version), 1, f);
+	fwrite(&size, sizeof(size), 1, f);
+	fwrite(data.GetData(), 1, size, f);
+	fclose(f);
+	remove(fileName.c_str());
+	return rename(tmp.c_str(), fileName.c_str()) == 0;
+}
+
+bool ExternalFileLevelStorage::loadGuest(const std::string& name, Player* player)
+{
+	if (!player) return false;
+	FILE* f = fopen(guestFile(levelPath, name).c_str(), "rb");
+	if (!f) return false;
+	bool ok = false;
+	unsigned char* data = NULL;
+	do {
+		int version = 0, size = 0;
+		if (fread(&version, sizeof(version), 1, f) != 1) break;
+		if (fread(&size, sizeof(size), 1, f) != 1) break;
+		if (size <= 0 || size > getRemainingFileSize(f)) break;
+		data = new unsigned char[size];
+		if ((int)fread(data, 1, size, f) != size) break;
+		RakNet::BitStream bitStream(data, size, false);
+		RakDataInput stream(bitStream);
+		CompoundTag* tag = NbtIo::read(&stream);
+		if (tag) {
+			player->load(tag);
+			tag->deleteChildren();
+			delete tag;
+			ok = true;
+		}
+	} while (false);
+	fclose(f);
+	delete [] data;
+	return ok;
+}
+
 LevelData* ExternalFileLevelStorage::prepareLevel(Level* _level)
 {
 	level = _level;

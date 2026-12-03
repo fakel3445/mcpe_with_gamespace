@@ -129,6 +129,12 @@ public:
 
 	int getItemInHandIcon(ItemInstance* item, int layer);
 	bool isSleeping();
+
+	// Sword blocking (right mouse button with a sword in hand): halves the damage that comes from the front
+	bool blocking;
+	bool guestRestored;  // (host side) data of a returning network player was loaded from the world
+	bool isBlocking() { return blocking; }
+	static bool isSwordItem(const ItemInstance* item);
 	virtual int startSleepInBed(int x, int y, int z);
 	virtual void stopSleepInBed(bool forcefulWakeUp, bool updateLevelList, bool saveRespawnPoint);
 	virtual int getSleepTimer();

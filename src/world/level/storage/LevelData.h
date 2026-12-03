@@ -68,6 +68,8 @@ public:
 	int			getStorageVersion() const;
 	void		setStorageVersion(int version);
 	int			getGameType() const;
+	int			getDifficulty() const { return difficulty; }
+	void		setDifficulty(int d) { difficulty = d; }
 	void		setGameType(int type);
 	bool		getSpawnMobs() const;
 	void		setSpawnMobs(bool doSpawn);
@@ -87,6 +89,7 @@ private:
 	CompoundTag* loadedPlayerTag;
 	int dimension;
 	int gameType;
+	int difficulty;   // -1 = not stored yet (taken from the options)
 	int storageVersion;
 	bool spawnMobs;
 	//@note: This version is never written or loaded to disk. The only purpose

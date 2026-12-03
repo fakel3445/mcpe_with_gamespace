@@ -2,6 +2,7 @@
 #include "GsAes.h"
 #include "../Minecraft.h"
 #include "../Stats.h"
+#include "../Achievements.h"
 #include "../../locale/I18n.h"
 #include <string>
 #include <vector>
@@ -702,7 +703,7 @@ void runSync(const Task& t, bool doUp, bool doDown, bool force) {
 	}
 	{
 		// statistics: absolute totals, the server keeps the maximum per field (old servers just refuse)
-		std::string body = Stats::toQuery() + "&playing=0";
+		std::string body = Stats::toQuery() + "&playing=0&ach=" + Achievements::ids();
 		apiCall("statput", "", &body, "application/x-www-form-urlencoded");
 	}
 	std::vector<LocalWorld> local;

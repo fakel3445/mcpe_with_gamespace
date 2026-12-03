@@ -27,6 +27,7 @@ void Options::initDefaultValues() {
 	isJoyTouchArea = false;
 	hideJoystick = false;
 	vsync = true;
+	autoJump = true;
 	language = "en_US";
 	showDebugInfo = false;
 	worldEditEnabled = true;
@@ -169,6 +170,7 @@ const Options::Option
 	Options::Option::CROSSHAIR_MODE      (20, "options.crosshairmode", false, true),
 	Options::Option::HIDE_JOYSTICK       (21, "options.hidejoystick", false, true),
 	Options::Option::VSYNC               (23, "options.vsync", false, true),
+	Options::Option::AUTO_JUMP           (24, "options.autojump", false, true),
 	Options::Option::WORLDEDIT           (22, "options.worldedit", false, true),
 	Options::Option::PIXELS_PER_MILLIMETER(19, "options.pixelspermilimeter", true, false);
 
@@ -217,6 +219,7 @@ int g_vsync = 1; // read by mcpeSwapBuffers() in main_win32.h
 void Options::update()
 {
 	viewDistance = 2;
+	guiScale = 0;
 	StringVector optionStrings = optionsFile.getOptionStrings();
 	for (unsigned int i = 0; i < optionStrings.size(); i += 2) {
 		const std::string& key = optionStrings[i];
@@ -304,10 +307,18 @@ void Options::update()
 		// Game
 		if (key == OptionStrings::Game_DifficultyLevel) {
 			readInt(value, difficulty);
-			// Only support peaceful and normal right now
-			if (difficulty != Difficulty::PEACEFUL && difficulty != Difficulty::NORMAL)
+			if (difficulty < Difficulty::PEACEFUL || difficulty > Difficulty::HARD)
 				difficulty = Difficulty::NORMAL;
 		}
+		if (key == OptionStrings::Graphics_RenderDistance) {
+			int v;
+			if (readInt(value, v) && v >= 0 && v <= 3) viewDistance = v;
+		}
+		if (key == OptionStrings::Game_GuiScale) {
+			int v;
+			if (readInt(value, v) && v >= 0 && v <= 4) guiScale = v;
+		}
+		if (key == OptionStrings::Game_AutoJump) readBool(value, autoJump);
 	}
     
 #ifdef __APPLE__
@@ -379,6 +390,9 @@ void Options::save()
 	addOptionToSaveOutput(stringVec, OptionStrings::Game_PixelsPerMillimeter, pixelsPerMillimeter);
 	addOptionToSaveOutput(stringVec, OptionStrings::Multiplayer_ServerVisible, serverVisible);
 	addOptionToSaveOutput(stringVec, OptionStrings::Game_DifficultyLevel, difficulty);
+	addOptionToSaveOutput(stringVec, OptionStrings::Graphics_RenderDistance, viewDistance);
+	addOptionToSaveOutput(stringVec, OptionStrings::Game_GuiScale, guiScale);
+	addOptionToSaveOutput(stringVec, OptionStrings::Game_AutoJump, autoJump);
 
 	// Input
 	addOptionToSaveOutput(stringVec, OptionStrings::Controls_InvertMouse, invertYMouse);

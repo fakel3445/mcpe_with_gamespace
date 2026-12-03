@@ -10,6 +10,7 @@ ChestTileEntity::ChestTileEntity()
 	tickInterval(0),
 	openCount(0),
 	openness(0), oOpenness(0),
+	clientPartner(NULL),
 	hasCheckedNeighbors(false),
 	n(NULL), s(NULL), w(NULL), e(NULL)
 {
