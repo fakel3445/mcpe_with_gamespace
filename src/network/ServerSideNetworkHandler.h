@@ -65,6 +65,7 @@ public:
 	Player* popPendingPlayer(const RakNet::RakNetGUID& source);
 private:
 
+	virtual void handle(const RakNet::RakNetGUID& source, MessagePacket* packet);
 	void redistributePacket(Packet* packet, const RakNet::RakNetGUID& fromPlayer);
 	void displayGameMessage(const std::string& message);
 

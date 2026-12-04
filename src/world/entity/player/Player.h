@@ -132,6 +132,7 @@ public:
 
 	// Sword blocking (right mouse button with a sword in hand): halves the damage that comes from the front
 	bool blocking;
+	float fallPeakY, lastTickY; // host: highest point of the current fall (for the plunge attack)
 	bool guestRestored;  // (host side) data of a returning network player was loaded from the world
 	bool isBlocking() { return blocking; }
 	bool isBlockingPose(); // synced flag, for rendering other players

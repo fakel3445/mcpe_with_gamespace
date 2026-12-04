@@ -1218,3 +1218,7 @@ ach.reactor_on.name=The End?
 ach.reactor_on.desc=Light the Nether Reactor
 ach.reactor_off.name=Nether Keeper
 ach.reactor_off.desc=Wait until the reactor burns out
+ach.goodbye.name=Goodbye
+ach.goodbye.desc=Kill a mob with a sword hit after falling more than 4 blocks
+ach.not_friends.name=Not Friends Anymore
+ach.not_friends.desc=Kill a player with a sword hit after falling more than 4 blocks

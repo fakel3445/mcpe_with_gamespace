@@ -358,6 +358,8 @@
     <ClCompile Include="..\..\src\world\level\tile\MelonTile.cpp" />
     <ClCompile Include="..\..\src\world\level\tile\Mushroom.cpp" />
     <ClCompile Include="..\..\src\world\level\tile\NetherReactor.cpp" />
+    <ClCompile Include="..\..\src\world\level\tile\MobSpawnerTile.cpp" />
+    <ClCompile Include="..\..\src\world\level\tile\entity\MobSpawnerTileEntity.cpp" />
     <ClCompile Include="..\..\src\world\level\tile\NetherReactorPattern.cpp" />
     <ClCompile Include="..\..\src\world\level\tile\StairTile.cpp" />
     <ClCompile Include="..\..\src\world\level\tile\StemTile.cpp" />
@@ -1011,6 +1013,9 @@
     <ClInclude Include="..\..\src\world\level\tile\MultiTextureTile.h" />
     <ClInclude Include="..\..\src\world\level\tile\Mushroom.h" />
     <ClInclude Include="..\..\src\world\level\tile\NetherReactor.h" />
+    <ClInclude Include="..\..\src\world\level\tile\MobSpawnerTile.h" />
+    <ClInclude Include="..\..\src\world\level\tile\entity\MobSpawnerTileEntity.h" />
+    <ClInclude Include="..\..\src\world\item\BucketItem.h" />
     <ClInclude Include="..\..\src\world\level\tile\NetherReactorPattern.h" />
     <ClInclude Include="..\..\src\world\level\tile\ObsidianTile.h" />
     <ClInclude Include="..\..\src\world\level\tile\OreTile.h" />

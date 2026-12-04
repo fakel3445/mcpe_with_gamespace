@@ -41,6 +41,16 @@ ServerSideNetworkHandler::~ServerSideNetworkHandler()
 		delete _pendingPlayers[i];
 }
 
+// tell one guest what the block really looks like on the host (used when the host
+// refused or changed something, so a guest never keeps a block the host doesn't have)
+static void resyncBlock(RakNet::RakPeerInterface* peer, const RakNet::RakNetGUID& to, Level* level, int x, int y, int z) {
+	if (y < 0 || y >= 128 || x < 0 || z < 0) return;
+	UpdateBlockPacket packet(x, y, z, level->getTile(x, y, z), level->getData(x, y, z));
+	RakNet::BitStream bitStream;
+	packet.write(&bitStream);
+	peer->Send(&bitStream, HIGH_PRIORITY, RELIABLE_ORDERED, 0, to, false);
+}
+
 void ServerSideNetworkHandler::tileChanged(int x, int y, int z)
 {
 	//LOGI("tileChanged(%d, %d, %d)\n", x, y, z);
@@ -122,6 +132,16 @@ void ServerSideNetworkHandler::redistributePacket(Packet* packet, const RakNet::
 	RakNet::BitStream bitStream;
 	packet->write(&bitStream);
 	rakPeer->Send(&bitStream, packet->priority, packet->reliability, 0, fromPlayer, true);
+}
+
+void ServerSideNetworkHandler::handle(const RakNet::RakNetGUID& source, MessagePacket* packet)
+{
+#ifndef STANDALONE_SERVER
+	minecraft->gui.addMessage(packet->message.C_String());
+#else
+	LOGI("%s\n", packet->message.C_String());
+#endif
+	redistributePacket(packet, source); // to the other guests
 }
 
 void ServerSideNetworkHandler::displayGameMessage(const std::string& message)
@@ -386,6 +406,10 @@ void ServerSideNetworkHandler::handle(const RakNet::RakNetGUID& source, RemoveBl
 	player->swing();
 
 	int x = packet->x, y = packet->y, z = packet->z;
+	struct Resync2 {
+		RakNet::RakPeerInterface* peer; const RakNet::RakNetGUID& to; Level* level; int x, y, z;
+		~Resync2() { resyncBlock(peer, to, level, x, y, z); }
+	} resync2 = { rakPeer, source, level, x, y, z };
 
 	// code copied from GameMode.cpp
 	int oldId = level->getTile(x, y, z);
@@ -537,6 +561,15 @@ void ServerSideNetworkHandler::handle(const RakNet::RakNetGUID& source, AnimateP
 void ServerSideNetworkHandler::handle(const RakNet::RakNetGUID& source, UseItemPacket* packet)
 {
 	if (!level) return;
+	struct Resync {
+		RakNet::RakPeerInterface* peer; const RakNet::RakNetGUID& to; Level* level; UseItemPacket* p;
+		~Resync() {
+			if (p->face == 255) return;
+			static const int dx[6] = {0, 0, 0, 0, -1, 1}, dy[6] = {-1, 1, 0, 0, 0, 0}, dz[6] = {0, 0, -1, 1, 0, 0};
+			resyncBlock(peer, to, level, p->x, p->y, p->z);
+			if (p->face < 6) resyncBlock(peer, to, level, p->x + dx[p->face], p->y + dy[p->face], p->z + dz[p->face]);
+		}
+	} resync = { rakPeer, source, level, packet };
 
 	LOGI("UseItemPacket\n");
 	Entity* entity = level->getEntity(packet->entityId);

@@ -37,6 +37,7 @@
 #include "OreTile.h"
 #include "MetalTile.h"
 #include "NetherReactor.h"
+#include "MobSpawnerTile.h"
 #include "QuartzBlockTile.h"
 #include "RedStoneOreTile.h"
 #include "ReedTile.h"

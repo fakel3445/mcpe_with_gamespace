@@ -1,5 +1,7 @@
 #include "Cow.h"
 #include "../player/Player.h"
+#include "../player/Inventory.h"
+#include "../../item/ItemInstance.h"
 #include "../../level/Level.h"
 #include "../../item/Item.h"
 
@@ -29,11 +31,11 @@ void Cow::readAdditionalSaveData( CompoundTag* tag ) {
 }
 
 bool Cow::interact( Player* player ) {
-	//ItemInstance item = player->inventory.getSelected();
-	//if (item != NULL && item.id == Item::bucket_empty->id) {
-	//    player->inventory.setItem(player->inventory.selected, /*new*/ ItemInstance(Item::milk));
-	//    return true;
-	//}
+	ItemInstance* item = player->inventory->getSelected();
+	if (item != NULL && item->id == Item::bucket_empty->id) {
+		item->id = Item::milk->id;
+		return true;
+	}
 	return super::interact(player);
 }
 

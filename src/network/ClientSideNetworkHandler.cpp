@@ -454,6 +454,10 @@ void ClientSideNetworkHandler::handle(const RakNet::RakNetGUID& source, EntityEv
 	if (!level) return;
 
 	Entity* e = level->getEntity(packet->entityId);
+	if (packet->eventId >= Achievements::EVENT_ACH_BASE && packet->eventId < Achievements::EVENT_ACH_BASE + Achievements::COUNT) {
+		if (e && e == (Entity*)minecraft->player) Achievements::unlockEvent(packet->eventId);
+		return;
+	}
 	if (packet->eventId == Achievements::EVENT_DIAMOND_GIFT) {
 		if (e && e == (Entity*)minecraft->player) Achievements::unlock("gift");
 		return;

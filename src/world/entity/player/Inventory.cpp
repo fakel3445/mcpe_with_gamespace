@@ -229,6 +229,11 @@ void Inventory::setupDefault() {
 		addItem(new ItemInstance(Tile::thinGlass));
 
 		addItem(new ItemInstance(Item::door_wood));
+		addItem(new ItemInstance(Item::bucket_empty));
+		addItem(new ItemInstance(Item::bucket_water));
+		addItem(new ItemInstance(Item::bucket_lava));
+		addItem(new ItemInstance(Item::milk));
+		addItem(new ItemInstance(Tile::mobSpawner));
 		addItem(new ItemInstance(Tile::trapdoor));
 		addItem(new ItemInstance(Tile::fence));
 		addItem(new ItemInstance(Tile::fenceGate));

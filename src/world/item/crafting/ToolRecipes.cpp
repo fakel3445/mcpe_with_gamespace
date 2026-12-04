@@ -51,6 +51,19 @@ void ToolRecipes::addRecipes( Recipes* r )
 		}
 	}
 
+	r->addShapedRecipe( ItemInstance(Item::bucket_empty), //
+	        "# #", //
+	        " # ", //
+
+	        definition('#', Item::ironIngot));
+
+	r->addShapedRecipe( ItemInstance(Tile::mobSpawner), //
+	        "###", //
+	        "#X#", //
+	        "###", //
+
+	        definition('#', Item::ironIngot, 'X', Item::bone));
+
 	r->addShapedRecipe( ItemInstance(Item::shears), //
 	        " #", //
 	        "# ", //

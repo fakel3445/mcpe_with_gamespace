@@ -1218,3 +1218,7 @@ ach.reactor_on.name=Конец?
 ach.reactor_on.desc=Зажгите адский реактор
 ach.reactor_off.name=Хранитель незера
 ach.reactor_off.desc=Дождитесь, пока реактор потухнет
+ach.goodbye.name=Прощайте
+ach.goodbye.desc=Убейте моба ударом меча после падения с высоты более 4 блоков
+ach.not_friends.name=Больше не друзья
+ach.not_friends.desc=Убейте игрока ударом меча после падения с высоты более 4 блоков

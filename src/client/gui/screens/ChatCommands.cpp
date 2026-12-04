@@ -9,6 +9,8 @@
 #include "../../../world/entity/player/Inventory.h"
 #include "../../../world/item/Item.h"
 #include "../../../world/item/ItemInstance.h"
+#include "../../../network/RakNetInstance.h"
+#include "../../../network/packet/MessagePacket.h"
 #include <vector>
 #include <cstdlib>
 #include <cstdio>
@@ -86,13 +88,21 @@ static int findItemId(const std::string& arg) {
 }
 
 static void say(Minecraft* mc, const std::string& s) { mc->gui.addMessage(s); }
+// a chat line everybody in the LAN game sees (host: to all guests, guest: to the host, who passes it on)
+static void sayAll(Minecraft* mc, const std::string& s) {
+	mc->gui.addMessage(s);
+	if (mc->netCallback && mc->raknetInstance) {
+		MessagePacket packet(s.c_str());
+		mc->raknetInstance->send(packet);
+	}
+}
 
 void ChatCommands::execute(Minecraft* mc, const std::string& line)
 {
 	if (line.empty() || !mc->player) return;
 
 	if (line[0] != '/') {
-		say(mc, "<" + mc->options.username + "> " + line);
+		sayAll(mc, "<" + mc->options.username + "> " + line);
 		return;
 	}
 
@@ -217,7 +227,7 @@ void ChatCommands::execute(Minecraft* mc, const std::string& line)
 	else if (cmd == "say" || cmd == "me") {
 		std::string text;
 		for (size_t i = 1; i < w.size(); ++i) text += (i > 1? " " : "") + w[i];
-		say(mc, (cmd == "me"? "* " + mc->options.username + " " : "[" + mc->options.username + "] ") + text);
+		sayAll(mc, (cmd == "me"? "* " + mc->options.username + " " : "[" + mc->options.username + "] ") + text);
 	}
 	else if (cmd == "difficulty") {
 		if (w.size() < 2) { say(mc, "/difficulty <peaceful|easy|normal|hard>"); return; }

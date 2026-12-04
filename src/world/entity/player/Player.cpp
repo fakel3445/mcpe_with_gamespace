@@ -1,4 +1,5 @@
 #include "Player.h"
+#include <math.h>
 #include "Inventory.h"
 #include "../item/ItemEntity.h"
 #include "../../level/Level.h"
@@ -31,6 +32,8 @@ Player::Player(Level* level, bool isCreative)
 :	super(level),
 	userType(0),
 	blocking(false),
+	fallPeakY(0),
+	lastTickY(-10000),
 	guestRestored(false),
 	playerHasRespawnPosition(false),
 	hasFakeInventory(false),
@@ -226,6 +229,11 @@ bool Player::isBlockingPose() {
 }
 
 void Player::tick() {
+	if (level && !level->isClientSide) {
+		if (lastTickY < -9000 || fabsf(y - lastTickY) < 0.002f || isInWater() || onLadder() || abilities.flying) fallPeakY = y;
+		else if (y > fallPeakY) fallPeakY = y;
+		lastTickY = y;
+	}
 	if (level && !level->isClientSide) setSharedFlag(SharedFlagsInformation::FLAG_BLOCKING, blocking); // others see the raised sword
 	bool shouldSleep = entityData.getFlag<SharedFlagsInformation::SharedFlagsInformationType>(DATA_PLAYER_FLAGS_ID, PLAYER_SLEEP_FLAG);
 	if(shouldSleep != isSleeping()) {
@@ -746,6 +754,17 @@ void Player::interact(Entity* entity) {
 
 void Player::attack(Entity* entity) {
 	int dmg = inventory->getAttackDamage(entity);
+	// plunge attack: a sword hit after falling more than 4 blocks kills at once
+	if (dmg > 0 && level && !level->isClientSide && entity->isMob() && isSwordItem(inventory->getSelected())
+		&& fallPeakY - y > 4.0f && y < lastTickY - 0.01f && !isInWater()) {
+		bool isPlayerVictim = entity->isPlayer();
+		entity->hurt(this, 10000);
+		if (((Mob*)entity)->health <= 0) {
+			Achievements::grantTo(this, isPlayerVictim? "not_friends" : "goodbye");
+			fallPeakY = y;
+		}
+		return;
+	}
     if (dmg > 0) {
         entity->hurt(this, dmg);
         ItemInstance* item = inventory->getSelected();

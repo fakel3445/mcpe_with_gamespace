@@ -22,7 +22,7 @@ namespace {
 	const char* IDS[Achievements::COUNT] = {
 		"first_break", "miner", "miner2", "builder", "builder2", "hunter", "hunter2", "death",
 		"walker", "walker2", "time1", "time2", "chest", "bigchest", "time3", "builder3",
-		"inventory", "wood", "workbench", "pickaxe", "furnace", "pickaxe2", "iron", "hoe", "bread", "sword", "monster", "butcher", "diamond", "gift", "sniper", "nowait", "reactor_on", "reactor_off"
+		"inventory", "wood", "workbench", "pickaxe", "furnace", "pickaxe2", "iron", "hoe", "bread", "sword", "monster", "butcher", "diamond", "gift", "sniper", "nowait", "reactor_on", "reactor_off", "goodbye", "not_friends"
 	};
 	unsigned int g_when[Achievements::COUNT];
 	std::string g_file;
@@ -124,6 +124,22 @@ void Achievements::onKill(Entity* victim, Entity* killer, bool byArrow) {
 	if (!g_mc || !victim || !killer || killer != (Entity*)g_mc->player) return;
 	if (victim->getCreatureBaseType() == MobTypes::BaseEnemy) grant(indexOf("monster"));
 	if (byArrow) checkSniper(victim, killer);
+}
+
+void Achievements::grantTo(Entity* who, const char* id) {
+	if (!g_mc || !who) return;
+	if (who == (Entity*)g_mc->player) { grant(indexOf(id)); return; }
+	if (who->isPlayer() && g_mc->raknetInstance) {
+		int i = indexOf(id);
+		if (i < 0) return;
+		EntityEventPacket packet(who->entityId, (char)(EVENT_ACH_BASE + i));
+		g_mc->raknetInstance->send(((Player*)who)->owner, packet);
+	}
+}
+
+void Achievements::unlockEvent(int eventId) {
+	int i = eventId - EVENT_ACH_BASE;
+	if (i >= 0 && i < COUNT) grant(i);
 }
 
 void Achievements::blockedHit(Entity* who) {
